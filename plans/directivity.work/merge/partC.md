@@ -417,7 +417,7 @@ Each: fills the frame / moves / proves.
     lines through the origin in (k_x, ω), all real sound inside the cone |k_x| ≤ ω/c. Proves: a
     beamformer is a fan filter in (k, ω) (seismic f-k filtering, the Radon transform); the
     visible region is the cone.
-31. **The angle-frequency map.** [dual] Fills: a heat map, θ across, f up, colour |AF};
+31. **The angle-frequency map.** [dual] Fills: a heat map, θ across, f up, colour |AF|;
     contours are hyperbolas f sin θ = const. Moves: a horizontal slice is the beam pattern at one
     frequency; a vertical slice is the filter the array applies to a talker at one angle; slide
     the slice. Proves: angle and frequency enter only as (d/λ) sin θ, so off-axis sound is
