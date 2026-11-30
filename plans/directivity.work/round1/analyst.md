@@ -322,8 +322,8 @@ Steering:
 ## 6. Cases to test it on
 
 1. One point source: N = 1, the chain is one arrow: omni at every frequency.
-2. Two sources λ/2 apart, in phase: figure-eight on the line axis... (broadside: loud
-   ahead, null along the line: ψ = π at θ = 90°). Then λ apart: lobes along the line too
+2. Two sources λ/2 apart, in phase: loud straight ahead, silent along the line joining
+   them (ψ = π at θ = 90°): a peanut, cos((π/2)·sinθ). Then λ apart: lobes along the line too
    (first grating lobe). Then λ/4 apart, quarter-period delay: cardioid (the endfire pair).
 3. 16 speakers at λ/2: 7.2° first null, −13.3 dB sidelobe, D = 16.
 4. The same 16 at λ/4: the visible arc covers half the circle; half the roots are
@@ -331,7 +331,7 @@ Steering:
    N. "Elements don't count; length counts."
 5. The same 16 at 1.5λ: grating lobes; D stays about N but the energy is shared among
    copies.
-6. Woofer vs. tweeter at 3 kHz: 25 cm cone (ka ≈ 6.9, first null near 32°) vs. 2.5 cm
+6. Woofer vs. tweeter at 3 kHz: 25 cm cone (ka ≈ 6.9, first null near 34°) vs. 2.5 cm
    (ka ≈ 0.69, nearly omni).
 7. Concert line array, 2 m, at 200 Hz and 2 kHz: first null at about 59° vs. 5°; the bass
    still goes everywhere.
