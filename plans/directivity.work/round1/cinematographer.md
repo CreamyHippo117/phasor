@@ -192,7 +192,7 @@ Each: how it fills the frame / how it moves / what it proves.
     uncorrelated) rises with it until it buries the thread.
     *Moves:* one number turns (frequency down), the noise sparkle grows. *Proves:* the
     difference of two close mics falls 6 dB per octave toward the bass; the gain that undoes
-    it amplifies the self-noise (at 100 Hz with 1 cm: about 35 dB).
+    it amplifies the self-noise (at 100 Hz with 1 cm: about 29 dB).
 
 16. **The head in the wave.** A head (an ellipse, dark, with two bead ears) sits in a plane
     wave coming from the right. Frequency rises: at low frequency the waves wrap around
@@ -260,9 +260,9 @@ Each: how it fills the frame / how it moves / what it proves.
 8. Line array limits: N elements at λ/2 broadside: D = N exactly. Continuous line L ≫ λ:
    broadside D ≈ 2L/λ, endfire D ≈ 4L/λ. Order-n differential: D ≤ (n + 1)²; N closely spaced
    endfire: D → N² (2 mics: 4 = the hypercardioid).
-9. Two-mic cardioid: y = p(t) − p_back(t − d/c); for small kd, |y| ≈ ω d/c · (1 + cos θ)/... ;
-   exact form ∝ |sin(kd(1 + cos θ)/2)|. Gain on axis 2 sin(kd) → about 2kd; falls 6 dB/octave.
-   Worked: d = 1 cm, 100 Hz: kd ≈ 0.018, about −35 dB relative to one mic.
+9. Two-mic cardioid: y = p_front(t) − p_back(t − d/c); exactly |y| = 2|sin(kd(1 + cos θ)/2)|,
+   and for small kd, |y| ≈ kd(1 + cos θ). On axis about 2kd; falls 6 dB/octave toward the bass.
+   Worked: d = 1 cm, 100 Hz: kd ≈ 0.018, on-axis output 2kd ≈ 0.037, about −29 dB relative to one mic.
 10. White noise gain (the bill): WNG = |Σ wₙ|² / Σ |wₙ|² ; delay-and-sum gives N; a
     superdirective weight set gives ≪ 1 (self-noise amplified by 1/WNG).
 11. Piston in a baffle: 2 J₁(ka sin θ)/(ka sin θ); beaming begins about ka = 1.
@@ -285,7 +285,7 @@ Each: how it fills the frame / how it moves / what it proves.
 4. Two speakers in a living room (the fan of rivers; the "stereo sweet spot").
 5. A hearing aid's 1 cm front/back pair (cardioid; its hiss at low frequency).
 6. A headband of 8 mics across 18 cm at 300 Hz, 1 kHz, 4 kHz: no beam, some beam, a real
-   beam (λ/L ≈ 1.9, 0.6 → 34°... , 0.48 → about 27°).
+   beam (λ/L ≈ 6.4 at 300 Hz and 1.9 at 1 kHz: no null at all; 0.48 at 4 kHz: first null at about 29°).
 7. Bats (echolocation at 50 kHz, mouth a few mm: ka > 1), dolphins (the melon as a lens),
    owls (facial disc as a dish, ears offset vertically for elevation).
 8. Radar phased arrays, Starlink dishes, ultrasound probes, the VLA and radio
@@ -393,5 +393,5 @@ Each: how it fills the frame / how it moves / what it proves.
    speaker playing a sweep; the polar plot per frequency is the breathing flower. Compare
    to the flower predicted from the mic positions.
 7. **Glasses arms are longer than earcups.** A 10 cm endfire line along each temple (as
-   hearing glasses do) gives D ≈ 4L/λ ≈ 4.7 at 4 kHz and more with superdirective weights,
+   hearing glasses do) gives roughly D ≈ 4L/λ ≈ 4.7 at 4 kHz (the formula is for L ≫ λ, so only a guide) and more with superdirective weights,
    and it points where you look.
