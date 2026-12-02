@@ -78,6 +78,9 @@ def source_points(oid: str, seed: int, source: str, key: tuple) -> tuple[np.ndar
     elif source == "buddhabrot":
         max_iter, count = key
         z, v = clm.buddhabrot(count, max_iter, gen)
+    elif source == "shape":
+        shape, count, phase, tilt, amplitude = key
+        z, v = clm.shape_points(shape, count, gen, phase, tilt, amplitude)
     else:
         pts, values = key
         z = np.array([complex(x, y) for x, y in pts], dtype=np.complex128)
@@ -175,7 +178,9 @@ class PointCloud(ObjectBase):
     }  # fmt: skip
 
     class Params(ParamsBase):
-        source: Literal["roots", "attractor", "buddhabrot", "points", "bifurcation"] = "roots"
+        source: Literal["roots", "attractor", "buddhabrot", "points", "bifurcation", "shape"] = (
+            "roots"
+        )
         degree: int = Field(10, ge=1, le=24)  # roots: the polynomials' degree
         coefficients: tuple[float, ...] = (-1.0, 1.0)  # roots: the coefficient set
         kind: Literal["clifford", "dejong", "lorenz"] = "clifford"  # attractor
@@ -193,6 +198,10 @@ class PointCloud(ObjectBase):
         hue: float = 0.0  # turns the palette (a share of it); life adds a little
         color_by: Literal["source", "phase"] = "source"
         twist: float = 0.0  # roots: turns the last coefficient by this share of a turn
+        shape: Literal["ocean", "flame", "cell"] = "ocean"  # source "shape": a physical thing
+        phase: float = 0.0  # shape: where the motion is (animatable; seconds for a flame)
+        tilt: float = Field(0.9, ge=0, le=1.5)  # ocean: radians the view looks down from
+        amplitude: float = Field(1.0, ge=0, le=4.0)  # ocean: wave height; cell: wobble
         twinkle: float = Field(0.0, ge=0, le=1)  # flicker of each point's light (life)
         white: float = Field(0.0, ge=0, le=1)  # how white the densest parts run
         # bifurcation: x -> map(r, x), r across the rectangle, x up it
@@ -286,6 +295,8 @@ class PointCloud(ObjectBase):
             out.update(attractor=p.kind)
         elif p.source == "buddhabrot":
             out.update(max_iter=p.max_iter)
+        elif p.source == "shape":
+            out.update(shape=p.shape, phase=round(p.phase, 6))
         elif p.source == "bifurcation":
             (r0, r1), (x0, x1) = _window(p)
             out.update(map=p.map, window={"r": [round(r0, 9), round(r1, 9)],
@@ -389,6 +400,8 @@ def _key(p) -> tuple:
         return (p.kind, tuple(p.constants), p.count)
     if p.source == "buddhabrot":
         return (p.max_iter, p.count)
+    if p.source == "shape":
+        return (p.shape, p.count, round(float(p.phase), 9), float(p.tilt), float(p.amplitude))
     return (tuple(p.points[: p.count]), tuple(p.values[: p.count]))
 
 

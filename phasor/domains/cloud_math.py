@@ -229,6 +229,74 @@ def buddhabrot(
     return np.concatenate(pts)[:n], np.minimum(np.concatenate(vals)[:n], 0.999999)
 
 
+SHAPES = ("ocean", "flame", "cell")
+
+
+def shape_points(
+    shape: str,
+    n: int,
+    gen: Generator,
+    phase: float = 0.0,
+    tilt: float = 0.5,
+    amplitude: float = 1.0,
+) -> tuple[np.ndarray, np.ndarray]:
+    """``n`` points that make a physical thing, seen from the front, a pure function of the
+    generator's seed and ``phase`` (every point keeps its own fixed random numbers; only
+    ``phase`` moves them). The picture fits about [-1, 1] x [-0.6, 0.6]; ``value`` (0-1) is
+    height, heat or depth, for the colormap.
+
+    ``ocean``: a swell travelling along x on a patch of water seen from ``tilt`` radians
+    above the surface (0: edge on). Each point is a bit of water on a circle, as in a real
+    wave: it rides up and forward on the crest and back and down in the trough, so the
+    surface moves while no point travels far. ``amplitude`` scales the wave height.
+    ``flame``: points rise from the base, narrowing and cooling as they go, swaying a
+    little; ``phase`` is time in seconds. ``cell``: a wobbling shell of points round a denser
+    nucleus, turning about its up axis; ``amplitude`` is the wobble."""
+    if shape not in SHAPES:
+        raise ValueError(f"shape must be one of {SHAPES}, got {shape!r}")
+    u = gen.uniform(0.0, 1.0, (n, 4))
+    if shape == "ocean":
+        x0 = u[:, 0] * 2.0 - 1.0  # along the swell
+        d = u[:, 1] * 2.0 - 1.0  # depth into the screen: crests line up across it
+        k1, k2 = 2.0 * np.pi * 1.5, 2.0 * np.pi * 2.6  # two swells, one a harmonic-ish
+        a1, a2 = 0.16 * amplitude, 0.05 * amplitude
+        th1 = k1 * x0 - 2.0 * np.pi * 0.35 * phase + 0.9 * d
+        th2 = k2 * x0 - 2.0 * np.pi * 0.6 * phase - 1.7 * d + 2.0
+        # circular motion: a point's displacement is its own (cos, sin) of the wave phase
+        x = x0 + a1 / k1 * 2.2 * np.cos(th1) + a2 / k2 * 2.2 * np.cos(th2)
+        h = a1 * np.sin(th1) + a2 * np.sin(th2)
+        yy = np.sin(tilt) * d * 0.45 + np.cos(tilt) * h * 1.6
+        value = np.clip(0.5 + 0.5 * h / max(a1 + a2, 1e-9), 0.0, 1.0)
+        return x + 1j * yy, value
+    if shape == "flame":
+        speed = 0.35 + 0.5 * u[:, 3]
+        age = (u[:, 0] + phase * speed) % 1.0
+        width = 0.5 * np.sin(np.pi * np.clip(age * 0.8 + 0.1, 0.0, 1.0)) ** 0.8 * (1.0 - 0.55 * age)
+        sway = 0.05 * age * np.sin(2.0 * np.pi * (0.7 * phase + 1.3 * age + u[:, 3]))
+        x = (u[:, 1] * 2.0 - 1.0) * width * (0.4 + 0.6 * u[:, 2]) + sway
+        y = -0.55 + 1.5 * age**0.85
+        return x + 1j * y, 1.0 - age
+    # cell: a shell with surface modes, a nucleus, turning about the vertical axis
+    nuc = u[:, 3] < 0.18
+    z = u[:, 0] * 2.0 - 1.0
+    az = 2.0 * np.pi * u[:, 1] + 0.35 * phase
+    ring = np.sqrt(np.maximum(1.0 - z * z, 0.0))
+    r = np.where(
+        nuc,
+        0.28 * u[:, 2] ** (1 / 3),
+        0.78
+        * (
+            1.0
+            + 0.07
+            * amplitude
+            * (np.sin(3.0 * az + 1.1 * phase) * np.cos(2.0 * np.arcsin(z) + 0.7 * phase))
+        ),
+    )
+    x = r * ring * np.cos(az)
+    y = r * z
+    return x + 1j * y, np.where(nuc, 1.0, 0.25 + 0.2 * (0.5 + 0.5 * ring * np.sin(az)))
+
+
 def every_polynomial_count(degree: int, coefficients: tuple[float, ...]) -> int:
     """How many polynomials ``polynomial_roots`` enumerates (before any sampling)."""
     return len(coefficients) ** degree

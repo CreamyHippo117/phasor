@@ -296,3 +296,8 @@ teaches = "Poisson summation: copies of a bump summed into a periodic function, 
 kind = "physics"
 tier = "technique"
 teaches = "A room's standing-wave pressure painted on its walls, an axial note gliding into an oblique one"
+
+[examples.ocean_cloud]
+kind = "basics"
+tier = "technique"
+teaches = "An ocean swell as a moving point cloud, each point riding a small circle, in colours typed in place"

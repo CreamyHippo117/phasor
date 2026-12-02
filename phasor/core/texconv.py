@@ -148,6 +148,39 @@ _ARGS: dict[str, tuple[int, Callable[..., str], bool]] = {
 }
 
 
+# Big operators: TeX sets a thin space between one (and its limits) and what it acts on;
+# mathtext sets none, so the integrand's first symbol touches the integral sign or its limit.
+_BIG_OPS = re.compile(
+    r"\\(?:int|iint|iiint|oint|sum|prod|coprod|bigcup|bigcap|bigoplus)(?![A-Za-z])"
+)
+_SPACED = ("\\,", "\\;", "\\:", "\\ ", "\\!", "\\quad", "\\qquad", "}", ")", "=")
+
+
+def _space_big_operators(m: str) -> str:
+    """``m`` with a thin space (``\\,``) after every big operator and its ``_``/``^`` limits,
+    unless something already separates them or nothing follows."""
+    out, pos = [], 0
+    while (op := _BIG_OPS.search(m, pos)) is not None:
+        j = op.end()
+        while j < len(m) and m[j] in "_^":  # the limits: a {group} or one token
+            if j + 1 < len(m) and m[j + 1] == "{":
+                _, j = _group(m, j + 1)
+            elif j + 1 < len(m) and m[j + 1] == "\\":
+                k = j + 2
+                while k < len(m) and m[k].isalpha():
+                    k += 1
+                j = max(k, j + 3)
+            else:
+                j += 2
+        out.append(m[pos:j])
+        pos = j
+        rest = m[j:].lstrip()  # spaces are ignored in math; what follows them counts
+        if rest and not rest.startswith(_SPACED):
+            out.append("\\,")
+    out.append(m[pos:])
+    return "".join(out)
+
+
 def _math_to_mathtext(m: str, lost: list[str] | None = None) -> str:
     for name, (n, make, lossy) in _ARGS.items():
         if _cmd(name).search(m):
@@ -160,7 +193,7 @@ def _math_to_mathtext(m: str, lost: list[str] | None = None) -> str:
             m = _cmd(name).sub(lambda _x, new=new: new, m)
     for name in _DROP:
         m = _cmd(name).sub("", m)
-    return m
+    return _space_big_operators(m)
 
 
 def to_mathtext(s: str) -> str:
