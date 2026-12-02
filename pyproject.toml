@@ -80,7 +80,9 @@ packages = ["phasor"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["SPEC.md", ".claude/worktrees"]  # SPEC: the owner's design doc; worktrees: agents' copies
+# SPEC: the owner's design doc; worktrees: agents' copies; plans/*.work: a /scene-plan run's
+# scratch (brainstorm notes and the one-off NumPy scripts that checked their numbers)
+extend-exclude = ["SPEC.md", ".claude/worktrees", "plans/*.work"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
