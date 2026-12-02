@@ -23,6 +23,15 @@ def test_shape_is_pure_and_moves_with_phase(shape):
     assert np.abs(a.real).max() < 1.5 and np.abs(a.imag).max() < 1.5
 
 
+@pytest.mark.parametrize("shape", clm.SHAPES)
+def test_trail_makes_streaks_that_end_at_the_tracer(shape):
+    z, v = clm.shape_points(shape, 300, rng("s", 0), 0.5, trail=0.1)
+    assert len(z) == len(v) == 300 * clm.TRAIL_SAMPLES
+    head, _ = clm.shape_points(shape, 300, rng("s", 0), 0.5)
+    assert np.allclose(z[:300], head)  # the first sample is the tracer itself
+    assert np.abs(z - np.tile(head, clm.TRAIL_SAMPLES)).max() < 0.5  # a streak is short
+
+
 def test_ocean_points_stay_near_home():
     # a swell moves the surface, not the water: a point's x never strays far from its start
     a, _ = clm.shape_points("ocean", 400, rng("s", 0), 0.0)
