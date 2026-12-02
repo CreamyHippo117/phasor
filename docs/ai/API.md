@@ -818,8 +818,8 @@ light and wrapped back to the first, as a phase wheel must be) or `"oklch 0.7 0.
 wheel at that lightness and chroma). `off_palette` warns about it and `polish()` offers the
 nearest role; the picture is what you typed.
 
-**Physical shapes as points**: `cloud.PointCloud(source="shape", shape="ocean")` (or `flame`,
-`cell`) is a moving thing made of light. Every point keeps its own fixed random numbers and
+**Physical shapes as points**: `cloud.PointCloud(preset="ocean")` (or `flame`, `cell`; the same as
+`source="shape"` with that `shape`, plus a fitting palette) is a moving thing made of light. Every point keeps its own fixed random numbers and
 only `phase` moves them (tween it with `.to("sea.phase", 6.0, duration=7.0)`), so a frame is a
 pure function of time. In the ocean each point of water rides a small circle, as real water
 does. See `examples/ocean_cloud.py`.

@@ -8,6 +8,7 @@ generator handed in, which the object makes with ``rng(object_id, seed)`` (contr
 from __future__ import annotations
 
 import functools
+import math
 import os
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -255,6 +256,13 @@ def shape_points(
     if shape not in SHAPES:
         raise ValueError(f"shape must be one of {SHAPES}, got {shape!r}")
     u = gen.uniform(0.0, 1.0, (n, 4))
+    # The two coordinates that place a point are spread evenly (a Kronecker sequence, offset
+    # by the seed), not drawn at random: random points clump and leave gaps, which is grain.
+    k = np.arange(n, dtype=np.float64)
+    u[:, 0] = (k * 0.7548776662466927 + u[0, 0]) % 1.0
+    u[:, 1] = (k * 0.5698402909980532 + u[0, 1]) % 1.0
+    jitter = gen.uniform(-0.5, 0.5, (n, 2)) / math.sqrt(max(n, 1))  # breaks the lattice's moire
+    u[:, :2] = (u[:, :2] + jitter) % 1.0
     if shape == "ocean":
         x0 = u[:, 0] * 2.0 - 1.0  # along the swell
         d = u[:, 1] * 2.0 - 1.0  # depth into the screen: crests line up across it
@@ -275,7 +283,7 @@ def shape_points(
         sway = 0.05 * age * np.sin(2.0 * np.pi * (0.7 * phase + 1.3 * age + u[:, 3]))
         x = (u[:, 1] * 2.0 - 1.0) * width * (0.4 + 0.6 * u[:, 2]) + sway
         y = -0.55 + 1.5 * age**0.85
-        return x + 1j * y, 1.0 - age
+        return x + 1j * y, age
     # cell: a shell with surface modes, a nucleus, turning about the vertical axis
     nuc = u[:, 3] < 0.18
     z = u[:, 0] * 2.0 - 1.0
@@ -294,7 +302,7 @@ def shape_points(
     )
     x = r * ring * np.cos(az)
     y = r * z
-    return x + 1j * y, np.where(nuc, 1.0, 0.25 + 0.2 * (0.5 + 0.5 * ring * np.sin(az)))
+    return x + 1j * y, np.where(nuc, 0.72, 0.04 + 0.2 * (0.5 + 0.5 * ring * np.sin(az)))
 
 
 def every_polynomial_count(degree: int, coefficients: tuple[float, ...]) -> int:

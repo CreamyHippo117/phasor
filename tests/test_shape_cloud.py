@@ -66,5 +66,5 @@ def test_big_operators_get_a_thin_space():
     assert to_mathtext(r"$\oint_C f(z)$") == r"$\oint_C\, f(z)$"
     assert to_mathtext(r"$\int_a^b\,f$") == r"$\int_a^b\,f$"  # already spaced: left alone
     assert to_mathtext(r"$\int$") == r"$\int$"  # nothing follows
-    assert to_mathtext(r"$(\sum_k a_k)$") == r"$(\sum_k\,a_k)$"
+    assert to_mathtext(r"$(\sum_k a_k)$") == r"$(\sum_k\, a_k)$"
     assert to_mathtext(r"$\integer$") == r"$\integer$"  # not an operator

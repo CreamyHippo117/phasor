@@ -1,10 +1,11 @@
-"""Physical things as moving points of light: an ocean swell, a flame, a living cell.
+"""Physical things as moving points of light: an ocean swell (flame and cell are presets too).
 
-``cloud.PointCloud(source="shape")`` makes each shape from fixed random numbers per point and
-one animatable ``phase``, so tweening ``phase`` moves every point and nothing else. In the
-ocean each point of water rides a small circle (up and forward on the crest, back and down in
-the trough), as real water does: the surface travels while no point goes far. The colours are
-a ``colormap`` written in place, so they are yours to choose.
+``cloud.PointCloud(preset="ocean")`` makes the shape from fixed random numbers per point and
+one animatable ``phase``, so tweening ``phase`` moves every point and nothing else. Each point
+of water rides a small circle (up and forward on the crest, back and down in the trough), as
+real water does: the surface travels while no point goes far. The presets bring palettes that
+suit them; a ``colormap`` written in place (``style={"colormap": "#hex #hex ..."}``) replaces
+the palette.
 
 Run:  uv run python examples/ocean_cloud.py      (prints what the cloud is)
 """
@@ -14,9 +15,7 @@ from phasor import Scene, cloud
 s = Scene("ocean_cloud", look="prism")
 s.set("camera.center", (0.0, 0.0, 0.0))
 s.set("camera.height", 3.0)
-s.add(cloud.PointCloud(id="sea", source="shape", shape="ocean", count=120_000, size=(6.0, 3.0),
-                       scale=1.9, exposure=0.06, point_size=1.2, tilt=0.9,
-                       style={"colormap": "#1f6f8b #7fd1c7 #e8fbf5 #12284a"}))  # fmt: skip
+s.add(cloud.PointCloud(id="sea", preset="ocean", size=(6.0, 3.0)))  # or "flame", "cell"
 s.marker("appear", 0.3)
 s.marker("end", 8.0)
 s.at("appear").reveal("sea")

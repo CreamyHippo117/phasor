@@ -175,6 +175,18 @@ class PointCloud(ObjectBase):
         "prism_bifurcation": {"params": {"source": "bifurcation", "exposure": 0.3,
                                          "point_size": 0.8, "white": 0.2, "twinkle": 0.3},
                               "style": {"colormap": "spectrum", "glow": "strong"}},
+        # physical shapes (source "shape") with palettes that suit the thing: deep blue to
+        # white crests; white-hot base to red tip; teal shell round a lilac nucleus
+        "ocean": {"params": {"source": "shape", "shape": "ocean", "count": 250_000,
+                             "exposure": 0.05, "point_size": 0.8, "white": 0.4, "scale": 1.9},
+                  "style": {"colormap": "#0e2a55 #1d5fa8 #7fc4ee #f2fbff #1d5fa8",
+                            "glow": "soft"}},
+        "flame": {"params": {"source": "shape", "shape": "flame", "count": 250_000,
+                             "exposure": 0.06, "point_size": 0.8, "white": 0.5, "scale": 1.9},
+                  "style": {"colormap": "#fff4dc #ffc15a #e8641c #8a1c0a", "glow": "strong"}},
+        "cell": {"params": {"source": "shape", "shape": "cell", "count": 250_000,
+                            "exposure": 0.06, "point_size": 0.8, "white": 0.0, "scale": 1.9},
+                 "style": {"colormap": "#3fd0b0 #9ff5dc #d9a6ee #3fd0b0", "glow": "soft"}},
     }  # fmt: skip
 
     class Params(ParamsBase):
