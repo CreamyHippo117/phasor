@@ -78,6 +78,9 @@ def source_points(oid: str, seed: int, source: str, key: tuple) -> tuple[np.ndar
     elif source == "buddhabrot":
         max_iter, count = key
         z, v = clm.buddhabrot(count, max_iter, gen)
+    elif source == "shape":
+        shape, count, phase, tilt, amplitude, trail = key
+        z, v = clm.shape_points(shape, count, gen, phase, tilt, amplitude, trail)
     else:
         pts, values = key
         z = np.array([complex(x, y) for x, y in pts], dtype=np.complex128)
@@ -172,10 +175,39 @@ class PointCloud(ObjectBase):
         "prism_bifurcation": {"params": {"source": "bifurcation", "exposure": 0.3,
                                          "point_size": 0.8, "white": 0.2, "twinkle": 0.3},
                               "style": {"colormap": "spectrum", "glow": "strong"}},
+        # physical shapes (source "shape"): sparse tracers (the count) drawn as short streaks,
+        # in palettes that blend and suit the thing
+        "ocean": {"params": {"source": "shape", "shape": "ocean", "count": 30_000,
+                             "trail": 0.08, "exposure": 0.12, "point_size": 0.8,
+                             "white": 0.3, "scale": 1.9},
+                  "style": {"colormap": "#071a3a #123f7a #2a79c2 #6fbbea #d3efff #6fbbea #123f7a",
+                            "glow": "soft"}},
+        "flame": {"params": {"source": "shape", "shape": "flame", "count": 30_000,
+                             "trail": 0.12, "exposure": 0.08, "point_size": 0.8,
+                             "white": 0.0, "scale": 1.5},
+                  "style": {"colormap": "#fff6e0 #ffd68a #ffa94d #ee6a24 #b83216 #5c1209",
+                            "glow": "strong"}},
+        "cell": {"params": {"source": "shape", "shape": "cell", "count": 30_000,
+                            "trail": 0.05, "exposure": 0.14, "point_size": 0.8,
+                            "white": 0.0, "scale": 1.9},
+                 "style": {"colormap": "#2fb89a #6fe3c6 #b8f5e6 #d9b3f0 #c78be6",
+                           "glow": "soft"}},
+        "human": {"params": {"source": "shape", "shape": "human", "count": 30_000,
+                             "trail": 0.06, "exposure": 0.035, "point_size": 0.8,
+                             "white": 0.0, "scale": 1.5},
+                  "style": {"colormap": "#6a7bff #9d8cff #e4a6ff #ffc2dd #fff1e6",
+                            "glow": "soft"}},
+        "galaxy": {"params": {"source": "shape", "shape": "galaxy", "count": 40_000,
+                              "trail": 0.0, "exposure": 0.12, "point_size": 0.8,
+                              "white": 0.5, "scale": 1.9},
+                   "style": {"colormap": "#fff2d9 #ffd9a0 #e2b3ff #8f9dff #4f6bff #26357a",
+                             "glow": "soft"}},
     }  # fmt: skip
 
     class Params(ParamsBase):
-        source: Literal["roots", "attractor", "buddhabrot", "points", "bifurcation"] = "roots"
+        source: Literal["roots", "attractor", "buddhabrot", "points", "bifurcation", "shape"] = (
+            "roots"
+        )
         degree: int = Field(10, ge=1, le=24)  # roots: the polynomials' degree
         coefficients: tuple[float, ...] = (-1.0, 1.0)  # roots: the coefficient set
         kind: Literal["clifford", "dejong", "lorenz"] = "clifford"  # attractor
@@ -193,6 +225,13 @@ class PointCloud(ObjectBase):
         hue: float = 0.0  # turns the palette (a share of it); life adds a little
         color_by: Literal["source", "phase"] = "source"
         twist: float = 0.0  # roots: turns the last coefficient by this share of a turn
+        shape: Literal["ocean", "flame", "cell", "human", "galaxy"] = (
+            "ocean"  # source "shape": a physical thing
+        )
+        phase: float = 0.0  # shape: where the motion is (animatable; seconds for a flame)
+        tilt: float = Field(0.9, ge=0, le=1.5)  # ocean: radians the view looks down from
+        amplitude: float = Field(1.0, ge=0, le=4.0)  # ocean: wave height; cell: wobble
+        trail: float = Field(0.0, ge=0, le=2.0)  # shape: streak length, in phase (animatable)
         twinkle: float = Field(0.0, ge=0, le=1)  # flicker of each point's light (life)
         white: float = Field(0.0, ge=0, le=1)  # how white the densest parts run
         # bifurcation: x -> map(r, x), r across the rectangle, x up it
@@ -286,6 +325,8 @@ class PointCloud(ObjectBase):
             out.update(attractor=p.kind)
         elif p.source == "buddhabrot":
             out.update(max_iter=p.max_iter)
+        elif p.source == "shape":
+            out.update(shape=p.shape, phase=round(p.phase, 6))
         elif p.source == "bifurcation":
             (r0, r1), (x0, x1) = _window(p)
             out.update(map=p.map, window={"r": [round(r0, 9), round(r1, 9)],
@@ -389,6 +430,15 @@ def _key(p) -> tuple:
         return (p.kind, tuple(p.constants), p.count)
     if p.source == "buddhabrot":
         return (p.max_iter, p.count)
+    if p.source == "shape":
+        return (
+            p.shape,
+            p.count,
+            round(float(p.phase), 9),
+            float(p.tilt),
+            float(p.amplitude),
+            round(float(p.trail), 6),
+        )
     return (tuple(p.points[: p.count]), tuple(p.values[: p.count]))
 
 

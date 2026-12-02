@@ -35,7 +35,7 @@ s.set("camera.height", 6)  # world units visible top to bottom
 | `cx.DomainColoring` | `function` (e.g. `"1/(z**2 + 1)"`; it may use the constant `a`), `a` ((re, im), the value of `a`: animate it with `.to("id.a", (re, im))` and the zeros and poles move, nothing recompiles), `pos` (center), `size` (w, h), `contour` (0-1), `softness` (0-1, edge feathering), `hue` (turns the wheel); the prism look: `radius` (> 0 turns it on: zeros and poles glow this far), `ambient` (0-1, light elsewhere), `lines` (glowing rays of phase per turn, plus a ring each time \|f\| doubles) | `colormap` (colormap, phase), `glow` (glow, none; used by the prism look) |
 | `cx.Fractal` | `kind` (`mandelbrot`/`julia`), `c` (Julia constant), `pos`, `size`, `max_iter`, `density`, `hue`, `center` (exact text `"re im"`), `zoom` (powers of ten, to 280), `steady` (hold the outer color in a dive); the prism look: `radius` (> 0 turns it on: the edge of the set glows this far, in world units of the rectangle), `ambient` (0-1, light far from the edge); the cloud mode `kind="buddhabrot"`: `count`, `seed`, `exposure`, `point_size`, `white` (as `cloud.PointCloud`; `max_iter` at most 5000) | `colormap` (colormap, sequential), `glow` (glow, none; used by the prism look and the cloud mode) |
 | `cx.RiemannSurface` | `kind` (`sqrt`/`cbrt`/`log`), `pos` (branch point), `radius`, `height` (`re`/`im`), `scale`, `rings`, `segments` | `colormap` (colormap, phase), `material` (surface, solid) |
-| `cloud.PointCloud` | `source` (`roots`/`attractor`/`buddhabrot`/`points`), `degree` and `coefficients` (roots), `kind` (`clifford`/`dejong`/`lorenz`) and `constants` (attractor), `max_iter` (buddhabrot), `points` and `values` (given directly), `count` (at most), `seed`, `pos` (centre and origin of the points), `size` (the rectangle it is seen in), `scale`, `point_size` (splat radius, px), `exposure`, `hue`, `color_by` (`source`/`phase`), `twist` (roots: turns of the last coefficient, animatable), `twinkle` (0-1, life), `white` (0-1, white-hot dense parts) | `colormap` (colormap, spectrum), `glow` (glow, none) |
+| `cloud.PointCloud` | `source` (`roots`/`attractor`/`buddhabrot`/`points`/`shape`), `degree` and `coefficients` (roots), `kind` (`clifford`/`dejong`/`lorenz`) and `constants` (attractor), `max_iter` (buddhabrot), `points` and `values` (given directly), `count` (at most), `seed`, `pos` (centre and origin of the points), `size` (the rectangle it is seen in), `scale`, `point_size` (splat radius, px), `exposure`, `hue`, `color_by` (`source`/`phase`), `twist` (roots: turns of the last coefficient, animatable), `shape` (`ocean`/`flame`/`cell`/`human`/`galaxy`), `phase` (shape: where the motion is, animatable), `trail` (shape: streak length in phase, animatable), `tilt` and `amplitude` (ocean/galaxy: viewing angle; ocean: wave height; cell: wobble), `twinkle` (0-1, life), `white` (0-1, white-hot dense parts) | `colormap` (colormap, spectrum), `glow` (glow, none) |
 | `cloud.PointCloud` (`source="bifurcation"`) | `map` (`logistic`/`sine`/a formula in `r` and `x`), `r_range` and `x_range` (the window: r across the rectangle, x up it), `r_focus`, `x_focus` and `focus` (0-1, animatable: a geometric zoom of the window to the focus), `x0`, `n_iter`, `n_keep` (the last iterates drawn), `sweep` (0-1: share drawn from the left), and the cloud's `pos`, `size`, `point_size`, `exposure`, `hue`, `twinkle`, `white`; preset `prism_bifurcation` | `colormap` (colormap, spectrum), `glow` (glow, none) |
 
 | `Value` | `value` (a named number to animate; nothing is drawn: see "Your own types") | none |
@@ -811,6 +811,20 @@ yourself, then the preset, then the look, then the type's default. Presets: `dot
 phase), `soft_phase` (three-hue wheel), `sequential`, `ember`, `ocean` (two-tone ramps),
 `spectrum` (a bright even wheel for color running along a curve).
 Fewer rainbows does not mean none: domain coloring keeps the full wheel.
+
+**Your own colours**: a `colormap` style may be written in place instead of named:
+`style={"colormap": "#ff5a5f #ffd166 #06d6a0"}` (two or more hex stops, blended in linear
+light and wrapped back to the first, as a phase wheel must be) or `"oklch 0.7 0.12"` (the even
+wheel at that lightness and chroma). `off_palette` warns about it and `polish()` offers the
+nearest role; the picture is what you typed.
+
+**Physical shapes as points**: `cloud.PointCloud(preset="ocean")` (or `flame`, `cell`, `human`, `galaxy`; the same as
+`source="shape"` with that `shape`, plus a fitting palette) is a moving thing made of light. Every point keeps its own fixed random numbers and
+only `phase` moves them (tween it with `.to("sea.phase", 6.0, duration=7.0)`), so a frame is a
+pure function of time. In the ocean each point of water rides a small circle, as real water
+does; `human` walks (phase in strides) and `galaxy` winds its arms up. The presets use sparse
+tracers (30,000) drawn as short streaks (`trail`: tween it up while something moves and back to
+0 at rest) with blended palettes. See `examples/ocean_cloud.py`.
 
 **Edges**: `cx.DomainColoring(softness=0..1)` feathers the modulus bands (0.5 by default).
 

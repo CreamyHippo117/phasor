@@ -7,6 +7,7 @@ like. Raw hex codes and pixel sizes never appear in a scene.
 from __future__ import annotations
 
 import functools
+import re
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -161,6 +162,19 @@ class ThemeError(ValueError):
     pass
 
 
+def literal_colormap(text: str) -> tuple[tuple[float, float, float], ...] | None:
+    """A colormap written in place instead of named: ``"oklch 0.7 0.1"`` (the even phase wheel
+    at lightness 0.7, chroma 0.1) or hex stops ``"#ff5a5f #ffd166 #06d6a0"`` (two or more,
+    separated by spaces or commas, blended in linear light and wrapped back to the first, as
+    a phase wheel must be). None when ``text`` is neither, so the caller reports a bad role."""
+    if text.split()[:1] == ["oklch"]:
+        return _colormap("scene", "literal", text)
+    stops = text.replace(",", " ").split()
+    if len(stops) >= 2 and all(re.fullmatch(r"#[0-9a-fA-F]{6}", h) for h in stops):
+        return _colormap("scene", "literal", stops)
+    return None
+
+
 @dataclass(frozen=True)
 class Theme:
     name: str
@@ -180,6 +194,10 @@ class Theme:
                                                               "lut": ()})  # fmt: skip
 
     def resolve(self, group: str, role: str) -> Any:
+        if group == "colormap" and role not in ROLE_GROUPS["colormap"]:
+            literal = literal_colormap(role)  # typed into the scene: allowed (off_palette warns)
+            if literal is not None:
+                return literal
         if role not in ROLE_GROUPS.get(group, ()):
             raise ThemeError(f"{role!r} is not a {group} role; use one of {ROLE_GROUPS.get(group)}")
         try:

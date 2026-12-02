@@ -8,6 +8,7 @@ generator handed in, which the object makes with ``rng(object_id, seed)`` (contr
 from __future__ import annotations
 
 import functools
+import math
 import os
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -227,6 +228,141 @@ def buddhabrot(
     if not pts:
         return np.zeros(0, dtype=np.complex128), np.zeros(0)
     return np.concatenate(pts)[:n], np.minimum(np.concatenate(vals)[:n], 0.999999)
+
+
+SHAPES = ("ocean", "flame", "cell", "human", "galaxy")
+TRAIL_SAMPLES = 7  # points per tracer along its streak
+
+
+def shape_points(
+    shape: str,
+    n: int,
+    gen: Generator,
+    phase: float = 0.0,
+    tilt: float = 0.5,
+    amplitude: float = 1.0,
+    trail: float = 0.0,
+) -> tuple[np.ndarray, np.ndarray]:
+    """``n`` tracers that make a physical thing, seen from the front, a pure function of the
+    generator's seed and ``phase`` (every tracer keeps its own fixed random numbers; only
+    ``phase`` moves them). The picture fits about [-1, 1] x [-0.6, 0.6]; ``value`` (0-1) is
+    height, heat or depth, for the colormap, dithered a little so colours blend.
+
+    ``trail`` > 0 draws each tracer as a streak: its places over the last ``trail`` of
+    phase, ``TRAIL_SAMPLES`` points along the way (so ``n * TRAIL_SAMPLES`` points come back).
+
+    ``ocean``: a swell travelling along x on a patch of water seen from ``tilt`` radians
+    above the surface (0: edge on). Each tracer is a bit of water on a circle, as in a real
+    wave: it rides up and forward on the crest and back and down in the trough. ``amplitude``
+    scales the wave height. ``flame``: tracers rise from the base, narrowing and cooling as
+    they go, swaying a little; ``phase`` is time in seconds. ``cell``: a wobbling shell round
+    a denser nucleus, turning about its up axis; ``amplitude`` is the wobble. ``human``: a
+    walking figure seen from the side, ``phase`` in strides (1: one full cycle of both legs).
+    ``galaxy``: two spiral arms round a bulge, turned by ``tilt`` away from face-on, rotating
+    faster near the centre, so the arms wind up as ``phase`` grows."""
+    if shape not in SHAPES:
+        raise ValueError(f"shape must be one of {SHAPES}, got {shape!r}")
+    u = gen.uniform(0.0, 1.0, (n, 4))
+    g = gen.normal(0.0, 1.0, (n, 3))
+    # The two coordinates that place a tracer are spread evenly (a Kronecker sequence, offset
+    # by the seed), not drawn at random: random points clump and leave gaps, which is grain.
+    k = np.arange(n, dtype=np.float64)
+    u[:, 0] = (k * 0.7548776662466927 + u[0, 0]) % 1.0
+    u[:, 1] = (k * 0.5698402909980532 + u[0, 1]) % 1.0
+    jitter = gen.uniform(-0.5, 0.5, (n, 2)) / math.sqrt(max(n, 1))  # breaks the lattice's moire
+    u[:, :2] = (u[:, :2] + jitter) % 1.0
+    steps = TRAIL_SAMPLES if trail > 0 else 1
+    zs, vs = [], []
+    for j in range(steps):
+        z, v = _place(shape, u, g, phase - trail * j / max(steps - 1, 1), tilt, amplitude)
+        if j:  # a tracer that has wrapped (a flame's, respawned at the base) leaves no streak
+            far = np.abs(z - zs[0]) > 0.5
+            z, v = np.where(far, zs[0], z), np.where(far, vs[0], v)
+        zs.append(z)
+        vs.append(v)
+    v = np.concatenate(vs) + np.tile(0.05 * g[:, 2], steps)  # a little dither: colours blend
+    return np.concatenate(zs), np.clip(v, 0.0, 0.98)
+
+
+def _place(shape, u, g, phase, tilt, amplitude):
+    """(positions as complex, values) of every tracer at ``phase`` (see ``shape_points``)."""
+    if shape == "ocean":
+        x0 = u[:, 0] * 2.0 - 1.0  # along the swell
+        d = u[:, 1] * 2.0 - 1.0  # depth into the screen: crests line up across it
+        k1, k2 = 2.0 * np.pi * 1.5, 2.0 * np.pi * 2.6
+        a1, a2 = 0.16 * amplitude, 0.05 * amplitude
+        th1 = k1 * x0 - 2.0 * np.pi * 0.35 * phase + 0.9 * d
+        th2 = k2 * x0 - 2.0 * np.pi * 0.6 * phase - 1.7 * d + 2.0
+        # circular motion: a point's displacement is its own (cos, sin) of the wave phase
+        x = x0 + a1 / k1 * 2.2 * np.cos(th1) + a2 / k2 * 2.2 * np.cos(th2)
+        h = a1 * np.sin(th1) + a2 * np.sin(th2)
+        yy = np.sin(tilt) * d * 0.45 + np.cos(tilt) * h * 1.6
+        return x + 1j * yy, np.clip(0.5 + 0.5 * h / max(a1 + a2, 1e-9), 0.0, 1.0)
+    if shape == "flame":
+        speed = 0.35 + 0.5 * u[:, 3]
+        age = ((u[:, 0] + phase * speed) % 1.0) ** 1.5  # fewer tracers in the thin tip
+        width = 0.75 * age**0.25 * (1.0 - age) ** 1.3  # a teardrop: pointed tip, narrow base
+        sway = 0.05 * age * np.sin(2.0 * np.pi * (0.7 * phase + 1.3 * age + u[:, 3]))
+        x = (u[:, 1] * 2.0 - 1.0) * width * (0.4 + 0.6 * u[:, 2]) + sway
+        y = -0.55 + 1.3 * age**0.85 + 0.12 * g[:, 0] * age**2  # licks of flame scatter the tip
+        return x + 1j * y, age
+    if shape == "cell":
+        nuc = u[:, 3] < 0.18
+        z = u[:, 0] * 2.0 - 1.0
+        az = 2.0 * np.pi * u[:, 1] + 0.35 * phase
+        ring = np.sqrt(np.maximum(1.0 - z * z, 0.0))
+        wobble = np.sin(3.0 * az + 1.1 * phase) * np.cos(2.0 * np.arcsin(z) + 0.7 * phase)
+        r = np.where(nuc, 0.28 * u[:, 2] ** (1 / 3), 0.78 * (1.0 + 0.07 * amplitude * wobble))
+        x, y = r * ring * np.cos(az), r * z
+        return x + 1j * y, np.where(nuc, 0.72, 0.04 + 0.2 * (0.5 + 0.5 * ring * np.sin(az)))
+    if shape == "human":
+        return _human(u, phase)
+    # galaxy: a bulge and two arms; angular speed falls with radius, so the arms wind up
+    r = 0.95 * u[:, 0] ** 0.75
+    arm = np.floor(u[:, 3] * 2.0)
+    bulge = u[:, 2] < 0.22
+    th = arm * np.pi + 5.0 * r + 0.6 * g[:, 0] / (0.4 + 2.0 * r) + 1.4 * phase / (0.25 + r)
+    rr = np.where(bulge, 0.17 * np.abs(g[:, 1]) ** 1.2 + 0.02, r)
+    th = np.where(bulge, 2.0 * np.pi * u[:, 1] + 0.5 * phase, th)
+    x = rr * np.cos(th)
+    y = rr * np.sin(th) * np.cos(tilt) + 0.04 * g[:, 1] * np.exp(-3.0 * rr)
+    return x + 1j * y, np.clip(0.8 * rr / 0.95, 0.0, 1.0)
+
+
+def _human(u, phase):
+    """A figure walking in place, side view, from capsules (limbs and trunk). Points are
+    shared out over the capsules by their size, so the figure keeps its look as it swings."""
+    th = 2.0 * np.pi * phase
+    bob = 0.015 * np.cos(2.0 * th)
+    hip = np.array([0.0, 0.0 + bob])
+    shoulder = np.array([0.02, 0.5 + bob])
+    head = np.array([0.04, 0.72 + bob])
+    segs = [(hip, shoulder, 0.13), (head, head, 0.1), (shoulder, head, 0.045)]  # trunk, head, neck
+
+    def limb(root, upper, lower, swing, bend, side, flip):
+        a = swing * np.sin(th + side * np.pi + flip)
+        joint = root + upper * np.array([np.sin(a), -np.cos(a)])
+        b = a - bend * (0.5 + 0.5 * np.cos(th + side * np.pi + flip + 0.6))
+        end = joint + lower * np.array([np.sin(b), -np.cos(b)])
+        return [
+            (root, joint, 0.06 if upper > 0.35 else 0.04),
+            (joint, end, 0.045 if upper > 0.35 else 0.032),
+        ]
+
+    for side in (0, 1):
+        segs += limb(hip, 0.42, 0.42, 0.45, 0.7, side, 0.0)  # legs
+        segs += limb(shoulder, 0.3, 0.28, 0.4, -0.35, side, np.pi)  # arms, against the legs
+    lengths = np.array([np.linalg.norm(b - a) + 2 * r for a, b, r in segs])
+    radii = np.array([r for *_, r in segs])
+    weight = lengths * radii
+    which = np.searchsorted(np.cumsum(weight) / weight.sum(), u[:, 2] % 0.999999)
+    A = np.array([a for a, _, _ in segs])[which]
+    B = np.array([b for _, b, _ in segs])[which]
+    R = radii[which]
+    alpha = 2.0 * np.pi * u[:, 1] * 7.0  # a spin round the limb unrelated to the place along it
+    rad = R * (0.55 + 0.45 * u[:, 3]) * np.sqrt(u[:, 3])
+    p = A + (B - A) * u[:, 0:1] + rad[:, None] * np.stack([np.cos(alpha), np.sin(alpha)], axis=1)
+    return p[:, 0] + 1j * (p[:, 1] - 0.1), np.clip(0.15 + 0.8 * (p[:, 1] + 0.8) / 1.6, 0.0, 1.0)
 
 
 def every_polynomial_count(degree: int, coefficients: tuple[float, ...]) -> int:
