@@ -83,15 +83,15 @@ A chord (2 members) or a convex polygon (3+ members) joining residues on a `Cloc
 
 ```python
 class Params(ParamsBase):
-    clock: str = Field(min_length=1)          # id of a ClockDiagram
-    members: tuple[int, ...]                  # 2..12 distinct residues, drawn in ring order
+    clock: str = Field(min_length=1)  # id of a ClockDiagram
+    members: tuple[int, ...]  # 2..12 distinct residues, drawn in ring order
     progress: float = Field(1.0, ge=0, le=1)  # draw-on along the outline (verb `create` style)
-    fill: float = Field(0.0, ge=0, le=1)      # fill opacity of a polygon (3+ members)
-    bend: float = 0.0                         # 2 members only: arc bulging toward the centre,
-                                              # sagitta = bend * chord length (0 = straight)
-    take: float = Field(0.0, ge=0, le=1)      # the chord and its members' dots fade out together
-    label: str = ""                           # text at the chord's midpoint, on the side away
-                                              # from the ring's centre
+    fill: float = Field(0.0, ge=0, le=1)  # fill opacity of a polygon (3+ members)
+    bend: float = 0.0  # 2 members only: arc bulging toward the centre,
+    # sagitta = bend * chord length (0 = straight)
+    take: float = Field(0.0, ge=0, le=1)  # the chord and its members' dots fade out together
+    label: str = ""  # text at the chord's midpoint, on the side away
+    # from the ring's centre
 ```
 
 - Members are sorted by residue before drawing, so a family {x, -x, 1/x, -1/x} on a clock
@@ -167,13 +167,13 @@ A grid of on/off cells: a register, a counter's rows, a Lights Out board.
 
 ```python
 class Params(ParamsBase):
-    rows: tuple[str, ...]                    # each a string of '0'/'1', all the same length
-    pos: Vec3 = (0.0, 0.0, 0.0)              # centre of the grid
-    cell: float = Field(0.4, gt=0)           # cell pitch in world units
-    gap: float = Field(0.15, ge=0, lt=1)     # share of the pitch left empty between cells
-    reveal: float = Field(1.0, ge=0, le=1)   # share of rows shown, top row first
-    col_labels: tuple[str, ...] = ()         # above the columns (e.g. "001".."111"), or empty
-    row_labels: tuple[str, ...] = ()         # left of the rows, or empty
+    rows: tuple[str, ...]  # each a string of '0'/'1', all the same length
+    pos: Vec3 = (0.0, 0.0, 0.0)  # centre of the grid
+    cell: float = Field(0.4, gt=0)  # cell pitch in world units
+    gap: float = Field(0.15, ge=0, lt=1)  # share of the pitch left empty between cells
+    reveal: float = Field(1.0, ge=0, le=1)  # share of rows shown, top row first
+    col_labels: tuple[str, ...] = ()  # above the columns (e.g. "001".."111"), or empty
+    row_labels: tuple[str, ...] = ()  # left of the rows, or empty
 ```
 
 Validation: 1-64 rows and columns, only '0'/'1', equal lengths, label counts match or are
@@ -192,11 +192,11 @@ serves a Lights Out stencil, a press (a plus), or a highlighted run of bits.
 
 ```python
 class Params(ParamsBase):
-    grid: str = Field(min_length=1)            # id of a BitGrid
-    cells: tuple[tuple[int, int], ...]         # (row, col) pairs, at least one, distinct
-    outline: float = Field(1.0, ge=0, le=1)    # outline opacity
-    fill: float = Field(0.0, ge=0, le=1)       # fill opacity over the cells (a press flash)
-    badge: bool = False                        # draw "k lit · even/odd" beside the stencil
+    grid: str = Field(min_length=1)  # id of a BitGrid
+    cells: tuple[tuple[int, int], ...]  # (row, col) pairs, at least one, distinct
+    outline: float = Field(1.0, ge=0, le=1)  # outline opacity
+    fill: float = Field(0.0, ge=0, le=1)  # fill opacity over the cells (a press flash)
+    badge: bool = False  # draw "k lit · even/odd" beside the stencil
 ```
 
 The outline is the union's boundary: every cell edge that belongs to exactly one cell of
@@ -254,15 +254,15 @@ lattice. For p ≡ 3 mod 4: `sqrt_minus_one` is None.
 class Params(ParamsBase):
     p: int = Field(13, ge=2, le=97)
     a: int = 5
-    half: int = Field(6, ge=1, le=40)         # window -half <= x, y < half (lattice units)
-    pos: Vec3 = (0.0, 0.0, 0.0)               # where the origin sits
-    unit: float = Field(0.25, gt=0)           # world units per lattice step
-    turn: float = Field(0.0, ge=0, le=1)      # a ghost copy rotated by turn * 90 degrees
-                                              # about the origin (0: no ghost)
-    square: float = Field(0.0, ge=0, le=1)    # fade in the cells of the reduced basis (a
-                                              # square grid when a^2 = -1 mod p)
+    half: int = Field(6, ge=1, le=40)  # window -half <= x, y < half (lattice units)
+    pos: Vec3 = (0.0, 0.0, 0.0)  # where the origin sits
+    unit: float = Field(0.25, gt=0)  # world units per lattice step
+    turn: float = Field(0.0, ge=0, le=1)  # a ghost copy rotated by turn * 90 degrees
+    # about the origin (0: no ghost)
+    square: float = Field(0.0, ge=0, le=1)  # fade in the cells of the reduced basis (a
+    # square grid when a^2 = -1 mod p)
     color_by: Literal["none", "column"] = "none"  # "column": hue by x mod p (colormap)
-    grid: float = Field(0.0, ge=0, le=1)      # faint integer grid behind the dots
+    grid: float = Field(0.0, ge=0, le=1)  # faint integer grid behind the dots
 ```
 
 Dots via `strokes.disc_batch`. The ghost is drawn faint (`color` role), the real dots in
