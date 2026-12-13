@@ -35,6 +35,7 @@ _ALIAS = {
     "phasor.domains.sweep": "sweep",
     "phasor.domains.ndlattice": "nd",
     "phasor.domains.net": "net",
+    "phasor.domains.bits": "bits",
     "phasor.domains.waves": "ac",  # wave fields are named through ``ac``
 }
 

@@ -46,6 +46,7 @@ _MODULES = {  # domain modules: ``from phasor import cx``
     "sweep": "phasor.domains.sweep",
     "nd": "phasor.domains.ndlattice",
     "net": "phasor.domains.net",
+    "bits": "phasor.domains.bits",
 }
 
 __all__ = ["__version__", *_LAZY, *_MODULES]

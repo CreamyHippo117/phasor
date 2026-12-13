@@ -251,6 +251,12 @@ glow = "strong"
 glow = "strong"
 color = "secondary"
 
+[defaults.bit_grid.style]
+glow = "soft"
+
+[defaults.stencil.style]
+glow = "soft"
+
 [defaults.matrix.style]
 glow = "soft"
 
