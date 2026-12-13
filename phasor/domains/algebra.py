@@ -12,7 +12,7 @@ The numerics (the groups themselves) are in ``algebra_math``.
 from __future__ import annotations
 
 import math
-from typing import Any, ClassVar
+from typing import Any, ClassVar, Literal
 
 import numpy as np
 from pydantic import Field, field_validator, model_validator
@@ -21,7 +21,16 @@ from phasor.core.objects import Bounds, DrawContext, ObjectBase, ParamsBase, Pas
 from phasor.core.state import SceneState
 from phasor.core.values import Vec3
 from phasor.domains import algebra_math as am
-from phasor.domains.strokes import arrow, circle, disc, polyline, with_alpha
+from phasor.domains.strokes import (
+    arrow,
+    circle,
+    disc,
+    disc_batch,
+    lut_colors,
+    polyline,
+    polylines,
+    with_alpha,
+)
 
 
 def group_named(name: str) -> am.Group:
@@ -905,3 +914,138 @@ class Permutation(ObjectBase):
                 col = with_alpha(me.style["color"], p.opacity)
             disc(ctx, cam, x, size * 0.42, color=col, glow=me.style["glow"])
             ctx.text(str(i + 1), x, size * 0.8, color=(0.02, 0.02, 0.04, p.opacity))
+
+
+# ---------------------------------------------------------------- ModLattice
+
+
+@register
+class ModLattice(ObjectBase):
+    """The lattice of integer points (x, y) with y = a*x (mod p), a window of dots. A ghost
+    copy turns a quarter turn about the origin (``turn`` 0 to 1): it lands on the dots exactly
+    when a^2 = -1 (mod p), and between them otherwise. ``square`` fades in the cells of the
+    reduced basis (tilted squares when a^2 = -1), ``color_by="column"`` hues each dot by
+    x mod p, ``grid`` a faint integer grid behind.
+
+    The viewer sees bright dots (``accent``), a faint ghost (``color``), and the cells' edges.
+    ``two_squares`` is (u, v) with u > v > 0 and u^2 + v^2 = p, the sides of the square cell,
+    only when the lattice survives the quarter turn: p = 13, a = 5 gives (3, 2); the cell's
+    sides are (3, 2) and (-2, 3). Everything is a pure function of the parameters."""
+
+    type: ClassVar[str] = "mod_lattice"
+    Style: ClassVar = {
+        "color": ("emphasis", "muted"),
+        "accent": ("emphasis", "highlight"),
+        "colormap": ("colormap", "phase"),
+        "stroke": ("stroke", "hairline"),
+        "size": ("text", "annotation"),
+        "glow": ("glow", "none"),
+    }
+
+    class Params(ParamsBase):
+        p: int = Field(13, ge=2, le=97)
+        a: int = 5
+        half: int = Field(6, ge=1, le=40)  # window -half <= x, y < half (lattice units)
+        pos: Vec3 = (0.0, 0.0, 0.0)  # where the origin sits
+        unit: float = Field(0.25, gt=0)  # world units per lattice step
+        turn: float = Field(0.0, ge=0, le=1)  # a ghost rotated by turn * 90 degrees (0: none)
+        square: float = Field(0.0, ge=0, le=1)  # fade in the cells of the reduced basis
+        color_by: Literal["none", "column"] = "none"  # "column": hue by x mod p
+        grid: float = Field(0.0, ge=0, le=1)  # faint integer grid behind the dots
+
+    def _dots(self, p) -> np.ndarray:
+        return am.lattice_dots(p.p, p.a % p.p, p.half)
+
+    def _world(self, p, xy) -> np.ndarray:
+        xy = np.asarray(xy, dtype=np.float64).reshape(-1, 2)
+        out = np.zeros((len(xy), 3))
+        out[:, :2] = xy * p.unit
+        return out + np.asarray(p.pos, dtype=np.float64)
+
+    def _invariant(self, p) -> bool:
+        return (p.a * p.a + 1) % p.p == 0
+
+    def _ghost(self, p) -> np.ndarray:
+        """The dots turned by ``turn`` quarter turns, kept inside the half-open window."""
+        d = self._dots(p).astype(np.float64)
+        ang = p.turn * math.pi / 2
+        c, s = math.cos(ang), math.sin(ang)
+        g = np.stack([c * d[:, 0] - s * d[:, 1], s * d[:, 0] + c * d[:, 1]], axis=1)
+        h = p.half + 1e-9
+        return g[np.all((g >= -h) & (g < p.half - 1e-9), axis=1)]
+
+    def world_bounds(self, state: SceneState) -> Bounds:
+        p = self.me(state).params
+        h = p.half
+        corners = np.array([[-h, -h], [h, -h], [h, h], [-h, h]])
+        return Bounds.of_points(self._world(p, corners), pad=0.1)
+
+    def features(self, state: SceneState) -> dict[str, np.ndarray]:
+        p = self.me(state).params
+        return {"dots": self._world(p, self._dots(p))}
+
+    def semantics(self, state: SceneState) -> dict[str, Any]:
+        p = self.me(state).params
+        u, v = am.reduced_basis(p.p, p.a % p.p)
+        inv = self._invariant(p)
+        sq = None
+        if inv:
+            sq = (int(max(abs(u[0]), abs(u[1]))), int(min(abs(u[0]), abs(u[1]))))
+        return {
+            "kind": "mod_lattice",
+            "p": p.p,
+            "a": p.a % p.p,
+            "a_squared_mod_p": (p.a * p.a) % p.p,
+            "quarter_turn_invariant": inv,
+            "shortest": {"vector": [int(u[0]), int(u[1])], "squared_length": int(u @ u)},
+            "basis": [[int(u[0]), int(u[1])], [int(v[0]), int(v[1])]],
+            "dots": len(self._dots(p)),
+            "density": 1.0 / p.p,
+            "two_squares": sq,
+        }
+
+    def draw(self, ctx: DrawContext, state: SceneState, pass_: Pass) -> None:
+        me = self.me(state)
+        p = me.params
+        cam = state.camera_for(me)
+        c = np.asarray(p.pos, dtype=np.float64)
+        upp = float(cam.units_per_height(c))
+        w = me.style["stroke"] * upp
+        gl = float(me.style.get("glow", 1.0))
+        h = p.half
+        if p.grid > 0:
+            ks = np.arange(-h, h + 1, dtype=np.float64)
+            horiz = np.stack([np.stack([np.full_like(ks, -h), ks], 1),
+                              np.stack([np.full_like(ks, h), ks], 1)], axis=1)  # fmt: skip
+            vert = horiz[:, :, ::-1]
+            lines = np.concatenate([horiz, vert])
+            pts = self._world(p, lines.reshape(-1, 2)).reshape(len(lines), 2, 3)
+            polylines(ctx, cam, pts, w * 0.5,
+                      color=with_alpha(me.style["color"], p.opacity * 0.25 * p.grid))  # fmt: skip
+        dots = self._dots(p)
+        if p.square > 0 and len(dots):
+            u, v = am.reduced_basis(p.p, p.a % p.p)
+            segs = []
+            for step in (u, v):
+                end = dots + step
+                ok = np.all((end >= -h) & (end < h), axis=1)
+                for d, e in zip(dots[ok], end[ok], strict=True):
+                    segs.append([d, e])
+            if segs:
+                pts = self._world(p, np.asarray(segs, dtype=np.float64).reshape(-1, 2))
+                polylines(ctx, cam, pts.reshape(-1, 2, 3), w * 1.5,
+                          color=with_alpha(me.style["accent"], p.opacity * 0.7 * p.square),
+                          glow=gl)  # fmt: skip
+        r = min(me.style["size"] * upp * 0.3, p.unit * 0.3)
+        if p.turn > 0:
+            ghost = self._ghost(p)
+            disc_batch(ctx, cam, self._world(p, ghost), r * 0.8,
+                       colors=with_alpha(me.style["color"], p.opacity * 0.55), glow=gl)  # fmt: skip
+        if len(dots):
+            if p.color_by == "column":
+                lut = np.asarray(me.style["colormap"], dtype=np.float64)
+                cols = lut_colors(lut, (dots[:, 0] % p.p) / p.p)
+                cols[:, 3] = p.opacity
+            else:
+                cols = with_alpha(me.style["accent"], p.opacity)
+            disc_batch(ctx, cam, self._world(p, dots), r, colors=cols, glow=gl)
