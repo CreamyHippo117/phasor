@@ -1417,6 +1417,30 @@ assert info("cosets")["normal"] and info("cosets")["quotient"]["order"] == 4
 assert info("green")["theorem_holds"]
 ```
 
+**Chords on a residue clock.** `ClockDiagram(show="nonzero"|"units", orbit=0)` keeps only some
+residues (`"units"`: gcd(k, n) = 1; the semantics list them in `shown`) and turns the subgroup
+highlighting down (`orbit` 0..1: 0 is a plain ring of equal dots); `clock.point(state, k)` is
+the world position of residue k. `algebra.Chord(clock="id", members=(x, -x, ...))` joins dots of
+that clock: two members make a chord (`bend` curves it toward the centre, `label` sits beside it,
+away from the centre), three or more a convex polygon (`fill` lights it). `progress` draws it on
+and `take` fades it out together with its members' dots, so a family can be taken off the clock.
+`algebra_math.unit_families(n)` gives the orbits of {x, -x, 1/x, -1/x} on the units mod n.
+
+```python
+from phasor import Scene, algebra
+from phasor.domains import algebra_math as am
+
+ck = Scene("chords", passes=None, look="none")
+ck.add(algebra.ClockDiagram(id="dial", n=13, show="nonzero", orbit=0.0))
+fams = am.unit_families(13)
+assert fams == [(1, 12), (2, 6, 7, 11), (3, 4, 9, 10), (5, 8)]
+ck.add(algebra.Chord(id="trap", clock="dial", members=fams[1], fill=0.4))
+ck.add(algebra.Chord(id="five", clock="dial", members=fams[3], label="5 · 5 = -1"))
+seen = ck.engine.inspect(0.0, id="trap")["objects"][0]["semantic"]
+assert seen["members"] == [2, 6, 7, 11] and seen["closed"] and seen["take"] == 0.0
+assert ck.engine.inspect(0.0, id="dial")["objects"][0]["semantic"]["shown"] == list(range(1, 13))
+```
+
 
 **Heat maps in the prism look.** `pde.Field`, `pde.Slice`, `acoustics.PressureSlice` and
 `fourier.Spectrogram` take `smooth` (bicubic between grid values) and `isolines` (that many

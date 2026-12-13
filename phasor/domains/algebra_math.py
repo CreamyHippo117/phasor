@@ -328,3 +328,24 @@ def sign(p) -> int:
 
 def perm_order(p) -> int:
     return math.lcm(1, *(len(c) for c in cycles(p)))
+
+
+# ---------------------------------------------------------------- chord families on a clock
+
+
+def unit_families(n: int) -> list[tuple[int, ...]]:
+    """The orbits of ``{x, -x, 1/x, -1/x}`` on the units mod ``n``: each family sorted, the
+    list sorted by first element. Mod 13 these are (1, 12), (2, 6, 7, 11), (3, 4, 9, 10),
+    (5, 8): the 2-element ones are the fixed points of ``x -> 1/x`` up to sign, so one holds
+    ``x`` with ``x**2 = -1`` (when there is such an ``x``)."""
+    units = [k for k in range(1, n) if math.gcd(k, n) == 1]
+    seen: set[int] = set()
+    out: list[tuple[int, ...]] = []
+    for x in units:
+        if x in seen:
+            continue
+        inv = pow(x, -1, n)
+        fam = tuple(sorted({x, (-x) % n, inv, (-inv) % n}))
+        seen.update(fam)
+        out.append(fam)
+    return sorted(out)
