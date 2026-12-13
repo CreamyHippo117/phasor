@@ -37,6 +37,7 @@ REQUIRED = {
     "phasor_field": {"poles": [[0.9, 0.3], [0.5, -0.6]], "frame_ticks": 1.0},
     "equation": {"parts": ["$e^{i\\pi}$", "$+1=0$"]},
     "band": {"values": [0.0, 0.5, 1.0]},
+    "mod_lattice": {"p": 13, "a": 5},
     "line": {"points": [[0, 0, 0], [1, 1, 0]]},
     "text": {"text": "hello $x^2$"},
     "wavefront": {"radius": 1.0},  # 0: not emitted yet

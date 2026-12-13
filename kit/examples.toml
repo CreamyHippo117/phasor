@@ -301,3 +301,8 @@ teaches = "Poisson summation: copies of a bump summed into a periodic function, 
 kind = "physics"
 tier = "technique"
 teaches = "A room's standing-wave pressure painted on its walls, an axial note gliding into an oblique one"
+
+[examples.two_squares_lattice]
+kind = "fourier_linalg"
+tier = "technique"
+teaches = "The lattice y = a x mod 13 with a ghost turned a quarter turn: it misses the dots for slope 3 and lands on them for slope 5, where the lattice is a grid of tilted squares of side (3, 2)"

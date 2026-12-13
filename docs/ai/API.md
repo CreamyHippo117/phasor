@@ -1441,6 +1441,27 @@ assert seen["members"] == [2, 6, 7, 11] and seen["closed"] and seen["take"] == 0
 assert ck.engine.inspect(0.0, id="dial")["objects"][0]["semantic"]["shown"] == list(range(1, 13))
 ```
 
+**`algebra.ModLattice(p=13, a=5, half=6, turn=, square=, color_by=, grid=)`**: the integer
+points `(x, y)` with `y = a x (mod p)` in the window `-half <= x, y < half`, as dots. `turn`
+(0 to 1) draws a ghost copy rotated by that share of a quarter turn: at 1 it lands on the dots
+exactly when `a^2 = -1 (mod p)` and between them otherwise. `square` fades in the cells of the
+reduced basis (tilted squares then). Semantics: `quarter_turn_invariant`, `shortest`, `basis`,
+`dots`, and `two_squares`, `(u, v)` with `u > v > 0` and `u^2 + v^2 = p` (for `p = 13, a = 5`:
+`(3, 2)`, the cell's sides being `(3, 2)` and `(-2, 3)`), `None` when the lattice does not turn.
+The numerics (`sqrt_minus_one`, `lattice_dots`, `reduced_basis`) are in `domains/algebra_math.py`.
+
+```python
+from phasor import Scene, algebra
+
+lat = Scene("lattice", passes=None)
+lat.add(algebra.ModLattice(id="five", p=13, a=5, turn=1.0))
+lat.add(algebra.ModLattice(id="three", p=13, a=3, turn=1.0, pos=(8, 0, 0)))
+five = lat.engine.inspect(0.0, id="five")["objects"][0]["semantic"]
+three = lat.engine.inspect(0.0, id="three")["objects"][0]["semantic"]
+assert five["quarter_turn_invariant"] and five["two_squares"] == (3, 2)  # u > v > 0
+assert five["basis"] == [[3, 2], [-2, 3]]
+assert not three["quarter_turn_invariant"] and three["two_squares"] is None
+```
 
 **Heat maps in the prism look.** `pde.Field`, `pde.Slice`, `acoustics.PressureSlice` and
 `fourier.Spectrogram` take `smooth` (bicubic between grid values) and `isolines` (that many

@@ -349,3 +349,69 @@ def unit_families(n: int) -> list[tuple[int, ...]]:
         seen.update(fam)
         out.append(fam)
     return sorted(out)
+
+
+# ---------------------------------------------------------------- the quarter-turn lattice
+
+
+def sqrt_minus_one(p: int) -> int | None:
+    """The smaller root of x^2 = -1 (mod p) in 0..p-1, or None when there is none (every prime
+    p = 3 mod 4, and 2 has the single root 1)."""
+    p = int(p)
+    if p < 2:
+        raise ValueError("p must be at least 2")
+    for x in range(p):
+        if (x * x + 1) % p == 0:
+            return x
+    return None
+
+
+def lattice_dots(p: int, a: int, half: int) -> np.ndarray:
+    """Integer points (x, y), -half <= x, y < half (half-open, so a window of side 2*half that
+    p divides holds exactly 2*half/p dots in every column), with y = a*x (mod p). (N, 2) int64,
+    ordered by x then y."""
+    p, half = int(p), int(half)
+    xs = np.arange(-half, half)
+    ys = np.arange(-half, half)
+    x, y = np.meshgrid(xs, ys, indexing="ij")
+    keep = (y - int(a) * x) % p == 0
+    return np.stack([x[keep], y[keep]], axis=1).astype(np.int64)
+
+
+def _in_lattice(p: int, a: int, v) -> bool:
+    return (int(v[1]) - int(a) * int(v[0])) % p == 0
+
+
+def reduced_basis(p: int, a: int) -> tuple[np.ndarray, np.ndarray]:
+    """Lagrange-Gauss reduction of the lattice basis (1, a), (0, p): returns (u, v), u a
+    shortest vector, v a shortest independent one, det(u, v) = p > 0.
+
+    Signs are fixed so the answer is unique: when the lattice is invariant under the quarter
+    turn (x, y) -> (-y, x) (that is a^2 = -1 mod p), u is the one of its four turns in the
+    first quadrant (x > 0, y >= 0) and v = (-u_y, u_x); for p = 13, a = 5: u = (3, 2),
+    v = (-2, 3). Otherwise u has x > 0 (or x = 0 and y > 0), and v is signed for det = p."""
+    p, a = int(p), int(a) % int(p)
+    u, v = (1, a), (0, p)
+
+    def dot(s, t):
+        return s[0] * t[0] + s[1] * t[1]
+
+    if dot(u, u) > dot(v, v):
+        u, v = v, u
+    while True:
+        uu = dot(u, u)
+        m = (2 * dot(u, v) + uu) // (2 * uu)  # round(u.v / u.u), exact in integers
+        v = (v[0] - m * u[0], v[1] - m * u[1])
+        if dot(v, v) < uu:
+            u, v = v, u
+        else:
+            break
+    if u[0] < 0 or (u[0] == 0 and u[1] < 0):
+        u = (-u[0], -u[1])
+    if _in_lattice(p, a, (-u[1], u[0])) and dot(u, u) == p:  # invariant: the square lattice
+        while not (u[0] > 0 and u[1] >= 0):
+            u = (-u[1], u[0])
+        v = (-u[1], u[0])
+    elif u[0] * v[1] - u[1] * v[0] < 0:
+        v = (-v[0], -v[1])
+    return np.array(u, dtype=np.int64), np.array(v, dtype=np.int64)
