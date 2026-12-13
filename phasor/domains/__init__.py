@@ -5,6 +5,7 @@ from phasor.domains import (
     acoustics,
     algebra,
     basic,
+    bits,
     calc,
     cloud,
     convolution,
@@ -23,6 +24,6 @@ from phasor.domains import (
     unfold,
 )  # fmt: skip
 
-__all__ = ["acoustics", "algebra", "basic", "calc", "cloud", "convolution", "cx", "dynamics",
-           "filters", "fourier", "geometry", "linalg", "media", "ndlattice", "net", "network",
-           "pde", "sweep", "unfold"]  # fmt: skip
+__all__ = ["acoustics", "algebra", "basic", "bits", "calc", "cloud", "convolution", "cx",
+           "dynamics", "filters", "fourier", "geometry", "linalg", "media", "ndlattice", "net",
+           "network", "pde", "sweep", "unfold"]  # fmt: skip

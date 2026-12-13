@@ -1417,6 +1417,51 @@ assert info("cosets")["normal"] and info("cosets")["quotient"]["order"] == 4
 assert info("green")["theorem_holds"]
 ```
 
+**Chords on a residue clock.** `ClockDiagram(show="nonzero"|"units", orbit=0)` keeps only some
+residues (`"units"`: gcd(k, n) = 1; the semantics list them in `shown`) and turns the subgroup
+highlighting down (`orbit` 0..1: 0 is a plain ring of equal dots); `clock.point(state, k)` is
+the world position of residue k. `algebra.Chord(clock="id", members=(x, -x, ...))` joins dots of
+that clock: two members make a chord (`bend` curves it toward the centre, `label` sits beside it,
+away from the centre), three or more a convex polygon (`fill` lights it). `progress` draws it on
+and `take` fades it out together with its members' dots, so a family can be taken off the clock.
+`algebra_math.unit_families(n)` gives the orbits of {x, -x, 1/x, -1/x} on the units mod n.
+
+```python
+from phasor import Scene, algebra
+from phasor.domains import algebra_math as am
+
+ck = Scene("chords", passes=None, look="none")
+ck.add(algebra.ClockDiagram(id="dial", n=13, show="nonzero", orbit=0.0))
+fams = am.unit_families(13)
+assert fams == [(1, 12), (2, 6, 7, 11), (3, 4, 9, 10), (5, 8)]
+ck.add(algebra.Chord(id="trap", clock="dial", members=fams[1], fill=0.4))
+ck.add(algebra.Chord(id="five", clock="dial", members=fams[3], label="5 · 5 = -1"))
+seen = ck.engine.inspect(0.0, id="trap")["objects"][0]["semantic"]
+assert seen["members"] == [2, 6, 7, 11] and seen["closed"] and seen["take"] == 0.0
+assert ck.engine.inspect(0.0, id="dial")["objects"][0]["semantic"]["shown"] == list(range(1, 13))
+```
+
+**`algebra.ModLattice(p=13, a=5, half=6, turn=, square=, color_by=, grid=)`**: the integer
+points `(x, y)` with `y = a x (mod p)` in the window `-half <= x, y < half`, as dots. `turn`
+(0 to 1) draws a ghost copy rotated by that share of a quarter turn: at 1 it lands on the dots
+exactly when `a^2 = -1 (mod p)` and between them otherwise. `square` fades in the cells of the
+reduced basis (tilted squares then). Semantics: `quarter_turn_invariant`, `shortest`, `basis`,
+`dots`, and `two_squares`, `(u, v)` with `u > v > 0` and `u^2 + v^2 = p` (for `p = 13, a = 5`:
+`(3, 2)`, the cell's sides being `(3, 2)` and `(-2, 3)`), `None` when the lattice does not turn.
+The numerics (`sqrt_minus_one`, `lattice_dots`, `reduced_basis`) are in `domains/algebra_math.py`.
+
+```python
+from phasor import Scene, algebra
+
+lat = Scene("lattice", passes=None)
+lat.add(algebra.ModLattice(id="five", p=13, a=5, turn=1.0))
+lat.add(algebra.ModLattice(id="three", p=13, a=3, turn=1.0, pos=(8, 0, 0)))
+five = lat.engine.inspect(0.0, id="five")["objects"][0]["semantic"]
+three = lat.engine.inspect(0.0, id="three")["objects"][0]["semantic"]
+assert five["quarter_turn_invariant"] and five["two_squares"] == (3, 2)  # u > v > 0
+assert five["basis"] == [[3, 2], [-2, 3]]
+assert not three["quarter_turn_invariant"] and three["two_squares"] is None
+```
 
 **Heat maps in the prism look.** `pde.Field`, `pde.Slice`, `acoustics.PressureSlice` and
 `fourier.Spectrogram` take `smooth` (bicubic between grid values) and `isolines` (that many
@@ -1769,6 +1814,47 @@ star.at(5.0).to("echoes.arms", 16.0, duration=6.0)  # thirteen more loops: the f
 early = star.engine.inspect(4.8, id="echoes")["objects"][0]["semantic"]
 late = star.engine.inspect(11.0, id="echoes")["objects"][0]["semantic"]
 assert early["arms_shown"] == 3 and late["heard"] > 100 * early["heard"]
+```
+
+## Bits: binary arrays as vectors over GF(2) (`bits`)
+
+`bits.BitGrid` draws a grid of on and off cells: a register, the rows of a counter, a Lights
+Out board. A lit cell is a filled square (`accent`), a dark one a faint outline (`color`), so
+the whole grid stays visible. `rows` is a tuple of `'0'`/`'1'` strings (1 to 64, all one
+length, most significant bit first), `pos` the centre, `cell` the pitch, `gap` the empty share
+of it. `reveal` (0 to 1) shows the rows top first, so a counter fills in; `col_labels` and
+`row_labels` name the columns and rows. To change a bit write the whole row set at a marker,
+`s.at("m").set("reg.rows", (...))` (or `morph` in a narrated scene), since a parameter keeps its
+shape. Semantics: `rows`, `n_rows`, `n_cols`, `values` (each row as an int), `popcount` and
+`parity` per row, `shown`. Features: `lit`, the centres of the lit cells. Partners read it with
+`cell_center(state, r, c)` and `pitch(state)`.
+
+`bits.Stencil` outlines a set of cells of a grid (`grid`: its id, `cells`: `(row, col)` pairs)
+as the boundary of their union: only the cell edges that belong to exactly one cell, so a plus
+is one outline. `fill` washes the cells (a press flash), `outline` is the outline's opacity, and
+`badge=True` writes "k lit · even" beside the grid. Semantics: `grid`, `cells`, `lit_inside`,
+`parity`. A missing grid or cells off the board draw nothing (`grid_missing` is true). The maths
+is `bits_math`: `bits_of`, `value_of`, `gray`, `gray_inverse`, `carry_mask` (the bits that flip
+from n to n+1), `syndrome` (XOR of the 1-based positions of the lit bits), `gf2_rank`,
+`gf2_nullspace`, `plus`, `lights_out_matrix` and `chase` (light chasing). Examples:
+`examples/gray_code.py`, `examples/lights_out.py`.
+
+```python
+from phasor import Scene, bits
+from phasor.domains import bits_math as bm
+
+assert bm.syndrome("1011101") == 0b100  # the flipped bit is at position 4
+s = Scene("register", look="prism", passes=None)
+s.add(bits.BitGrid(id="reg", rows=("1011001",), cell=0.5))
+s.add(bits.Stencil(id="run", grid="reg", cells=((0, 0), (0, 1), (0, 2), (0, 3))))
+s.marker("flip", 1.0)
+s.at("flip").set("reg.rows", ("1111001",))
+reg = s.engine.inspect(0.0, id="reg")["objects"][0]["semantic"]
+assert reg["values"] == [0b1011001] and reg["popcount"] == [4] and reg["parity"] == ["even"]
+run = s.engine.inspect(0.0, id="run")["objects"][0]["semantic"]
+assert run["lit_inside"] == 3 and run["parity"] == "odd"
+after = s.engine.inspect(2.0, id="run")["objects"][0]["semantic"]
+assert after["lit_inside"] == 4 and after["parity"] == "even"
 ```
 
 ## Graphs and networks (`nw`)
