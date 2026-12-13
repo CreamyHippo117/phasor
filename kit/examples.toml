@@ -282,6 +282,16 @@ kind = "basics"
 tier = "technique"
 teaches = "A smooth gradient strip along a log-frequency axis that slides with the ridge it shades"
 
+[examples.gray_code]
+kind = "basics"
+tier = "technique"
+teaches = "Binary arrays as grids of cells: a counter, the carry staircases that flip, and the Gray column that flips one cell a step"
+
+[examples.lights_out]
+kind = "motion"
+tier = "technique"
+teaches = "Plus-shaped stencils flash and flip a Lights Out board: twelve presses of a quiet pattern leave it dark, and the parity badge stays even"
+
 [examples.lift_term]
 kind = "motion"
 tier = "technique"

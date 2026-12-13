@@ -155,6 +155,12 @@ glow = "soft"
 [defaults.clock_diagram.style]
 glow = "strong"
 
+[defaults.bit_grid.style]
+glow = "soft"
+
+[defaults.stencil.style]
+glow = "soft"
+
 [defaults.matrix.style]
 glow = "soft"
 
