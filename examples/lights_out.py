@@ -33,13 +33,15 @@ board = np.zeros((R, C), dtype=np.uint8)
 s = Scene("lights_out")
 s.set("camera.center", (0.0, 0.0, 0.0))
 s.set("camera.height", 8.0)
-s.add(bits.BitGrid(id="board", rows=rows_of(board), pos=(-4.2, 0.0, 0), cell=0.9))
+s.add(bits.BitGrid(id="board", rows=rows_of(board), pos=(0.0, 0.0, 0), cell=0.9))  # centred
 s.add(bits.Stencil(id="quiet_a", grid="board", cells=a_cells, badge=True, opacity=0.0,
                    style={"size": "label"}))  # fmt: skip
-s.add(bits.BitGrid(id="board_b", rows=rows_of(board), pos=(1.8, 0.0, 0), cell=0.9, opacity=0.0))
+s.add(bits.BitGrid(id="board_b", rows=rows_of(board), pos=(2.0, 0.0, 0), cell=0.9, opacity=0.0))
 s.add(bits.Stencil(id="quiet_b", grid="board_b", cells=b_cells, badge=True, opacity=0.0,
                    style={"size": "label"}))  # fmt: skip
 s.add(Text(id="title", text="twelve presses, nothing changes", pos=(8 / 9, 0.07),
+           layer="overlay", style={"size": "title"}))  # fmt: skip
+s.add(Text(id="title_b", text="every press keeps both counts even", pos=(8 / 9, 0.07),
            layer="overlay", style={"size": "title"}))  # fmt: skip
 
 s.marker("start", 0.3)
@@ -59,12 +61,14 @@ for r, c in a_cells:
     s.at(name, 0.6).exit(pid)
     t += 1.3
 assert not board.any()  # twelve presses and the board is dark again
-s.marker("show", t + 0.5)
-s.at("show").reveal("quiet_a", "board_b", "quiet_b")
+s.marker("room", t + 0.3)  # the board slides left to make room for its twin
+s.at("room").morph("board.pos", (-4.4, 0.0, 0.0)).exit("title")
+s.marker("show", t + 1.8)
+s.at("show").reveal("quiet_a", "board_b", "quiet_b", "title_b")
 # six random presses on both boards: each plus covers 0 or 2 cells of either quiet pattern,
 # so both badges keep reading "even"
 rng = np.random.default_rng(7)
-t += 2.0
+t += 3.3
 for k in range(6):
     r, c = int(rng.integers(R)), int(rng.integers(C))
     for i, j in bm.plus(r, c, R, C):

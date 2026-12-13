@@ -47,6 +47,7 @@
 - `arrow`: flash, start, end
 - `axes`: flash, dims, x_range, y_range, z_range, pos, scale, tick, labels
 - `band`: flash, values, positions, axis, extent, log, pos, scale, mode, value_range, edge_fade
+- `bit_grid`: flash, rows, pos, cell, gap, reveal, col_labels, row_labels
 - `callout`: flash, target, shape, pad, progress
 - `cayley_graph`: flash, group, generators, pos, r, draw
 - `cayley_table`: flash, group, pos, cell, reveal, subgroup, cosets
@@ -114,6 +115,7 @@
 - `spectrogram`: flash, smooth, isolines, hue_cycles, hue, fade, ambient, contrast, f0, f1, signal, wav, duration, fs, nwin, hop, window, fmax, playhead, pos, size
 - `spectrum`: flash, frequencies, amplitudes, window, samples, fs, pos, extent, bins
 - `star_lattice`: flash, loops, delays, directions, fan, spacing, by_delay, origin, max_time, max_order, max_points, arms, time, rise, decay, afterglow, swell, white, flash_style, lap_gain, color_by, arm_values, hue, hue_span, point_size, arm_opacity, crowd
+- `stencil`: flash, grid, cells, outline, fill, badge
 - `strange_attractor`: flash, system, sigma, rho, beta, seed, t_end, progress, pos, size
 - `subgroup_lattice`: flash, group, pos, width, height
 - `sweep_front`: flash, lattice, rim, veil, rings, sectors

@@ -19,19 +19,33 @@ stairs = ("0001", "0011", "0111", "1111")
 code = tuple("".join(map(str, bm.bits_of(bm.gray(n), W))) for n in range(N))
 steps = tuple("".join(map(str, bm.bits_of(bm.gray(n) ^ bm.gray(n + 1), W))) for n in range(N - 1))
 
+# Column centres, the picture centred in the frame (camera height 8, so 1 unit = 1/8 height).
+X = {"counter": -4.7, "flips": -2.7, "stairs": -0.2, "gray": 2.7, "steps": 4.7}
+COLUMN = {"count": "counter", "flip": "flips", "gray": "gray", "step": "steps"}
+
+
+def over(x: float) -> float:
+    """The overlay position (frame heights from the left) above world x."""
+    return 8 / 9 + x / 8
+
+
 s = Scene("gray_code")
 s.set("camera.center", (0.0, 0.0, 0.0))
 s.set("camera.height", 8.0)
 cell = 0.4
-s.add(bits.BitGrid(id="counter", rows=counter, pos=(-5.6, -0.3, 0), cell=cell, reveal=0.0,
+s.add(bits.BitGrid(id="counter", rows=counter, pos=(X["counter"], -0.3, 0), cell=cell, reveal=0.0,
                    col_labels=("8", "4", "2", "1")))  # fmt: skip
-s.add(bits.BitGrid(id="flips", rows=flips, pos=(-3.6, -0.3, 0), cell=cell, reveal=0.0))
-s.add(bits.BitGrid(id="stairs", rows=stairs, pos=(-1.1, 0.6, 0), cell=0.5, opacity=0.0))
-s.add(bits.BitGrid(id="gray", rows=code, pos=(1.8, -0.3, 0), cell=cell, reveal=0.0))
-s.add(bits.BitGrid(id="steps", rows=steps, pos=(3.8, -0.3, 0), cell=cell, reveal=0.0))
-s.add(Text(id="t_count", text="count", pos=(0.12, 0.07), layer="overlay"))
-s.add(Text(id="t_flip", text="what flips", pos=(0.3, 0.07), layer="overlay"))
-s.add(Text(id="t_gray", text="Gray code", pos=(0.67, 0.07), layer="overlay"))
+s.add(bits.BitGrid(id="flips", rows=flips, pos=(X["flips"], -0.3, 0), cell=cell, reveal=0.0))
+s.add(bits.BitGrid(id="stairs", rows=stairs, pos=(X["stairs"], 0.6, 0), cell=0.5, opacity=0.0))
+s.add(bits.BitGrid(id="gray", rows=code, pos=(X["gray"], -0.3, 0), cell=cell, reveal=0.0))
+s.add(bits.BitGrid(id="steps", rows=steps, pos=(X["steps"], -0.3, 0), cell=cell, reveal=0.0))
+for key, text in (
+    ("count", "count"),
+    ("flip", "what flips"),
+    ("gray", "Gray code"),
+    ("step", "what flips"),
+):  # one caption over each column
+    s.add(Text(id=f"t_{key}", text=text, pos=(over(X[COLUMN[key]]), 0.07), layer="overlay"))
 
 s.marker("count", 0.3)
 s.marker("flip", 5.0)
@@ -42,7 +56,7 @@ s.at("count").reveal("t_count").sweep("counter.reveal", 1.0, show=False)
 s.at("flip").reveal("t_flip").sweep("flips.reveal", 1.0, show=False)
 s.at("gather").reveal("stairs").flash("stairs")
 s.at("code").reveal("t_gray").sweep("gray.reveal", 1.0, show=False)
-s.at("end", -2.0).sweep("steps.reveal", 1.0, show=False)
+s.at("end", -2.0).reveal("t_step").sweep("steps.reveal", 1.0, show=False)
 
 if __name__ == "__main__":
     e = s.engine

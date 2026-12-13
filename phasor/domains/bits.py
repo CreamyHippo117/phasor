@@ -290,7 +290,9 @@ class Stencil(ObjectBase):
         if p.fill > 0:
             quads = np.concatenate([_rect_corners(c, pitch / 2) for c in pts])
             idx = np.concatenate([_SQUARE + 4 * k for k in range(len(pts))])
-            ctx.triangles(quads, idx, color=with_alpha(color, p.fill * p.opacity), glow=glow)
+            # the fill takes a quarter of the outline's glow: a lit pane, not a slab
+            fill_glow = 1.0 + (glow - 1.0) * 0.25  # glow 1 is plain paint
+            ctx.triangles(quads, idx, color=with_alpha(color, p.fill * p.opacity), glow=fill_glow)
         if p.outline > 0:
             origin = impl.cell_center(state, 0, 0) + np.array([-pitch / 2, pitch / 2, 0.0])
 

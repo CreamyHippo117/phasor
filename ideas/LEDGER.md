@@ -22,7 +22,7 @@ Pairs with: `slope_lattice_snaps_square` (this card gives the root, that one tur
 - Draws with: `algebra.ClockDiagram(n=p)`, strokes for chords and arcs, `Polygon`/`Line` for trapezoids, `Text` labels.
 - Attack (round 1): 1 True: pass (mod 11, 13, 17, 29 leftovers listed; "two single chords iff p = 1 mod 4" for every prime 3..499). 2 Picture: pass. 3 Fresh: pass with caveat (same parity-of-fixed-points move as Zagier's windmill, Mathologer, and the pairing proof of Wilson's theorem; this chord picture is not a known video frame). 4 Payoff: repairable (unlisted "no zero divisors"). 5 Record: pass. Round 2 after repair: all five pass (mod 15 contrast checked).
 - Attacker's conditions: say odd primes; in the mod 15 beat the count is 8 (the units), never "p-1", and 15 is never called prime; "never find the root" is about the existence proof, so 5 may be shown as a bonus but the method must not seem to compute roots.
-- Phasor gap: `ClockDiagram` has no chord/matching overlay and no way to hide chosen dots (the still uses plain `Dot`/`Line`).
+- Phasor gap: `ClockDiagram` has no chord/matching overlay and no way to hide chosen dots (the still uses plain `Dot`/`Line`). **Built (2026-12-13):** `algebra.Chord` and `ClockDiagram(show=)`; example `leftover_chords`.
 
 ### gray_code_is_counting_in_the_carry_basis
 2026-12-13 | status: new | topic: bit arrays as vectors over Z2 (bitwise operations) | lens: linear algebraist
@@ -35,7 +35,7 @@ Still: `ideas/sketches/gray_code_is_counting_in_the_carry_basis.png` (binary 0..
 - Draws with: `Dot`/`Line`/`Text` cells and bars, `linalg.Matrix` for the triangular basis and its inverse (prefix-XOR).
 - Attack: 1 True: pass (every n XOR n+1 a trailing-ones mask; decoding through the masks gives n XOR (n >> 1) for all n in 0..15). 2 Picture: pass. 3 Fresh: pass (Gray code videos use the reflection construction; the ruler sequence appears in 3Blue1Brown's Towers of Hanoi video; no known source re-coordinatizes counting in the staircase basis). 4 Payoff: pass with note. 5 Record: pass. The only card clean in round 1.
 - Attacker's note: the one-bit payoff stands for a viewer who has never heard of Gray codes; do not lean on recognizing the name.
-- Phasor gap: no bit-row / cell-grid object (the still uses dots).
+- Phasor gap: no bit-row / cell-grid object (the still uses dots). **Built (2026-12-13):** `bits.BitGrid`; example `gray_code`.
 
 ### slope_lattice_snaps_square
 2026-12-13 | status: new | topic: square roots of -1 mod p | lens: geometer
@@ -48,7 +48,7 @@ Pairs with: `leftover_chords_after_fours` (which supplies the root a).
 - Draws with: `cloud.PointCloud` or `Dot`, `linalg.TransformGrid` (grid and turning ghost), `linalg.Arrow`, `Polygon`/`Line`, `Counter`.
 - Attack (round 1): 1 True: pass (cycles, lattice vectors, shortest squared length = p for every p = 1 mod 4 below 400). 2 Picture: pass. 3 Fresh: pass (the geometric form of the Gaussian-integer proof; known videos use Zagier's windmill or factoring Gaussian primes). 4 Payoff: repairable (three payoffs; committed to two squares). 5 Record: pass. Round 2: all pass, 4 with the condition below.
 - Attacker's conditions: include the slide-by-a-dot beat before the probe; do not count "13 unit cells" inside a tilted square (edges cut cells), use the dissection or the density counter; this card alone is not a proof of Fermat's two-squares theorem, only together with `leftover_chords_after_fours`.
-- Phasor gap: no object for "lattice dots satisfying a congruence" (small, scene-local).
+- Phasor gap: no object for "lattice dots satisfying a congruence" (small, scene-local). **Built (2026-12-13):** `algebra.ModLattice`; example `two_squares_lattice`.
 
 ### blind_sender_three_bits
 2026-12-13 | status: new | topic: bit arrays as vectors over Z2 (bitwise operations) | lens: information theorist
@@ -60,7 +60,7 @@ Pairs with: `leftover_chords_after_fours` (which supplies the root a).
 - Draws with: `Line` (wall, slot), `Dot`/`Text` lamps and labels, `linalg.Arrow`, `Value`/`Counter` registers.
 - Attack (round 1): 1 True: pass. 2 Picture: repairable (Alice seemed to send her lamp list; lower bound missing). 3 Fresh: repairable, close to fail (the XOR-of-labels tool is 3Blue1Brown's Hamming codes part 2 and the 3Blue1Brown / Stand-up Maths impossible chessboard; only the blind-sender angle is new). 4 Payoff: pass. 5 Record: pass. Round 2: pass on all five, 2 and 5 only with beat (3), which the repair had dropped and the attacker required back (restored above).
 - Attacker's conditions: keep the cancellation beat; "3 bits is the least" means worst case for a one-way, always-exact message, not an average; this is a one-shot exact instance of side information at the decoder, not the Slepian-Wolf theorem itself; do not present the XOR-of-labels trick as new.
-- Phasor gap: no bit-row / lamp-array object.
+- Phasor gap: no bit-row / lamp-array object. **Built (2026-12-13):** `bits.BitGrid` (one row is a lamp array).
 
 ### lights_out_measure_is_invisible_move
 2026-12-13 | status: new | topic: bit arrays as vectors over Z2 (Lights Out on GF(2)^25) | lens: combinatorialist
@@ -72,7 +72,7 @@ Pairs with: `leftover_chords_after_fours` (which supplies the root a).
 - Draws with: `Polygon`/`Line` cells and outlines, `Counter`/`Text` badges.
 - Attack (round 1): 1 True: repairable (the 12-cell stencil meets a plus in 0 or 2 cells, never 4). 2 Picture: repairable (one-way only). 3 Fresh: repairable (Anderson & Feil, Jaap's puzzle page, Wikipedia; the "measure = invisible move" beat is the new part). 4 Payoff: repairable. 5 Record: pass. Round 2: pass on all five; 2 only with beat (3), added above; 3 marginal; 4 is the longest chain of any survivor (a patience risk).
 - Attacker's conditions: say "a pair of cells or none", never "0, 2 or 4"; name light chasing as standard; narrate the reduction from 2^25 to 32, not just the thumbnail result.
-- Phasor gap: no Lights Out board / cell-grid object.
+- Phasor gap: no Lights Out board / cell-grid object. **Built (2026-12-13):** `bits.BitGrid` and `bits.Stencil`; example `lights_out`.
 
 ### walk_is_a_two_dimensional_paint_budget
 2026-11-26 | status: new | converged (geometer + signal engineer) | topic: Polya's theorem (a random walk returns home in 1D and 2D, may escape in 3D)
