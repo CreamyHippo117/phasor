@@ -50,7 +50,8 @@
 - `callout`: flash, target, shape, pad, progress
 - `cayley_graph`: flash, group, generators, pos, r, draw
 - `cayley_table`: flash, group, pos, cell, reveal, subgroup, cosets
-- `clock_diagram`: flash, n, step, pos, r, cosets
+- `chord`: flash, clock, members, progress, fill, bend, take, label
+- `clock_diagram`: flash, n, step, pos, r, cosets, show, orbit
 - `complex_map`: flash, function, path, pos, center, extent, lines, samples, amount, limit
 - `convolution`: flash, f, g, f_support, g_support, pos, extent, progress, ghost, shade, hue_cycles
 - `counter`: flash, value, digits, prefix, suffix, math, pos, anchor
@@ -83,6 +84,7 @@
 - `listener`: flash, pos, r
 - `loop_integral`: flash, p, q, measure, center, radius, pos, progress, arrows
 - `matrix`: flash, matrix, pos, digits
+- `mod_lattice`: flash, p, a, half, pos, unit, turn, square, color_by, grid
 - `mode_sum`: flash, size, source, listener, notes, max_notes, smoothing, t_range, samples, compare, pos, extent
 - `network`: flash, path, edges, nodes, generator, branching, depth, rows, cols, n, p, k, cube_dim, symmetric, layout, dims, iterations, root, seed, pos, size, color_by, grow, node_size, hue, exposure, cross_edges
 - `parametric_curve`: flash, fx, fy, fz, t_range, samples, pos, scale, progress, color_by, hue, to_fx, to_fy, to_fz, blend
