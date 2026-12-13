@@ -451,7 +451,7 @@ class Chord(ObjectBase):
         fill: float = Field(0.0, ge=0, le=1)  # fill opacity of a polygon (3+ members)
         bend: float = 0.0  # 2 members: arc toward the centre, sagitta = bend * chord length
         take: float = Field(0.0, ge=0, le=1)  # the chord and its members' dots fade out
-        label: str = ""  # at the midpoint, on the side away from the centre
+        label: str = ""  # just outside the ring, beside the chord's midpoint
 
         @field_validator("members")
         @classmethod
@@ -531,7 +531,9 @@ class Chord(ObjectBase):
         path = self._outline(p, c, pts)
         if len(pts) >= 3 and p.fill > 0:
             idx = np.array([[0, k, k + 1] for k in range(1, len(pts) - 1)])
-            ctx.triangles(pts, idx, color=with_alpha(color, keep * p.fill), glow=gl)
+            # the fill takes a quarter of the outline's glow: a lit pane, not a slab
+            fill_glow = 1.0 + (gl - 1.0) * 0.25  # glow 1 is plain paint
+            ctx.triangles(pts, idx, color=with_alpha(color, keep * p.fill), glow=fill_glow)
         if p.progress > 0:
             tip, k = along(path, p.progress)
             body = np.vstack([path[: k + 1], tip[None, :]]) if p.progress < 1 else path
@@ -547,7 +549,7 @@ class Chord(ObjectBase):
                 out = at - ctr
                 n = float(np.linalg.norm(out))
                 out = out / n if n > 1e-9 else cam.up
-                at = at + out * size * 1.2
+                at = ctr + out * (c.r + size * 1.9)  # outside the ring, clear of its labels
             ctx.text(p.label, at, size, color=with_alpha(me.style["text"], keep))
 
 
@@ -1097,14 +1099,16 @@ class ModLattice(ObjectBase):
     reduced basis (tilted squares when a^2 = -1), ``color_by="column"`` hues each dot by
     x mod p, ``grid`` a faint integer grid behind.
 
-    The viewer sees bright dots (``accent``), a faint ghost (``color``), and the cells' edges.
+    The viewer sees bright dots (``accent``), a faint ghost (``color``), the cells' edges and a
+    faint grid (``grid``).
     ``two_squares`` is (u, v) with u > v > 0 and u^2 + v^2 = p, the sides of the square cell,
     only when the lattice survives the quarter turn: p = 13, a = 5 gives (3, 2); the cell's
     sides are (3, 2) and (-2, 3). Everything is a pure function of the parameters."""
 
     type: ClassVar[str] = "mod_lattice"
     Style: ClassVar = {
-        "color": ("emphasis", "muted"),
+        "color": ("emphasis", "muted"),  # the turning ghost
+        "grid": ("emphasis", "muted"),  # the faint integer grid behind the dots
         "accent": ("emphasis", "highlight"),
         "colormap": ("colormap", "phase"),
         "stroke": ("stroke", "hairline"),
@@ -1191,7 +1195,7 @@ class ModLattice(ObjectBase):
             lines = np.concatenate([horiz, vert])
             pts = self._world(p, lines.reshape(-1, 2)).reshape(len(lines), 2, 3)
             polylines(ctx, cam, pts, w * 0.5,
-                      color=with_alpha(me.style["color"], p.opacity * 0.25 * p.grid))  # fmt: skip
+                      color=with_alpha(me.style["grid"], p.opacity * 0.25 * p.grid))  # fmt: skip
         dots = self._dots(p)
         if p.square > 0 and len(dots):
             u, v = am.reduced_basis(p.p, p.a % p.p)

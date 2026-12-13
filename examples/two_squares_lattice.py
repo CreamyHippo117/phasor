@@ -21,9 +21,15 @@ s.set("camera.height", 8.5)
 for k in (3, 5):  # two lattices in the same place, crossfaded when the slope changes
     s.add(algebra.ModLattice(id=f"lat{k}", p=13, a=k, half=8, unit=UNIT, pos=ORIGIN, grid=1.0))
 s.add(Text(id="title3", text="slope 3 mod 13", pos=(0.0, 3.75, 0.0)))
-s.add(Text(id="title5", text="slope 5: $5^2 = -1$ mod 13", pos=(0.0, 3.75, 0.0)))
-s.add(linalg.Arrow(id="w", start=at(0, 0), end=at(3, 2)))
-s.add(linalg.Arrow(id="w_turned", start=at(0, 0), end=at(-2, 3)))
+s.add(Text(id="title5", text="slope 5:  5 · 5 = 25 = -1 (mod 13)", pos=(0.0, 3.75, 0.0)))
+s.add(
+    linalg.Arrow(id="w", start=at(0, 0), end=at(3, 2), style={"color": "accent", "stroke": "bold"})
+)
+s.add(
+    linalg.Arrow(
+        id="w_turned", start=at(0, 0), end=at(-2, 3), style={"color": "accent", "stroke": "bold"}
+    )
+)
 s.marker("slope3", 0.0)
 s.marker("turn3", 1.0)
 s.marker("landed3", 3.0)

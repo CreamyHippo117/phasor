@@ -244,6 +244,13 @@ glow = "soft"
 [defaults.clock_diagram.style]
 glow = "strong"
 
+[defaults.chord.style]   # chords and families on a residue clock shine like its ring
+glow = "strong"
+
+[defaults.mod_lattice.style]   # the lattice dots shine; the turning ghost is cool, not grey
+glow = "strong"
+color = "secondary"
+
 [defaults.matrix.style]
 glow = "soft"
 

@@ -12,7 +12,8 @@ Run:  uv run python examples/leftover_chords.py      (prints what each clock has
 from phasor import Scene, algebra
 from phasor.domains import algebra_math as am
 
-CLOCKS = {"c11": (11, -5.6), "c13": (13, 0.0), "c15": (15, 5.6)}
+CLOCKS = {"c11": (11, -2.8), "c13": (13, 2.8), "c15": (15, 5.6)}  # two centred, then room for 15
+ROOM = {"c11": -5.6, "c13": 0.0}  # where the first two slide when the third arrives
 
 s = Scene("leftover_chords")
 s.set("camera.center", (0.0, 0.0, 0.0))
@@ -30,8 +31,10 @@ for cid, (n, x) in CLOCKS.items():
     for fam in fams[cid]:
         for a in fam:  # one chord per negation pair {a, n - a}
             if a < n - a and n - a in fam:
+                root = cid == "c13" and a == 5  # 5 * 5 = -1: the chord the picture is about
+                look = {"color": "accent"} if root else {}
                 s.add(algebra.Chord(id=f"{cid}_neg_{a}", clock=cid, members=(a, n - a),
-                                    progress=0.0))  # fmt: skip
+                                    progress=0.0, style=look))  # fmt: skip
                 made[cid].append(f"{cid}_neg_{a}")
         if len(fam) == 4:
             s.add(algebra.Chord(id=f"{cid}_fam_{fam[0]}", clock=cid, members=fam, progress=0.0))
@@ -39,7 +42,7 @@ for cid, (n, x) in CLOCKS.items():
 s.set("c15.opacity", 0.0)  # the third clock arrives later
 
 for name, t in [("negations", 1.0), ("fam1", 9.0), ("take1", 12.0), ("fam2", 15.0),
-                ("take2", 18.0), ("left", 21.0), ("label", 23.0), ("units15", 26.0),
+                ("take2", 18.0), ("left", 21.0), ("label", 23.0), ("room", 24.5), ("units15", 26.0),
                 ("fam15", 33.0), ("take15", 36.0), ("end", 39.0)]:  # fmt: skip
     s.marker(name, t)
 
@@ -73,18 +76,20 @@ for i, (lit, gone) in enumerate([("fam1", "take1"), ("fam2", "take2")]):
     for cid in ("c11", "c13"):
         fam = four(cid, i)
         fid = f"{cid}_fam_{fam[0]}"
-        lights.append([(f"{fid}.progress", 1.0), (f"{fid}.fill", 0.45)])
+        lights.append([(f"{fid}.progress", 1.0), (f"{fid}.fill", 0.18)])
         takes += [[(f"{oid}.take", 1.0)] for oid in [fid, *inside(cid, fam)]]
     together(lit, lights)
     together(gone, takes)
 
 s.at("label").morph("c13_neg_5.label", "5 · 5 = 25 = -1")
 
+for cid, x in ROOM.items():  # make room: the first two clocks slide left, their chords with them
+    s.at("room").morph(f"{cid}.pos", (x, 0.0, 0.0))
 s.at("units15").reveal("c15")
 together("units15", [[(f"{oid}.progress", 1.0)] for oid in made["c15"] if "_neg_" in oid])
 fam15 = four("c15", 0)
 fid15 = f"c15_fam_{fam15[0]}"
-together("fam15", [[(f"{fid15}.progress", 1.0), (f"{fid15}.fill", 0.45)]])
+together("fam15", [[(f"{fid15}.progress", 1.0), (f"{fid15}.fill", 0.18)]])
 together("take15", [[(f"{oid}.take", 1.0)] for oid in [fid15, *inside("c15", fam15)]])
 
 if __name__ == "__main__":
