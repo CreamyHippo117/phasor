@@ -12,7 +12,7 @@ The owner's queue. One topic per line; the scout takes these first and removes e
 
 ### two_baselines_one_line_on_a_torus
 2026-12-13 | status: new | converged (topologist, with number theorist's `stagger_gcd_blind_speed` folded in by the attacker) | topic: tracking a moving target with radio (radio series)
-Still: `ideas/sketches/two_baselines_one_line_on_a_torus.png` (two square tori: 1λ and 2λ, where the right half of the sweep lands exactly on the left half, and 1.5λ and 2λ, parallel strands that never meet; no 3D torus, no time-domain version)
+Still: `ideas/sketches/two_baselines_one_line_on_a_torus.png` (prism look, hue = target direction with a dial under each square; 1λ and 2λ: every line is twin rails of two hues, the right half of the sweep landing on the left half; 1.5λ and 2λ: parallel strands of one hue each that never meet; no 3D torus, no time-domain version)
 
 - Claim: Two antenna pairs each far too wide for an unambiguous angle (1.5λ and 2λ apart) together give a unique angle over the open field of view, while a 1λ and a 2λ pair fail. The same rule in time: staggering pulse gaps 4, 5, 4, 5 pushes the first blind speed from 1/(mean gap) to 1/gcd(gaps), 4.5x higher.
 - Because: Each pair measures a phase mod 2π, so the pair of readings is a point on a torus; sweeping s = sin θ traces a straight line of slope d2/d1 on it. Two directions give the same reading exactly where the line lands on itself, which needs some Δs ≤ 2 with d1·Δs/λ and d2·Δs/λ both whole: the pair acts like one baseline of gcd(d1, d2), unambiguous only if the gcd ≤ λ/2. In time: plot (4fu mod 1, 5fu mod 1) as the target speeds up; it is blind when the line returns to the corner, first at fu = 1 (uniform spacing: period 1/4.5).
@@ -49,7 +49,7 @@ Still: `ideas/sketches/two_baselines_one_line_on_a_torus.png` (two square tori: 
 
 ### no_roll_loop_returns_rolled_by_nose_area
 2026-12-13 | status: new | converged (topologist + algorithmist + signal engineer) | topic: the Frenet-Serret (TNB) frame of a flight path (radio series)
-Still: `ideas/sketches/no_roll_loop_returns_rolled_by_nose_area.png` (the three-leg flight with nose arrows and wing bars, the finish wing crossing the ghost start wing; the sphere with the octant patch; no motion, no smooth loop)
+Still: `ideas/sketches/no_roll_loop_returns_rolled_by_nose_area.png` (prism look, hue = time on both the path and the nose track; the three-leg flight with nose arrows and white wing bars, the finish wing crossing the ghost start wing; the sphere as faint circles with the octant patch; no motion, no smooth loop)
 
 - Claim: An aircraft that never rolls about its own nose, turning only the minimum needed to point where the path goes, still comes home with its wing rotated, by the area its nose direction encloses on the unit sphere (mod 2π), which is also minus the total torsion of the path.
 - Because: A turn that never rolls is a rotation about the axis perpendicular to both the old and the new nose. Chaining such turns carries the wing along the nose's path on the sphere without twist, so the leftover rotation is the loop's spherical area (Gauss-Bonnet). The Frenet normal is the wrong wing to carry: it turns against the no-roll wing at rate τ and flips 180° at every inflection (κ = 0); the no-roll (Bishop) frame has neither problem.

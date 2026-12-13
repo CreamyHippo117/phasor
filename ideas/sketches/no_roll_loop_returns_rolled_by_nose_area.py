@@ -5,7 +5,8 @@ North to Up, about the wing's own axis: the wing stays West), yaw (nose Up to Ea
 North: the wing swings to Up), level turn (nose East to North, about Up: the wing stays Up).
 Nose arrows and wing bars at stations along the path; at the finish the plane heads North
 again with its wing Up, 90 degrees from the ghost of its starting wing (West).
-Left: the nose direction on the unit sphere traces the octant triangle; its area (the angle
+Left: the nose direction on the unit sphere traces the octant triangle (hue is time, the
+same on the path and on the track); its area (the angle
 excess, 270 - 180 = 90 degrees) is the wing gap. Not a corner angle: every corner is 90.
 
 Run:  uv run python ideas/sketches/no_roll_loop_returns_rolled_by_nose_area.py
@@ -22,8 +23,9 @@ R = 2.0  # turn radius of each leg
 ORIGIN = np.array([-7.2, -2.0, -1.2])  # where the flight starts
 BALL = np.array([4.2, 0.4, 1.0])  # centre of the sphere of directions
 RB = 2.0  # its radius
+SPAN = 0.8  # share of the hue wheel the flight covers: hue is time, the same on both sides
 
-s = Scene("no_roll_loop_returns_rolled_by_nose_area", look="none")
+s = Scene("no_roll_loop_returns_rolled_by_nose_area", look="prism")
 s.use_camera("orbit")
 s.set("camera.target", (-0.8, 0.0, 1.0))
 s.set("camera.distance", 21.0)
@@ -50,7 +52,15 @@ def tup(v):
 
 
 path = [ORIGIN + leg(k, a)[0] for k in range(3) for a in np.linspace(0, np.pi / 2, 40)]
-s.add(Line(id="path", points=[tup(p) for p in path], style={"color": "muted"}))
+s.add(
+    Line(
+        id="path",
+        points=[tup(p) for p in path],
+        hue=0.0,
+        hue_along=SPAN,
+        style={"stroke": "bold"},
+    )
+)
 
 for k in range(3):
     for j, a in enumerate((0.0, np.pi / 4) if k < 2 else (0.0, np.pi / 4, np.pi / 2)):
@@ -62,7 +72,8 @@ for k in range(3):
             Line(
                 id=f"{tag}_wing",
                 points=[tup(p - 0.55 * wing), tup(p + 0.55 * wing)],
-                style={"color": "highlight", "stroke": "bold"},
+                hue_along=0.0,
+                style={"color": "primary", "stroke": "bold"},
             )
         )
 
@@ -71,24 +82,39 @@ s.add(
     Line(
         id="ghost_wing",
         points=[tup(end - 0.55 * np.array([-1, 0, 0])), tup(end + 0.55 * np.array([-1, 0, 0]))],
-        style={"color": "secondary", "stroke": "bold"},
+        hue_along=0.0,
+        style={"color": "secondary", "stroke": "bold", "glow": "soft"},
     )
 )
 
-# the sphere of directions, its octant patch and the nose track
-s.add(
-    geo.ParametricSurface(
-        id="ball",
-        fx=f"{RB}*sin(u)*cos(v)",
-        fy=f"{RB}*sin(u)*sin(v)",
-        fz=f"{RB}*cos(u)",
-        u_range=(0, np.pi),
-        v_range=(0, 2 * np.pi),
-        res=(12, 24),
-        pos=tup(BALL),
-        style={"material": "glass"},
+
+# the sphere of directions drawn as a few faint circles of light, its octant patch, and the
+# nose track in the same hues as the path (same moment, same colour)
+def ring(oid, pts):
+    s.add(
+        Line(
+            id=oid,
+            points=[tup(BALL + q) for q in pts],
+            hue_along=0.0,
+            style={"color": "muted", "glow": "none", "stroke": "hairline"},
+        )
     )
-)
+
+
+ang = np.linspace(0, 2 * np.pi, 97)
+for i, lon in enumerate(np.radians([0, 45, 90, 135])):
+    ring(
+        f"meridian_{i}",
+        [RB * np.array([np.cos(a) * np.cos(lon), np.cos(a) * np.sin(lon), np.sin(a)]) for a in ang],
+    )
+for i, lat in enumerate(np.radians([-45, 0, 45])):
+    ring(
+        f"parallel_{i}",
+        [
+            RB * np.array([np.cos(lat) * np.cos(a), np.cos(lat) * np.sin(a), np.sin(lat)])
+            for a in ang
+        ],
+    )
 s.add(
     geo.ParametricSurface(
         id="octant",
@@ -101,25 +127,16 @@ s.add(
         pos=tup(BALL),
     )
 )
-r2 = RB * 1.02
-for i, (fx, fy, fz) in enumerate(
-    (
-        ("0", f"{r2}*cos(t)", f"{r2}*sin(t)"),  # N -> Up
-        (f"{r2}*sin(t)", "0", f"{r2}*cos(t)"),  # Up -> E
-        (f"{r2}*cos(t)", f"{r2}*sin(t)", "0"),  # E -> N
+track = [RB * 1.02 * leg(k, a)[1] for k in range(3) for a in np.linspace(0, np.pi / 2, 40)]
+s.add(
+    Line(
+        id="track",
+        points=[tup(BALL + q) for q in track],
+        hue=0.0,
+        hue_along=SPAN,
+        style={"stroke": "bold"},
     )
-):
-    s.add(
-        geo.ParametricCurve(
-            id=f"track_{i}",
-            fx=fx,
-            fy=fy,
-            fz=fz,
-            t_range=(0, np.pi / 2),
-            pos=tup(BALL),
-            style={"color": "highlight", "stroke": "bold"},
-        )
-    )
+)
 
 for oid, text, pos, color in (
     ("t_flight", "three turns, none about the nose", (1.33, 0.08), "primary"),
