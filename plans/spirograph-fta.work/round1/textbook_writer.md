@@ -308,8 +308,7 @@ steps; a double zero (z − 1)² jumping 0 → 2 at R = 1 with one root; the fiv
    single jumps: loops 0, 1, 2 at R = 0.5, 1.5, 2.5. (Real coefficients do not force double
    jumps; only off-axis zeros pair.)
 4. **z³ − 1**: a triple jump at R = 1 (the cube roots of unity, one size): at R = 1 the drawing
-   is a circle of radius 1 round −1… wait, centred at −1, traversed three times, touching the
-   pin three times. Loops 0 at R = 0.9, 3 at R = 1.1.
+   is a circle of radius 1 centred at −1, traversed three times, touching the pin three times. Loops 0 at R = 0.9, 3 at R = 1.1.
 5. **The golden cubic z³ + 2z + i**: three single steps at 1/φ, 1, φ. (Honestly a rotated
    real-rooted cubic: z = iw turns it into −i(w³ − 2w − 1), with zeros w = −1, φ, −1/φ.)
    For a less tidy complex case: z³ + 3iz + 2, radii 0.639, 1.597, 1.959, loops 0, 1, 2, 3 at
