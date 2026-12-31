@@ -52,3 +52,11 @@ examples. Add a dated line whenever they say something about taste.
   an idea stands on ground the viewer lacks, build a bridge from what they know first (the
   FFT for a viewer of ODEs and linear algebra: the roots of unity first). Bridges are never
   cut as padding.
+- 2026-12-31: not so serious. Fun first, while still animating beautifully: take a cool
+  concept and give it a fun, new or silly costume in which it really happens (2swap's
+  billiards for geometry in many dimensions; his Connect 4 bot, a fast algorithm, run even
+  in block-game redstone). Beauty is not required in the costume; it comes later, in the
+  real animations breaking the concept down. `/scene-play` finds such ideas.
+- 2026-12-31: for fun-first videos (the spirograph one first): a few named results, but the
+  essentials stay on screen when they are necessary; text on screen modelled on how 2swap
+  and 3Blue1Brown use it (notes: `plans/spirograph-fta.work/text_on_screen.md`).

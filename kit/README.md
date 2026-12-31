@@ -2,8 +2,8 @@
 
 A folder where an AI writes phasor scenes and knows how, set up by `phasor kit [FOLDER]`
 (default: `Documents/phasor`, the desktop app's scenes folder). Start Claude Code there and
-type `/scene-plan <your idea>` to plan a video (taste first, no code), or
-`/scene-shots <your script>` when you already know what the video says and want only the
+type `/scene-play <a concept>` for fun video ideas (the concept in a playful costume),
+`/scene-plan <your idea>` to plan a video (taste first, no code), or `/scene-shots <your script>` when you already know what the video says and want only the
 pictures planned; then `/scene-builder plans/NAME.md` to code the plan.
 
 This directory is the kit's single source; `phasor kit` copies it, with `docs/ai/`,
@@ -17,6 +17,7 @@ yours (`TASTE.md`, `WISHLIST.md`, `scenes/`, `plans/`, other MCP servers in `.mc
 | `TASTE.md` | `TASTE.md` (yours) | the person's taste; imported into every session; the AI adds to it |
 | `WISHLIST.md` | `WISHLIST.md` (yours) | what scenes needed that phasor could not do |
 | `skills/scene-plan/SKILL.md` | `.claude/skills/scene-plan/` | the `/scene-plan` command: an idea becomes a plan for a beautiful teaching video (wide brainstorm with many subagents, pruned to one path); writes `plans/NAME.md`, no code |
+| `skills/scene-play/SKILL.md` | `.claude/skills/scene-play/` | the `/scene-play` command: fun first; "what's an interesting way to animate this?" A cool concept (one with a surprise) gets a fun look in which it really happens: a vehicle that carries it (billiards), a stunt that dramatises it (an algorithm run in block-game redstone), or a new picture of it; then where the look breaks, the escalation, and where the beautiful breakdown goes later. Quick (no subagents, the default) or deep; writes about ten idea cards to `plans/NAME.play.md`, no code; `/scene-plan` plans the one picked |
 | `skills/scene-shots/SKILL.md` | `.claude/skills/scene-shots/` | the `/scene-shots` command: the person brings the story (script, outline, notes, or a finished plan to reshoot); it designs how each beat is seen, as a cinematographer works from a finished screenplay (breakdown, one world from four treatments including a phasor expert's, each sketched as a still, four shot lists, continuity; `TASTE.md` in every brief); writes `plans/NAME.md` in the same shape, no code |
 | `skills/scene-builder/SKILL.md` | `.claude/skills/scene-builder/` | the `/scene-builder` command: codes an approved plan as faithfully as phasor allows; script, checks, storyboard, preview; what phasor cannot do goes to `WISHLIST.md` |
 | `examples.toml` | `kit/examples/<kind>/`, `kit/examples/INDEX.md` | every example sorted by kind and tier |
