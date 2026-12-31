@@ -57,3 +57,6 @@ examples. Add a dated line whenever they say something about taste.
   billiards for geometry in many dimensions; his Connect 4 bot, a fast algorithm, run even
   in block-game redstone). Beauty is not required in the costume; it comes later, in the
   real animations breaking the concept down. `/scene-play` finds such ideas.
+- 2026-12-31: for fun-first videos (the spirograph one first): a few named results, but the
+  essentials stay on screen when they are necessary; text on screen modelled on how 2swap
+  and 3Blue1Brown use it (notes: `plans/spirograph-fta.work/text_on_screen.md`).
