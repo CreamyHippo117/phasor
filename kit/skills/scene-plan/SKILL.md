@@ -211,6 +211,12 @@ fixed now, it would steer every lens toward one conclusion before any of them ha
 If the person's idea already names a destination, pass it to the brainstormers as one
 possible ending among those they are to find, not as the target.
 
+If the idea is a card from `/scene-play`, its costume (the playful representation: billiards,
+dominoes, a game) is the person's choice. Keep it as the central picture and the thread that
+opens and closes the video; the brainstorm finds how the costume teaches the concept and
+where the beautiful breakdown goes, not a replacement costume. Fun stays a goal alongside
+teaching.
+
 ### 2. Map
 
 From a point A (an opening question) to a point B (what the viewer is left with) there are

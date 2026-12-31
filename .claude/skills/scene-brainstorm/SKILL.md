@@ -1,6 +1,6 @@
 ---
 name: scene-brainstorm
-description: Brainstorm video ideas worth a `/scene-plan`, without writing scenes or plans. A panel of specialists (geometer, algebraist, combinatorialist, ...) each proposes a mechanism and one picture for a topic, a separate attacker tries to kill each one, and only survivors reach the ledger in `ideas/`. Use for /scene-brainstorm, or when asked to "brainstorm scene ideas", "find video ideas", "scout ideas", or on an unattended scheduled run.
+description: Brainstorm video ideas worth a `/scene-plan`, without writing scenes or plans. A panel of specialists (geometer, algebraist, combinatorialist, ...) each proposes a mechanism and one picture for a topic, a separate attacker tries to kill each one, and only survivors reach the ledger in `ideas/`. Use for /scene-brainstorm, or when asked to "brainstorm scene ideas", "find video ideas", "scout ideas", or on an unattended scheduled run. For fun ideas (a concept in a playful costume such as billiards or a game), use the kit's /scene-play instead.
 ---
 
 # scene brainstorm

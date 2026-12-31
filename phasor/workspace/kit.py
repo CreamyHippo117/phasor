@@ -31,6 +31,7 @@ PERSON_FILES = ("TASTE.md", "WISHLIST.md")
 SKILLS = {
     "scene-builder": ("kit", "skills", "scene-builder"),
     "scene-plan": ("kit", "skills", "scene-plan"),
+    "scene-play": ("kit", "skills", "scene-play"),
     "scene-shots": ("kit", "skills", "scene-shots"),
     "phasor": ("skills", "phasor"),
 }

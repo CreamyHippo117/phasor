@@ -31,8 +31,10 @@ The usual way is two commands: `/scene-plan <idea>` decides what to show and why
 writes `plans/NAME.md`; once the person approves it, `/scene-builder plans/NAME.md` codes
 it. When the person already knows what the video says (a script, an outline, notes) and
 wants it made beautiful, use `/scene-shots <the source>` instead of `/scene-plan`: it keeps
-their story and plans only the pictures, in the same plan shape. The steps below are what
-building comes down to, and serve for a small scene with no plan.
+their story and plans only the pictures, in the same plan shape. When the person wants
+ideas rather than a plan, especially fun ones, `/scene-play <a concept>` finds the concept
+a costume (billiards, dominoes, a game) and writes idea cards for `/scene-plan`. The steps
+below are what building comes down to, and serve for a small scene with no plan.
 
 1. **Understand the idea.** Restate it as a few beats: what appears, what moves, what the
    viewer should understand at each point. Ask at most one or two questions, only when the
