@@ -1785,3 +1785,1671 @@ gear look wish 10.
   cubics" (use z^3 + 2z + i for the exact 1/φ, 1, φ); "average" vs "geometric mean" 1.446; random
   clustering bands with different definitions; the (z − 1)^2 touch is a cusp, not a graze; Gauss's
   necklace at small R unchecked; e^z's longest arm ties at k = R − 1 and R.
+
+---
+
+# Round two additions
+
+Four round-two lenses (prefixes RM roots in motion, LM linkages and machines, CS computer scientist, GD game designer). Each lists only additions, plus corrections. Note from RM: root braiding as coefficients loop is already covered by 2swap's Quintic video and 3Blue1Brown's 2022 roots/coefficients scenes; use it as a callback, not a core segment.
+
+## Round two: roots_motion
+
+### Round two: roots in motion (sub-lens of the dynamicist), ids RM-
+
+Lens: coefficients as knobs, roots as particles. The map already holds the seeds of this lens:
+P58 (x^2 + c collision), P59 / M16 (z^2 − e^{iφ} swap), P60 (roots born from z^5 by `blend`),
+P46 (the radius knob as a zoom), K3 (q → A merges risers), W30 (homotopy continuation), X5 (root
+locus, one line), D23, P63 (a c-plane whose border is a spirograph), K10 (moving pin = Nyquist).
+Everything below is new to the map or turns one of those seeds into a different picture or claim.
+Numbers marked ✓ are printed by `round2/roots_motion_checks.py` (section number in brackets).
+
+**Two warnings before the ideas.**
+1. **2swap has already made the monodromy video.** His *Quintic* project (part titles
+   "Quadratics are Multi-Valued", "Cubics have Commutators", see `text_on_screen.md` S2) is roots
+   braiding as coefficients loop, ending at "no quintic formula". 3Blue1Brown's 2022
+   roots-and-coefficients scenes (G1) are the two-plane drag. Anything here about braids or dragging
+   roots must be a *callback* or a short aside, not a core segment, or this video retells the
+   person's favourite creator's video. What those videos do **not** have is the spirograph: the cage,
+   the snag when a root crosses the circle, and the shop-toy curve in the coefficient plane. Those
+   are the parts worth keeping.
+2. **Introduce, then use.** Root motion needs the two-plane picture (P6) first, with the roots
+   already found. So almost everything here lives *after* the theorem (as P42 does), or is an
+   aside that does not carry the proof. The one exception that strengthens the proof itself is the
+   **cage** (RM-P1, RM-D2), because it is the leash lemma (D4) seen from the roots' side.
+
+### Names used below
+
+- **F_c** = z^5 + c·z^2 + 1, the hero's family; A = F_3.
+- **Twist knob**: c = 3e^{iφ}, φ from 0 to 2π. Every arm keeps its length (1, 3R^2, R^5); only the
+  z^2 arm's starting angle turns. (A gear re-meshed one tooth at a time.)
+- **Gain knob**: c = K, real. K = 0 is z^5 + 1 (the starburst, P37); K = 3 is A.
+- **Braid cubic**: z^3 − 3z + c (collisions at c = 2, double root at z = 1, and c = −2, double root
+  at z = −1; RM-C3).
+
+---
+
+## Q. Opening questions (new)
+
+- **RM-Q1** "Turn one gear's starting angle round once. No arm changes length. Do the five roots end
+  where they started?" (No: the pair swaps and the trio rotates a third; they come home only after
+  **six** laps ✓[2].) Answerable by prediction from the arm race, which is the fun.
+- **RM-Q2** "Two knobs: the radius, or one coefficient. Which one finds the roots?" (Both: the count
+  changes when a root and the circle meet, whichever of them moves.)
+- **RM-Q3** "With the radius knob the count only climbs. Turn a *coefficient* instead: can the count
+  go down?" (Yes. At R = 1.2, turning K from 0 to 3 takes it 5 → 4 at K = 1.034 → 2 at K = 1.769;
+  at R = 0.8 it goes 0 → 2 at K = 1.270 ✓[13]. Roots can walk out of a fixed circle; a growing circle
+  can only take roots in.) A clean twist on Q28.
+- **RM-Q4** "Start from z^5 + 1: five roots sitting exactly on the unit circle, the pen through the
+  pin five times a lap. Turn up the z^2 gear a hair. Which roots step in, which step out?" (Two in,
+  three out ✓[5]; the arm race says so before the knob moves.)
+- **RM-Q5** "I'll rattle the coefficients' angles as wildly as you like but never change an arm's
+  length. Can a root escape?" (Not past the cage walls; RM-P1.)
+- **RM-Q6** "Name the roots: number one, two, three. Can you keep the names while a knob turns?"
+  (Not round a loop: monodromy. The reason the roots have no formula; RM-X2.)
+- **RM-Q7** "Grab a root and drag it. What does the machine do?" (Every arm changes at once; the
+  drawing snags the pin the instant the root crosses the circle.)
+- **RM-Q8** "Five roots are five particles. Do they have a centre of mass, and does it move?"
+  (A's sum is 0 and stays 0 under any z^2 or constant knob, because there is no z^4 arm ✓[2].)
+- **RM-Q9** "An engineer turns a gain knob and watches roots crawl (root locus). A child turns a
+  radius knob and watches a pen loop. Same event?" (Yes; RM-K1.)
+- **RM-Q10** Run it backwards: "Here are five roots flying together into a perfect ring. Which
+  polynomial is that, and what knob did I turn?" (The film of K: 3 → 0, landing on z^5 + 1.)
+
+## D. Destinations (new)
+
+- **RM-D1** **Two times, one event.** The count is "roots inside the circle". It changes when a root
+  and the circle meet, whether the circle grows (radius knob) or the root walks (coefficient knob).
+  The radius knob is a one-way ratchet (count only climbs); a coefficient knob is not (RM-Q3). This
+  is the toy-versus-Nyquist sameness of D24 and K10 made into a 2-knob map (RM-P4).
+- **RM-D2** ★ **Lengths cage the roots; angles only rattle them.** The leash lemma uses only arm
+  *lengths*, so twisting any arm's angle cannot move a root across a winning window. A's roots live
+  in two cages, 0.5611 ≤ |z| ≤ 0.5992 (two) and 1.3480 ≤ |z| ≤ 1.5094 (three), for **every** twist
+  ✓[2], exactly the amber rings of P29. In a green window (R = 1.0, R = 2.0) the count is immune to
+  every twist; in an amber ring it flickers (R = 1.45: 3 or 4) ✓[2]. The walls are touched only when
+  the arms fold flat onto one line (c = −3: real roots −0.5611, 0.5992, 1.3480) ✓[15], the same
+  "arms close into a line" event as P27's tight 1.509. This strengthens the proof's own lemma.
+- **RM-D3** **Roots braid, so they can't be named.** Driving a coefficient round a loop returns the
+  same polynomial with its roots permuted. For the twist knob the permutation is (pair swap)(trio
+  3-cycle), home after lcm(2, 3) = 6 laps ✓[2], and 2 and 3 are the lengths of the two edges of
+  Newton's roof (P29). Round single collisions every loop is a swap; the five collisions of F_c
+  generate all 120 shuffles ✓[4]. For the person: this is Arnold's topological reason there is no
+  quintic formula (and 2swap's video; warning 1).
+- **RM-D4** **The theorem says every machine has strings.** Pick any five points; multiplying out
+  (z − r_1)...(z − r_5) builds a machine (Vieta). The fundamental theorem is the converse: *every*
+  machine is built this way, so dragging roots reaches every polynomial. "Roots → arms" is easy
+  algebra; "arms → roots" is the theorem.
+- **RM-D5** **Vieta's formulas are conservation laws.** Under any knob that leaves a_4 and a_0 alone,
+  the roots' centre of mass stays at −a_4/(5a_5) = 0 and their product stays −a_0/a_5 = −1, so their
+  log-radii always sum to zero ✓[1][2]: a seesaw that never tips (RM-P10).
+
+## P. Central pictures (fills / moves / proves), new
+
+- **RM-P1** ★ **The cage rattle.** Fills: the z-plane with A's five roots as gems, the two amber
+  annuli of P29 drawn as faint glass rings (0.561-0.599, 1.348-1.509), green space between; small
+  spirograph at R = 1.0 in the corner / moves: the twist knob turns; gems skate round inside their
+  rings, pressing the walls exactly when the z^2 arm points straight back (φ = π); the corner
+  drawing wobbles wildly and its count never leaves 2; then put the circle at R = 1.45 (inside the
+  outer cage) and the count flickers 3 ↔ 4 as gems skate across it ✓[2] / proves: the leash lemma
+  only reads lengths; roots are trapped in the annuli the arm race predicted, and the count changes
+  only where a root can reach the circle.
+- **RM-P2** **Six laps home.** Fills: the z-plane, five gems with comet trails, a lap counter for
+  the twist knob / moves: lap 1: the inner pair trade places, the outer trio each move one seat
+  anticlockwise; laps 2-6 the trails close into two curves: the inner one goes round the origin
+  *clockwise* once in 2 laps, the outer one *anticlockwise* once in 3 laps ✓[2] (each inner root
+  turns −3 times in 6 laps, each outer +2) / proves: a loop of the knob shuffles roots; the shuffle
+  is read off the arm race (inner roots ≈ (−1/c)^{1/2}, outer ≈ (−c)^{1/3}: guesses 0.577 and 1.442,
+  true 0.575, 1.415/1.509 ✓[1]); same machine at every lap end, different labels.
+- **RM-P3** **The braid tower (P12's twin).** Fills: 3D, the z-plane as floor, the knob angle φ
+  rising, each root a glowing strand; a translucent vertical cylinder |z| = R / moves: strands rise
+  and twist (two plaited round each other inside, three spiralling outside); the cylinder's radius
+  slides; where a strand pierces the cylinder, a bead / proves: count at (R, φ) = strands inside the
+  cylinder at that height; it changes only at a piercing. P12 is the pen's tube pierced by the pin;
+  this is the circle's cylinder pierced by roots: one event, two towers (RM-T1).
+- **RM-P4** **The knob plane (two times on one map).** Fills: a chart, R across (log), the gain K up
+  (0 to 3), each point tinted by the count of roots of F_K inside |z| = R; borders are the curves
+  R = |root(K)| / moves: a cursor moving right is the radius knob (always climbs); moving up is the
+  gain knob (crosses borders either way: at R = 1.2 it drops 5 → 4 → 2) ✓[13]; any path, closed,
+  returns its count / proves: a count change is a border crossing, whoever moves; the staircase
+  (P5) is one horizontal slice of this map.
+- **RM-P5** **Spaghetti chart (root sizes vs a knob).** Fills: x = gain K, y = log |root|, five
+  strands from a single point at height 1 (z^5 + 1) fanning to 0.575 (two, one doubled strand),
+  1.415 (doubled), 1.509; a horizontal line at height R / moves: the line slides (radius knob) or a
+  vertical cursor slides (gain knob); count = strands below the line; then switch on 0.4i (q) and
+  every doubled strand splits into two, so double clicks become single ✓[12] / proves: a jump of two
+  is two strands drawn on top of each other (conjugate pairs share a modulus), a jump of one is a
+  strand alone; the single outer strand stays above the outer pair for all K > 0 ✓[13].
+- **RM-P6** ★ **The starburst splits.** Fills: two planes: left z^5 + 1's roots on the unit circle
+  (dashed), right its drawing through the pin five times per lap (P37) / moves: the z^2 gear grows
+  from 0; the gem at 180° and the pair at 36°/324° step out, the pair at 108°/252° steps in (radial
+  speeds +0.200, +0.062, −0.162 at K = 0 ✓[5]); on the right the five pin-passages peel off at once:
+  two curls swallow the pin, three let go; count at R = 1 is 2 for every K > 0 ✓[5]; at K = 3 it is
+  A / proves: the hero is the starburst with one gear turned; "which way does each root go" is
+  answered by which arm wins near R = 1. A strong way *into* A (T-route from P37).
+- **RM-P7** **Puppet strings (drag a root).** Fills: three panels: roots plane (gems as handles),
+  the arms (coefficients as bars or as the chain), the spirograph / moves: a hand drags one gem
+  outward across the circle |z| = R; every arm swings and resizes at once (Vieta), and the drawing
+  snags the pin on the frame the gem touches the circle; drag a mirrored pair together and the
+  arms stay real (no phase), drag one alone and they take on angles / proves: roots → arms is
+  multiplication; the snag is the root on the circle; real arms ⇔ mirrored roots. FLAG: 3b1b's
+  two-plane drag (G1) does the first two panels; the third panel is ours.
+- **RM-P8** **The coefficient's-eye view (the shop toy comes back).** Fills: the c-plane, a pin at
+  c = 3 (A's own coefficient), and the curve b_R(t) = −(R^3e^{3it} + R^{−2}e^{−2it}): two arms
+  turning *opposite* ways, the shop toy's shape (P69: ring : wheel = 5 : 3) / moves: the radius knob
+  turns; the toy-curve swells from a small backward-wound flower (round 3: −2) to a big forward one
+  (+3); it sweeps across the pin exactly at R = 0.5751, 1.4154, 1.5094 (closest approach < 0.0003
+  ✓[7]) / proves: count of A's roots inside |z| = R = 2 + (winding of the toy-curve round c = 3);
+  checked 0, 2, 2, 4, 5 at R = 0.3, 0.8, 1.2, 1.45, 3 ✓[7]. Every c inside a region of the c-plane
+  has that many roots inside; P63 for the hero, with the backward gear finally doing honest work.
+- **RM-P9** **The collision map (the knob's minefield).** Fills: the c-plane with five red points on
+  a circle of radius 1.960 at 36°, 108°, 180°, 252°, 324° ✓[3], A's c = 3 outside them / moves: a
+  coefficient path wanders; passing *near* a red point, two gems in the root plane rush together
+  and swerve at right angles; looping *round* one swaps those two; looping round all five (the
+  twist knob) is RM-P2 / proves: collisions are isolated points you can steer round; each loop is a
+  swap; together they make every shuffle ✓[4]. A side road for the person, not the spine.
+- **RM-P10** **The seesaw of log-radii.** Fills: a balance beam, five weights at log|r_k| (two at
+  −0.553, two at +0.348, one at +0.412, which sum to 0 ✓[1]), a cross-hair at the roots' centroid in
+  the z-plane / moves: turn the z^2 knob any way (twist or gain): weights slide, beam stays level, cross-hair
+  never leaves 0 ✓[2] / proves: Vieta as conservation laws; why "the radii multiply to 1" (W37) is
+  not a coincidence but a balance.
+- **RM-P11** **Root velocity arrows.** Fills: A's roots with an arrow on each, −z^k/p'(z) for a nudge
+  of a_k (k = 2: arrows 0.135 on the real root, 0.170 on the outer pair, 0.093 on the inner pair
+  ✓[8]) / moves: switch k (nudge a different arm); then move toward a collision and watch the arrows
+  blow up as p' → 0 / proves: a root's speed is the push its arm gives the pen divided by how fast
+  the pen wipes across the pin (P7's windscreen-wiper speed |p'|); a slow wiper means a skittish
+  root; at a double root (P36's cusp) the speed is infinite, which is why collisions scatter at 90°.
+- **RM-P12** **Wilkinson's choir (order with a hair trigger).** Fills: twenty gems on the real line
+  at 1, 2, ..., 20 / moves: the x^19 arm (−210) is nudged by 2^−23 ≈ 0.00000012; roots 10-19 leap
+  off the line into five mirrored pairs as far as 16.731 ± 2.813i, and 20 slides to 20.847 ✓[10] /
+  proves: roots move continuously, but continuity is not gentleness; in a crowd (p' small) a hair
+  moves them a mile. Chaos-like sensitivity in a perfectly orderly motion. An aside.
+
+## W. Ways of seeing (new)
+
+- **RM-W1** **Count = strands inside a cylinder** (braid tower), dual to "twists of the tube" (W10).
+- **RM-W2** **Roots as caged particles**: the cage is made of arm lengths, the rattle of angles; a
+  green window is a cage wall nothing crosses.
+- **RM-W3** **Root locus = preimage of a ray.** Roots of p + K (K > 0) are exactly the z where p(z) is
+  on the negative real axis ✓[9]: the left half of P17's tripwire, pulled back to the z-plane
+  (P43's spokes for arg p = π). Each left-side tick at crank angle t on circle R marks a root of p + K
+  at Re^{it} with K = the tick's distance from the pin (at R = 1.2: ticks at ±100.4°, K = 5.0, and
+  z^5 + 3z^2 + 6 has roots of modulus 1.2001 at ±100.4° ✓[14]).
+- **RM-W4** **Roots as handles, coefficients as followers** (puppet): the easy direction is
+  multiplying out; the theorem is that the strings reach every puppet.
+- **RM-W5** **Monodromy as a sorting machine**: a coefficient loop is a shuffle; a loop round one
+  collision is a swap; the order of two loops can matter (braid cubic, RM-C3).
+- **RM-W6** **Sensitivity = 1/(wiper speed)**: a root moves fast when the pen crosses the pin slowly.
+
+## M. The math (new)
+
+- **RM-M1** **Root velocity** (one line of implicit differentiation; viewer has the chain rule):
+  p(z(c), c) = 0 ⇒ dz/dc_k = −z^k / p'(z). Checked against a finite difference for all five roots of
+  A ✓[8]. Blows up exactly when p'(z) = 0, i.e. a double root.
+- **RM-M2** **Collisions of F_c**: a double root needs p = p' = 0: z^3 = −2c/5 and z^2 = −5/(3c), so
+  c^5 = −3125/108, |c| = 1.960, angles 36° + 72°k ✓[3]. The real one, c = −1.960, has its double
+  root at z = (2/3)^{1/5} = 0.9221 ✓[3]. **The same 1.960 is where the z^2 arm's green window closes**:
+  min_R (1 + R^5)/R^2 = 1.960 at R = 0.9221 ✓[3]. The cage door opens exactly at the collision
+  radius, because both are the arms folding flat.
+- **RM-M3** **Monodromy of the twist knob**: one lap = (2-cycle)(3-cycle), order 6 ✓[2]; from the
+  large-|c| guesses z^2 ≈ −1/c (inner, turns −1/2 per lap) and z^3 ≈ −c (outer, +1/3 per lap), the
+  Newton-polygon edge lengths. Each loop round one collision = a single swap; the five swaps
+  generate S5 (120) ✓[4].
+- **RM-M4** **The cage** (leash lemma applied to every φ): 0.5611 ≤ |z| ≤ 0.5992 and 1.3480 ≤ |z| ≤
+  1.5094 for all roots of z^5 + 3e^{iφ}z^2 + 1, attained at φ = π ✓[2][15].
+- **RM-M5** **Vieta as conservation**: Σ r_k = −a_4/a_5 = 0, Π r_k = −a_0/a_5 = −1 for every F_c ✓[2].
+- **RM-M6** **Coefficient's-eye count**: F_c = z^2(c − b(z)) with b(z) = −(z^5 + 1)/z^2, so
+  #{roots in |z| < R} = 2 + wind(b_R round c), b_R(t) = −(R^3e^{3it} + R^{−2}e^{−2it}) ✓[7]. The "2"
+  is the z^2 factor's two turns; the backward R^{−2} arm wins small R (−2 + 2 = 0), the forward R^3
+  arm wins large R (3 + 2 = 5).
+- **RM-M7** **Starburst split rates**: at K = 0, dz/dK = −z^2/(5z^4) = −1/(5z^2); radial speeds +0.200
+  (180°), +0.062 (36°, 324°), −0.162 (108°, 252°) ✓[5]. Strand crossings along K: R = 0.8 at K = 1.270
+  (inner pair), R = 1.2 at K = 1.034 (real root) and 1.769 (outer pair), R = 1.45 at K = 2.573 ✓[13].
+- **RM-M8** **Evans' root-locus rules, met on the hero** (for the person): F_K as K → ∞ sends three
+  roots off along asymptotes at 60°, 180°, 300° (angles of (−1)^{1/3}; n − m = 5 − 2 = 3) and two
+  into the zeros of z^2 at 0 ✓[6]; negative K brings the outer pair down onto the real axis, meeting
+  at the break-in point 0.922 at K = −1.960 and splitting along the axis (K = −2: real roots
+  −0.661, 0.848, 1.000) ✓[6].
+- **RM-M9** **Wilkinson (1963)**: (x − 1)...(x − 20) with the x^19 coefficient −210 changed by −2^−23:
+  roots 10.095 ± 0.644i, 11.794 ± 1.652i, 13.992 ± 2.519i, 16.731 ± 2.813i, 19.502 ± 1.940i, 20.847
+  ✓[10] (Newton-polished in long double; matches the published table).
+
+## C. Cases (new; same stage, new question)
+
+| # | Case | What it adds |
+|---|---|---|
+| RM-C1 | z^5 + 3e^{iφ}z^2 + 1 (twist knob) | the cage; six laps home; count immune at R = 1, 2, flickers at 0.58, 1.4, 1.45, 1.5 ✓[2] |
+| RM-C2 | z^5 + Kz^2 + 1, K from 0 to 3 | the starburst splitting into A; count at R = 1.2 *falls* 5 → 4 → 2 ✓[13] |
+| RM-C3 | braid cubic z^3 − 3z + c | the smallest viewer-checkable braid: base c = 0 roots −√3, 0, √3; collisions c = 2 (double root at 1) and c = −2 (double at −1); a loop round +2 swaps 0 and √3, a loop round −2 swaps 0 and −√3, and the two loops don't commute (+2 then −2 ≠ −2 then +2) ✓[11]. The commutator is 2swap's "Cubics have Commutators": callback only |
+| RM-C4 | F_c with \|c\| shrinking from 3 to 1.960 | the green window narrows and closes; at the closing the cage walls touch and two roots collide on the line at 0.922 ✓[3] |
+| RM-C5 | z^5 + Kz^2 + 1 with K negative | root-locus break-in at K = −1.960; at K = −3 the three real roots sit exactly on the cage walls ✓[6][15] |
+| RM-C6 | Wilkinson's 20 | continuity without gentleness ✓[10] |
+| RM-C7 | A + K (constant knob) | the root locus is the tripwire's left half pulled back ✓[9][14] |
+
+## X. Connections (new)
+
+- **RM-X1** **Evans' root locus, fully**: breakaway / break-in points = collisions (discriminant
+  zero), asymptotes = Newton-polygon slopes, the locus itself = where p is a negative real (W3). The
+  person drew these in EE; here every rule is a spirograph fact.
+- **RM-X2** **Arnold's topological proof of Abel–Ruffini** (V. I. Arnold's 1963 lectures, written up
+  by V. B. Alekseev; attribution to check): formulas built from radicals can only follow
+  "solvable" shuffles; the quintic's loops make all of S5 ✓[4]. 2swap's *Quintic* video tells this
+  story (warning 1); a one-line callback beside D20/Q37 at most.
+- **RM-X3** **Eigenvalues braiding**: the companion matrix's eigenvalues are the roots, so turning a
+  matrix entry moves eigenvalues exactly like this (viewer's linear algebra); in physics, circling
+  an "exceptional point" swaps two eigenvalues (non-Hermitian optics), and von Neumann–Wigner level
+  repulsion is RM-P11's 90° scatter for real symmetric matrices. (Check wording before narrating.)
+- **RM-X4** **Pole-zero design by dragging** (filter design tools; phasor's `filt.PoleZero`): the
+  puppet direction is what a filter designer does daily; zeros dragged onto the unit circle are
+  notches (P78).
+- **RM-X5** **Braid groups (Artin 1925)**: the braid tower is literally a braid; six laps home is a
+  pure braid. Knot pictures as a side road.
+- **RM-X6** **Numerical conditioning**: Wilkinson's "perfidious polynomial"; why software prefers
+  eigenvalue methods (companion matrix) and continuation (W30) over expanding the coefficients.
+- **RM-X7** **Perturbation theory from the viewer's ODE course**: a small parameter moves a
+  characteristic root by −(∂p/∂c)/p'(r); repeated roots are where the te^{rt} modes appear, which
+  is the collision of RM-M1 seen in an ODE.
+
+## H. Things to hear (new)
+
+- **RM-H1** **The homecoming hemiola**: each root rings its own bell when it returns to its own
+  starting seat: the inner pair every 2 laps, the outer trio every 3, all five together on lap 6
+  ✓[2]: a 3 : 2 polyrhythm that *comes from* the arm race's edge lengths (different from MU's
+  2-against-5 of the arm speeds).
+- **RM-H2** **Voices under a drone**: each root a voice whose pitch is log2 |r| octaves from a drone
+  at radius 1; the radius knob is the drone's pitch; count = voices below the drone; a crossing is a
+  unison (beats slow to zero, then the voice is above). A's voices: two at −9.58 semitones, two at
+  +6.01, one at +7.13 ✓[16]: the three outer roots are a **1.11-semitone cluster** ✓[16], which is why
+  the "4" lives in such a narrow band (M32's "did you hear it?" made literal). With q the doubled
+  voices detune into separate notes (log2 −0.961, −0.639, 0.471, 0.534, 0.596 ✓[12]).
+- **RM-H3** **Cage vibrato**: under the twist knob each voice wobbles in pitch but stays inside its
+  band; in a green window the drone sits between bands and nothing ever crosses it.
+- **RM-H4** **Wilkinson's choir**: twenty voices in a just scale; one inaudible nudge and ten of them
+  fall into five beating pairs (complex pairs = a voice split into two beating partners).
+- **RM-H5** **Root-locus ticks**: the constant knob as a slow rising sweep; a tick each time a root of
+  p + K crosses the circle, the same ticks as P17's left-side tripwire (W3).
+
+## T. Transitions (new)
+
+- **RM-T1** **Tower ↔ braid tower**: same 3D frame and orbit; the vertical axis relabels from R to φ;
+  the pen's tube fades and the root strands rise; the pin-pole widens into the cylinder |z| = R.
+- **RM-T2** **Staircase → knob plane → spaghetti**: the staircase (P5) is pulled sideways into a
+  sheet (RM-P4), the sheet turned 90° shows its borders as strands (RM-P5).
+- **RM-T3** **Starburst → hero**: from P37's z^5 − 1 (or z^5 + 1) the z^2 gear grows and the five
+  gems leave the circle (RM-P6): a seamless way to meet A after the starburst.
+- **RM-T4** **Ink → trails**: freeze R; the pen's ink holds; the gems in the left plane begin leaving
+  trails as the twist knob takes over: the camera's attention passes from pen to roots.
+- **RM-T5** **Two planes → three**: P6's pair slides left; a c-plane opens on the right with the
+  pin at c = 3 and the toy-curve (RM-P8); "now watch from the coefficient's side".
+- **RM-T6** **Knob hand → drag hand**: the hand that turned the knob lets go and grabs a gem (RM-P7).
+
+## E. Endings (new; none is "replay the knob")
+
+- **RM-E1** **Six laps home**: the twist knob runs six laps over the final drawing; the drawing is
+  identical at every lap end while the gems braid underneath; on lap six they click back into
+  their seats: "the machine never knew which root was which; it only ever counted."
+- **RM-E2** **Every machine has strings** (RM-D4): the viewer's last image is a hand dragging five
+  gems anywhere and the arms following; "multiplying out was always easy; the theorem is that
+  every machine comes with strings."
+- **RM-E3** **The cage door**: shrink |c| toward 1.960; the green window narrows; at 1.960 the walls
+  touch, two roots collide on the line at 0.922, and the leash lemma has no winner there: "the
+  proof needed one arm to win; here, for the first time, none does" (sets up RM-X2 or 2swap's video
+  as the next watch).
+- **RM-E4** **The hero's root locus**: five glowing paths from the starburst's ring to A's roots
+  drawn as K runs 0 → 3, the circle |z| = R sweeping over them, every crossing ringing (for the
+  person: "the root locus you drew in EE, inside a spirograph").
+- **RM-E5** **Run the hero backwards to the starburst**: K: 3 → 0; the five roots return to the unit
+  circle; the pen goes back through the pin five times per lap: "A was z^5 + 1 with one gear turned."
+- **RM-E6** **Wilkinson's warning** (coda): roots always exist and always move continuously, and yet
+  a hair can send them flying: existence is not the end of the story.
+
+## B. Where the look breaks (new)
+
+- **RM-B1** **A toy can't twist one gear while running**: the twist knob is re-meshing a gear by a
+  fraction of a tooth continuously; a linkage can do it, gears can't.
+- **RM-B2** **The braid is invisible in the drawing**: after each lap of the twist knob the pen draws
+  exactly the same curve, but the roots have swapped; the spirograph sees only the set of roots,
+  never their names. The roots' plane must be on screen for any monodromy beat.
+- **RM-B3** **Collisions are invisible too**, unless they sit on the circle: a double root off the
+  circle changes nothing in the drawing; on it, the pen makes the cusp through the pin (P36).
+- **RM-B4** **Constant knob speed lies near collisions**: roots move like √(c − c*) and their speed
+  diverges (RM-M1); a uniform animation makes them teleport. Slow the knob near a collision, and
+  say why ("the roots are racing here, so I've slowed the knob").
+- **RM-B5** **Colour per root is a lie across a loop**: giving each gem its own hue (P6's gems)
+  suggests identities; after a monodromy loop the hues sit on swapped roots. Either colour gems by
+  their angle (hue means direction, as in P18) or make the swap the joke.
+- **RM-B6** **A coefficient knob isn't the radius knob**: the radius knob rescales every arm by its
+  own power (one zoom); a coefficient knob changes one arm only and leaves the circle fixed. They
+  must look different on screen (a knob on one arm vs the bench knob).
+- **RM-B7** **The shop-toy curve in the c-plane has the right shape, not the right knob**: RM-P8's
+  curve is a 5 : 3 hypotrochoid, but sweeping R changes both arm lengths and the overall size, which
+  the toy's single pen hole cannot do (B1 again, in the dual picture).
+
+## K. Crossings (new)
+
+- **RM-K1 [P17 tripwire] × [X5 root locus] × [P43 spokes].** The root locus of the constant knob
+  (A + K, K > 0) is exactly the set where p lands on the negative real axis ✓[9], i.e. the left half
+  of the tripwire ray pulled back through the machine (P43's spokes at arg p = π). Each left-side
+  tick on circle R at crank angle t is a root of A + K at Re^{it}, and the tick's distance from the
+  pin is K (R = 1.2: ±100.4°, K = 5.0; roots of z^5 + 3z^2 + 6 at modulus 1.2001 ✓[14]). Shows: the
+  child's tick counter and the engineer's root locus are one drawing. Proves: a tripwire crossing on
+  the left is a root of a shifted polynomial, so the tick count is a root count for a whole family.
+- **RM-K2 [P69 shop toy] × [P63 family border] × [P27 dog].** In the c-plane, A's root count inside
+  |z| = R is 2 + the winding of a two-arm, opposite-spinning curve (the shop toy's shape, ring :
+  wheel = 5 : 3) round the pin c = 3 ✓[7]. Small R: the backward arm (the toy's pen arm) wins, −2;
+  large R: the forward arm wins, +3. Shows: the backward gear that broke the toy (B2) is the right
+  gear in the coefficient's picture. Proves: count = 0 and 5 at the ends by the same leash rule, in
+  a plane where the leash is a shop spirograph.
+- **RM-K3 [P29 arm race / Newton's roof] × [P59 swap, M16 monodromy] × [P27 tight bound].** The
+  roof's edges have lengths 2 and 3; twisting c round once swaps the inner two and cycles the outer
+  three, home after 6 laps ✓[2]; the roof's amber rings are the cages the roots rattle in ✓[2]; and
+  the roof's corner disappears (window closes) at |c| = 1.960, exactly where roots collide ✓[3].
+  Shows: one chart predicts root sizes, how they shuffle, and when they can collide. Proves:
+  monodromy and cages are both the leash lemma, applied with angles free.
+- **RM-K4 [P12 tower] × [RM-P3 braid tower].** Put both towers side by side: piercings of the tube
+  by the pole (radius knob) and of the cylinder by root strands (coefficient knob) are the same
+  events in a 2-knob space. Proves: "who moves doesn't matter" (K10) as one 3D object.
+
+---
+
+## Notes for the weavers
+
+- **Strongest for the spine**: RM-P1 / RM-D2 (the cage) and RM-P6 (starburst splits into A). The cage
+  makes the leash lemma's amber rings physical and shows *why* the count is safe in green windows;
+  it needs only the two-plane picture and the arm race, both already in the map. RM-P6 gives A an
+  origin story from the starburst with a prediction the viewer can make.
+- **Best fun**: RM-Q1 (six laps home), RM-H1 (the 3 : 2 bells), RM-P8 (the shop toy doing honest work
+  in the coefficient plane, a callback that rescues the "where it breaks" beat).
+- **For the person** (EE): RM-K1 (root locus = tripwire), RM-M8 (Evans' rules on the hero), RM-X2
+  (Arnold, but 2swap owns it).
+- **Exactly-n pictures** (the map's stated gap): RM-P10 (the seesaw: five weights, sum zero, all
+  accounted for), RM-D4 (strings reach every machine: n roots build any degree-n machine), RM-P5
+  (five strands, total five at every K).
+- **Risks**: monodromy and braids are a different video (2swap's); a root-motion segment before the
+  theorem would use roots before they are proved to exist. Keep RM- material after the knob sweep,
+  or as the cage inside the arm race.
+
+## Round two: linkages
+
+### Round two: Linkages and machines (LM-)
+
+Lens: the machinist building the idealised spirograph for real. Gear trains and belts, a radius
+knob that stretches arm k by R^k, Kempe, mechanical integrators and root-finders, what a machine
+shows that a drawing hides, size and tolerance. **Only additions to `map.md`.** Where an item
+grows from a map entry, that entry is cited. Every number comes from
+`round2/linkages_checks.py` (NumPy and mpmath; section numbers given as §n). Historical claims I
+could not check here are marked **(unverified)**.
+
+What the map already has from this lens, so none of it is repeated here: brass gear train 1:2:5
+and bench knob (P1); log-racks of slope 0, 2, 5 driven by a pinion (P29); Isograph bench and
+buzzer (P11); the size problem, 100,000-fold (P70); the real toy and its backward arm (P69, B2,
+B3); Kempe's rods (P93, B19); the product machine morph (E20); tide predictors and other
+machines (X26).
+
+**The lens's main finds, in one line each.**
+1. **The knob and the crank are one handle.** z^k = e^{k(ln R + it)}: both run through the same
+   ratio-k gearbox. A log-spiral cam turns rotation into stretching, and the arm tips 1, z, z^2,
+   ... lie on one log spiral (LM-P1, LM-P3).
+2. **The count is whole because gear teeth are whole.** Slip the top gear to an irrational ratio
+   and the staircase melts into a ramp (the "4" disappears). A real slipped gear (61:12) is
+   rational, so it is still a polynomial, of degree 61 in a slower variable, with a staircase of
+   much finer steps (LM-P4).
+3. **The theorem passes any tolerance; the roots' positions do not.** Slop smaller than the
+   near-miss distance cannot change the count: with 5% slop the reading can be wrong on only
+   1.6% of the knob. But in Wilkinson's 20-gear machine, 0.12 µm on a 210 m arm turns ten real
+   roots into five pairs (LM-P5, LM-P14).
+4. **Driven backwards, the machine is a 5:1 reduction gear with five ways to be assembled.** Drag
+   the pen to the pin and the input lands on a root; the five ways land on the five roots
+   (LM-P6).
+
+---
+
+## Q. Opening questions (12)
+
+- **LM-Q1** "I built this machine. Every part was easy except one: the radius knob. How do you
+  make one knob stretch arm 2 by R^2 and arm 5 by R^5 at the same time?" (Answer: the same
+  ratio-k gears the crank uses, plus a part that turns turning into stretching, a log-spiral cam.
+  LM-P3.)
+- **LM-Q2** "One gear has the wrong number of teeth: arm 5 turns 5.06 times per lap instead of
+  5. Does the pen still loop the pin a whole number of times?" (No. Over a long run it averages
+  4.41 loops a lap at R = 1.5, a number that is not whole, because the curve never closes. §3.)
+- **LM-Q3** "How sloppy can the machine be and still count right?" (As sloppy as the pen's
+  closest approach to the pin. With 5% slop it can be wrong only on 1.6% of the knob's travel.
+  §4.)
+- **LM-Q4** "Grab the pen and drag it onto the pin. What do the knob and the crank do?" (They are
+  dragged to a root. Which root depends on the path; five starting settings land on five
+  different roots. §5.)
+- **LM-Q5** "There is a linkage that can sign your name (Kempe, 1876; the gloss is usually credited
+  to Thurston, unverified). Can our spirograph, whose arms all spin forward, sign yours?" (Only if
+  your signature never loops round any spot clockwise more than anticlockwise. LM-P11.)
+- **LM-Q6** "Crank it like a toddler: back and forth, fast and slow. Does the counter care?" (The
+  counter swings from −0.2 to 4.36 and still ends on 4. §12.)
+- **LM-Q7** "A machine is rigid: nudge the knob a hair and every part moves a hair. So how can the
+  whole number on its counter ever change?" (One part is not rigidly held: the needle at the pin,
+  which holds the pen only through a sliding sleeve. LM-P7.)
+- **LM-Q8** "Make the constant arm 10 cm and turn the crank once a second. At R = 3, how fast is
+  the tip of the z^5 arm going?" (763 m/s, Mach 2.2: the arm breaks the sound barrier before the
+  theorem finishes. §9.)
+- **LM-Q9** "Every elbow in the full chain 1, z, ..., z^5 turns exactly once per lap relative to
+  the arm it sits on. So why does the last arm turn five times?" (Relative turns add up: z^k =
+  z · z^{k−1}. §2.)
+- **LM-Q10** "A slide rule has a scale for squares and a scale for cubes. Could a slide rule be
+  the radius knob?" (Yes: one cursor, and each scale reads off one arm's length. LM-P3.)
+- **LM-Q11** "Build a root counter out of car differentials." (A differential adds angles.
+  Multiplying adds angles, so a tree of differentials counts the roots inside. LM-P8.)
+- **LM-Q12** "If this machine were real, where would it break first?" (At the needle near a root:
+  it whips round thousands of times faster than anywhere else. That is the machine's dead centre.
+  LM-P7.)
+
+## D. Destinations (5)
+
+- **LM-D1** **Turning and stretching are one motion.** a_k z^k = a_k e^{k(ln R + it)}: arm k is the
+  input handle geared up k times in both directions, the crank around and the knob along. The
+  radius knob is the crank's other half, and z = e^s from the ODE course is the gearbox. (This
+  grows P77 and P29 into a machine: the racks give log-length, and a log-spiral cam turns
+  log-length into length.)
+- **LM-D2** **The count is whole because the teeth are whole.** Exact integer ratios close the curve
+  after one lap, and a closed curve winds a whole number of times. An irrational ratio leaves the
+  curve open, and the "count" (its average turning) slides continuously: the staircase becomes a
+  ramp. Real gears are always rational, so a slipped train is still a polynomial in a slower
+  variable, and its staircase has finer steps. "The theorem lives in the teeth."
+- **LM-D3** **Existence passes any tolerance; location does not.** Any slop smaller than the pen's
+  closest approach to the pin leaves the count alone. The two ends are robust: the small arms
+  could be 8.7× too long at R = 3, or the constant arm 3.7× too short at R = 0.3, and the counts
+  5 and 0 would still hold. Where the roots sit can be hopelessly fragile (Wilkinson). The
+  theorem is the part of the answer a sloppy machine still gets right.
+- **LM-D4** **Driven backwards, the machine is an n:1 reduction gear with n assembly modes.** Push
+  the pen once round a big circle and the crank turns 1/n of a turn; push n times to bring it
+  home. The n roots are the n ways to assemble the machine with the pen on the pin.
+- **LM-D5** **What a forward-only machine cannot draw is the theorem.** Kempe's linkages can draw any
+  algebraic curve. Our chain can never draw ink that loops some spot clockwise on balance (every
+  region's count is a number of solutions, so never negative). Run in reverse, that restriction
+  is the zero count.
+
+## P. Central pictures (14; fills / moves / proves)
+
+- **LM-P1** ★ **The fan of similar triangles (spiral of powers).** *Fills:* origin at the centre; a
+  fan of triangles hinged there, triangle (0, z^k, z^{k+1}) a copy of (0, 1, z) scaled by R and
+  turned by t; the vertices 1, z, ..., z^5 glow in their arms' colours; a faint log spiral runs
+  through them. *Moves:* drag the single input point z round the circle (the crank) and the fan
+  whirls, vertex k going round k times. Drag z outward (the knob) and the fan unfurls: vertex k
+  grows like R^k, and below R = 1 it curls inward. One hand on one point does both jobs. Then
+  each vertex z^k is picked up by a fixed copier set to a_k and slid tip to tail (LM-T1).
+  *Proves:* z^k = z · z^{k−1} turns k times and grows R^k for the same reason; the knob needs no
+  extra machinery, only "move the input point outward". Check: consecutive vertex ratios all equal
+  z, and all z^k lie on r = e^{bθ} with b = ln R / t (§1). Bridge for the viewer: multiplying
+  rotates and scales, which they already know, done five times.
+- **LM-P2** **The belt tower (exploded machine).** *Fills:* the chain seen from a three-quarter
+  angle, arms stacked on separate layers (a real linkage must stack them so they can cross). At
+  the base sit concentric pulleys turning at 0, 1, 2, 5 times the crank, driven from a 60-tooth
+  gear through followers of 60, 30 and 12 teeth (§2). A belt climbs from each base pulley up the
+  chain over equal-sized pulleys at every elbow. *Moves:* crank; each belt carries its base angle
+  up unchanged (equal pulleys on a belt act like a parallelogram: the far pulley keeps the near
+  one's absolute angle). Then peel the layers apart: the joint at layer k draws the partial sum
+  a_0 + ... + a_k z^k. *Proves:* each arm's absolute speed is set at the base, so arm k turns k
+  times whatever the arms below it do. In power order each elbow turns relative to its parent by
+  the gap between exponents (1, 1, 1, 1, 1 for a full chain; 2 and 3 for A). The exponents are
+  gear ratios twice over. (Partial sums link to LM-P9.)
+- **LM-P3** **The radius knob, built: log-spiral cams / slide-rule knob.** *Fills:* the knob
+  drives a shaft carrying cams cut as log spirals r = e^{bθ}, cam k geared to turn k times as
+  far as the knob; each arm's telescope rides a follower. Variant: a slide rule whose cursor is
+  the knob, with scales D (R), A (R^2; real rules have it), K (R^3; real rules have it) and a
+  made-up "R^5" scale (check the A and K scales on a real rule; standard, unverified here).
+  *Moves:* the knob turns by φ; cam k turns by kφ; on a log spiral, turning by an angle is
+  scaling by a factor, so follower k sits at R^k (with bφ = ln R; check at R = 2: followers at
+  1, 2, 4, 32, §1). The cursor at R = 0.3 reads 0.09, 0.027, 0.00243. *Proves:* how a machinist
+  makes R^k: geared logarithms (P29's racks) plus one exponentiating part. The log spiral is the
+  curve that z^k's tips already lie on (LM-P1): the cam is the fan cut out of brass.
+- **LM-P4** ★ **The slipped gear (the staircase melts).** *Fills:* the knob sweep stage (P4) with
+  the staircase (P5) beneath; the top gear's tooth count shown on it. *Moves:* run A with exact
+  gears: 0, 2, 4, 5. Swap the 5:1 gear for one slightly wrong (irrational 5.0618, a 1.2% slip):
+  the curve no longer closes, the pen precesses lap after lap, and the average turning per lap,
+  drawn beneath, becomes a ramp exactly where no arm wins (the amber rings of P29). At R = 0.575,
+  where the exact machine jumps 0 → 2, the slipped one reads 1.00; across 1.348-1.509 it slides
+  2.13 → 2.61 → 3.02 → 3.45 → 3.93 → 4.41, and the plateau at 4 is gone. Outside the amber rings
+  it reads 0, 2 or 5.06, the winning arm's speed (§3). Then the honest twist: real gears are
+  rational. Fit a 61-tooth gear on a 12-tooth pinion (61/12 = 5.083): the curve closes after 12
+  laps, and its 12-lap count is a whole number from 0 to 61 that climbs in fine steps (0, 2, 4,
+  ..., 24 across the first amber ring; 24 → 61 across the second; never decreasing, §14). At each
+  frozen R it is a polynomial of degree 61 in u = e^{it/12}. *Proves:* Q5's "a closed loop ends
+  where it started" is a fact about exact gear ratios; the theorem needs integer speeds. A slip
+  doesn't break the theorem: it builds a different, bigger polynomial machine.
+- **LM-P5** **The fat pen (tolerance bands).** *Fills:* the knob stage with the pen drawn as a
+  thick stroke of half-width ε (the machine's slop: backlash, arm-length error); the staircase
+  below with grey bands. *Moves:* ε grows 0.01 → 0.05 → 0.25 (in units of the constant arm).
+  While the stroke stays clear of the pin the counter is certain; where it covers the pin a grey
+  band opens on the staircase. Bands for A: ε = 0.05 → 0.561-0.588, 1.412-1.420, 1.507-1.512, 1.6%
+  of the knob 0.3-3; ε = 0.25 → 7.9%; ε = 0.01 → 0.3% (§4). At R = 3 the stroke would have to be
+  215 wide to matter. *Proves:* the leash lemma read as an engineering tolerance; the grey bands
+  are exactly where the roots hide, so a sloppy machine still traps them, and the bands narrow as
+  the machine improves (this is the root hunter P57, done by a machinist).
+- **LM-P6** ★ **The back-driven machine (grab the pen).** *Fills:* the machine with a hand on the
+  pen instead of the crank; the crank dial and knob dial large; the input plane inset. *Moves:*
+  (1) push the pen once round a big circle (|w| = 1000): the crank creeps a fifth of a turn
+  (0.199); five pushes bring it home (exactly 1 turn, §5); the reduction gear is the degree. (2)
+  Push the pen round a small circle about the pin: the input circles one root and comes back. (3)
+  Push the pen round w = 1 (the pen position for z = 0, where p' = 0): the two settings near
+  z = 0 trade places. (4) Drag the pen straight in from far away, five times, starting from the
+  five settings that put it at the same far spot: it lands on the five roots, one each (§5).
+  *Proves:* the n roots are the n assembly modes; each mode lands on its own root.
+  Critical values (1, 3.033, −0.016 ± 1.760i) are where modes meet: in robot language, the
+  machine's singular configurations. (Grows P54 and P59 into a hands-on machine.)
+- **LM-P7** **The one loose joint (dead centre at the pin).** *Fills:* close on the pin, which is
+  now a pivot carrying a slotted rod; the pen rides a sleeve in the slot; a turn counter geared
+  to the pivot. Everything else in the machine is rigid and grey; the rod alone glows. *Moves:*
+  the knob creeps toward 0.575; far from the pin the rod turns lazily; near it, the sleeve
+  slides almost to the pivot and the rod whips (P14's needle speeds 6.2 → 112 → 7577 rad per unit
+  t); at the crossing the sleeve passes through the pivot and the rod could leave at any angle:
+  a steam engine's dead centre, where crank and rod line up and only a flywheel decides which way
+  it goes. *Proves:* "move the knob a hair, everything moves a hair" is literally true of every
+  rigid part; the counter is the one part joined to the rest by a slider that loses its grip
+  exactly when the pen is on the pin. Continuity, felt as rigidity, has exactly one loophole,
+  and it is a root.
+- **LM-P8** **The differential tree (a root counter from car parts).** *Fills:* the input plane with
+  five root pins; a rod pivoted at each root, all passing through one sleeve at the moving point
+  z on the circle; under the table, five shafts feed a tree of differentials (each adds two
+  angles) into one output shaft with a revolution counter. *Moves:* z goes round |z| = 1: the two
+  rods from inside roots spin full turns; the three from outside roots only rock (83°, 90°, 90°);
+  the counter reads 2. At R = 1.45 four rods spin and the outside rod rocks 148°; counter 4
+  (§13). *Proves:* the angle of p is the sum of the factor angles, done by hardware; spinners
+  are inside, rockers outside. (A machine for P42; only angles are needed, so no multiplier is
+  required. After the theorem, as P42's FLAG says.)
+- **LM-P9** **Sub-machines at the corners, then Graeffe's sharpening.** *Fills:* P29's arm race on
+  the right; on the left the belt tower's layers (LM-P2) as separate small machines. *Moves:*
+  stop at the corner 0.577: the two-arm sub-machine 1 + 3z^2 has its pen on the pin exactly
+  there (its zeros sit at radius 3^{−1/2} = 0.5774); at the corner 1.442, 3z^2 + z^5's three nonzero
+  zeros sit at 3^{1/3} = 1.4422 (§7). Then "square the machine" (Graeffe: p(z)p(−z) is a polynomial
+  in z^2 with roots r^2): each squaring doubles the log axis, the amber gaps shrink relative to
+  the corners, and after 6-7 squarings the corners read 0.5751 (pair), 1.4154 (pair, as a
+  geometric mean), 1.5094 (§7). *Proves:* the arm race's guesses are the roots of two-arm
+  sub-machines; squaring makes the guess exact. A root-finder that never searches (2swap's
+  Connect 4 theme), from hand-computing days (Dandelin 1826, Lobachevsky 1834, Graeffe 1837,
+  unverified).
+- **LM-P10** **The trapdoor root-finder (the machine stops itself).** *Fills:* the bench machine of
+  P11, but the pin is a hole in the table the size of the pen's nib. *Moves:* crank spinning, knob
+  creeping; at 0.575 the nib drops into the hole with a clunk and jams the machine; the knob dial
+  reads the modulus and the crank dial the angle (91.8°; the mirror one at 268.2° on the next
+  try). Enlarge the hole and it stops earlier, with a worse reading. *Proves:* "turn until it
+  passes the pin" as an algorithm that halts itself; the hole's size is the precision, the same
+  trade as LM-P5. (A variant of P11 that adds halting and precision.)
+- **LM-P11** **Kempe's signature test.** *Fills:* a Kempe linkage (dozens of rods) signing a word
+  in one half; our forward-only chain trying to trace the same word in the other; each region of
+  the ink shaded by its count (P48's region map). *Moves:* Kempe's pen signs anything. Ours copies
+  letters whose loops run anticlockwise; on a letter written clockwise round its bowl, that
+  region would need count −1, and the chain cannot: it either goes round the other way or adds
+  an enclosing loop. *Proves:* forward-only machines can't wind backwards anywhere, because a
+  region's count is a number of solutions; the restriction is the theorem in another coat. (Kempe
+  1876, Kapovich–Millson 2002 repair, Thurston gloss: unverified.)
+- **LM-P12** **The machine's hand-motion matrix.** *Fills:* a small circle traced by the hand at
+  the input point; beside it the pen's small path; the 2×2 matrix of the machine there. *Moves:*
+  at z = 0.3 + 0.4i the hand's circle becomes a pen circle turned and scaled, the matrix
+  [[1.537, −2.232], [2.232, 1.537]], determinant 7.343 = |p'|^2 (§6); move to a critical point and
+  the pen circle shrinks to a stall (the cusp of P39: the pen stops while the crank turns); never
+  a mirror image. *Proves:* the machine's local matrix is always a rotation-scaling
+  [[a, −b], [b, a]] with det a^2 + b^2 ≥ 0, which the viewer can check from linear algebra; so a
+  crossing can only add a loop (D10 in matrix form); cusps are the machine's singular
+  configurations, as in robot arms.
+- **LM-P13** **Toddler crank.** *Fills:* the machine at R = 1.45 with a crank handle and a running
+  counter. *Moves:* a hand cranks jerkily, backwards and forwards; the counter wanders between
+  −0.2 and 4.36 and ends on 4 exactly; then a full lap backwards: −4 (§12). *Proves:* the count
+  depends on the path, not on speed or stops; its sign is the crank's direction. A drawing has no
+  time, so it cannot show this; the machine can.
+- **LM-P14** **Wilkinson's 20-gear machine.** *Fills:* a 21-arm chain for (z − 1)(z − 2)...(z − 20),
+  absurd arm lengths (largest coefficient 1.38 × 10^19) faked to scale; the staircase with steps
+  of one at 1, 2, ..., 20. *Moves:* make the z^19 arm (length 210) longer by 2^{−23} ≈ 1.2 × 10^{−7}
+  (on a 210 m arm, 0.12 µm, roughly 1/600 of a hair at ~70 µm). Roots 10-19 burst into five
+  pairs, 10.095 ± 0.644i, 11.794 ± 1.652i, 13.992 ± 2.519i, 16.731 ± 2.813i, 19.502 ± 1.940i; real roots
+  at 8.007, 8.917, 20.847; the staircase now steps 1 at 1-9, then by 2 at 10.12, 11.91, 14.22,
+  16.97, 19.60, then 1 at 20.85, and still ends on 20 (§10). *Proves:* LM-D3 in one shot: the
+  total is untouchable, the places are not. Wilkinson's example dates from about 1959-63
+  (unverified).
+
+## W. Ways of seeing (7)
+
+- **LM-W1** Winding is whole because gear ratios are whole: the curve closes after one lap only if
+  every gear turns a whole number of times (LM-P4).
+- **LM-W2** Continuity = rigidity: every part is bolted to the knob except the counter's sleeve at
+  the pin, which is the one joint that can lose its grip (LM-P7).
+- **LM-W3** Roots = assembly modes: the n ways to set the input so the pen sits on the pin (LM-P6).
+- **LM-W4** Degree = the reduction ratio when back-driven = the fastest gear's ratio driven
+  forwards.
+- **LM-W5** The knob and the crank are one complex handle s = ln R + it; arm k is that handle
+  geared k:1 (a log spiral turns rotation into scale) (LM-P1, LM-P3).
+- **LM-W6** The leash lemma is a tolerance spec: any error smaller than the distance to the pin is
+  harmless (LM-P5).
+- **LM-W7** A cusp is a kinematic singularity: the pen stalls while the input still moves;
+  |p'|^2, the machine's determinant, is zero there (LM-P12).
+
+## M. The math (named results and worked numbers)
+
+- **LM-M1** a_k R^k e^{ikt} = a_k e^{k(ln R + it)}; log spiral r = e^{bθ}: turning by φ scales by
+  e^{bφ}. (Callback: e^{rt} with complex r.)
+- **LM-M2** Tolerance: if the pen's error is below m(R) = min over the lap of |p|, the count is
+  right. A: m(0.3) = 0.73, m(3) = 215; uncertain fractions of the knob 0.3-3: 0.3% (ε = 0.01), 1.6%
+  (0.05), 3.2% (0.1), 7.9% (0.25). Leash margins 8.68× at R = 3 and 3.67× at R = 0.3 (§4).
+- **LM-M3** Slipped gear (mean motion): with independent speeds, a winning arm sets the average
+  turning; otherwise for three arms of lengths forming a triangle, average = Σ ω_k α_k / π, where α_k
+  is the triangle's angle opposite arm k (matches simulation to ≤ 0.011 on A with ω = 5.0618; §3).
+  An angle-weighted average of gear speeds. For the person or a coda; the viewer gets only "it
+  becomes a ramp". Lagrange's mean-motion problem; Bohl, Weyl, Jessen–Tornehave (all
+  unverified).
+- **LM-M4** Local matrix of the machine = [[a, −b], [b, a]], det = a^2 + b^2 = |p'|^2 ≥ 0 (A at 0.3 +
+  0.4i: 7.343; at critical points 0, −1.063, 0.531 ± 0.920i: 0) (§6).
+- **LM-M5** Two-arm sub-machine a_j z^j + a_k z^k has its nonzero zeros on radius (|a_j|/|a_k|)^{1/(k−j)},
+  the arm-race corner (A: 0.5774, 1.4422) (§7).
+- **LM-M6** Graeffe: p(z)p(−z) = (−1)^n q(z^2), with q's roots the squares of p's; A after 7 squarings
+  reads 0.5751, 1.4154, 1.5094 (pairs as geometric means; equal-modulus pairs are not split) (§7).
+- **LM-M7** Planimeter: signed area of the drawing = π Σ k|a_k|^2 R^{2k} = area weighted by count
+  (shoelace agrees to 9 digits at R = 1); divided by the biggest arm's circle it reads 0.146,
+  2.56, 5.025 at R = 0.3, 1, 3 (close to the count only where one arm wins; exact for one arm)
+  (§8). (Area version of M18.)
+- **LM-M8** Back-driving: far out z ≈ (w/a_n)^{1/n}, so one pen lap moves the input ≈ 1/n turn
+  (0.199 measured at |w| = 1000; 5 laps → exactly 1); critical values 1, 3.033, −0.016 ± 1.760i (§5).
+- **LM-M9** Size and speed at R = 3, 10 cm constant arm, 1 crank turn per second: z^2 arm 2.70 m,
+  34 m/s; z^5 arm 24.3 m, tip 763 m/s about its pivot (Mach 2.23, 2,445 g); pen 729-797 m/s;
+  subsonic only if a lap takes longer than 2.23 s (speed of sound taken as 343 m/s) (§9).
+- **LM-M10** Wilkinson numbers as in LM-P14 (§10, mpmath at 60 digits; the famous pair 16.73 ±
+  2.81i agrees with the literature as remembered).
+- **LM-M11** Rational slip 61/12: 12-lap counts 0 → 24 → 61, every value within 0.000 of an integer,
+  steps of 2 (real coefficients still pair them), never decreasing; per lap 0.50, 1.17, 1.67 at
+  R = 0.565, 0.58, 0.595 vs the triangle formula 0.53, 1.17, 1.68 (§14).
+
+## C. Cases (7)
+
+| # | Case | What it adds |
+|---|---|---|
+| LM-C1 | A with the top gear at 5.0618 (irrational) | the staircase melts into ramps inside the amber rings; plateau 4 vanishes |
+| LM-C2 | A with a 61:12 top gear | closes after 12 laps; a degree-61 polynomial in disguise; fine staircase 0 → 61 |
+| LM-C3 | A's chain reversed (z^5 arm at the base) | elbows turn −3 and −2 relative to their parents, the pen is identical, count identical: a backward elbow is not a backward arm |
+| LM-C4 | A in power order | elbow ratios 2 and 3 = exponent gaps; a full chain has every elbow at 1 |
+| LM-C5 | Wilkinson (z − 1)...(z − 20), z^19 coefficient −210 nudged by 2^{−23} | single steps turn into double steps; the total 20 survives |
+| LM-C6 | A at R = 1.45, cranked jerkily / backwards | net 4 whatever the speed; −4 backwards |
+| LM-C7 | 1 + 3z^2 and 3z^2 + z^5 (A's sub-machines) | their zeros sit on the corners 0.577 and 1.442 |
+
+## X. Connections
+
+- **LM-X1** **Kempe's universality** (1876) and its repair by Kapovich and Millson (2002); Abbott's
+  2008 thesis on making it efficient; "a linkage that signs your name" (Thurston?): Kempe's proof
+  writes the curve with cosines of sums of angles, i.e. as sums of turning rods: a spirograph
+  inside every Kempe linkage. (All unverified.)
+- **LM-X2** **Pantographs and copiers**: Sylvester's plagiograph (skew pantograph, 1875,
+  unverified) copies a figure turned and scaled by a fixed complex number: the "times a_k" box;
+  Kempe's parallelogram "additor" is tip-to-tail addition in bars.
+- **LM-X3** **Robot arms**: SCARA-style belt drives carry absolute angles up a chain (LM-P2);
+  singular configurations where the Jacobian loses rank = the drawing's cusps; the Jacobian of a
+  complex map is |p'|^2, never negative.
+- **LM-X4** **Car differential** = angle adder; a tree of them sums factor angles (LM-P8).
+- **LM-X5** **Lagrange's mean-motion problem** in celestial mechanics: does the angle of a sum of
+  rotating terms with incommensurate speeds have a long-run average speed? A dominant term wins
+  (our leash lemma); otherwise Bohl, Weyl, Jessen–Tornehave (unverified). The planets' version of
+  LM-P4.
+- **LM-X6** **Graeffe–Dandelin–Lobachevsky root squaring**, the hand computer's way to read root
+  sizes; the arm race made exact (LM-P9) (dates unverified).
+- **LM-X7** **Slide rule A/B (squares) and K (cubes) scales**: the radius knob already on every
+  engineer's desk (check on a real rule).
+- **LM-X8** **Amsler's polar planimeter** (1854, unverified): a wheel that reads count-weighted area
+  from the outline (LM-M7).
+- **LM-X9** **Lill's method** (1867, unverified): coefficients laid out as a turtle path turning 90°
+  at each step is our arm chain frozen at z = −i, rotated by i^n (endpoint 1 − 2i for A both ways,
+  §11); a shot at θ = arctan(−x) that turns 90° at every line lands on the end exactly when x is a
+  root (A's −1.5094: θ = 0.9857 rad, misses by 1.7 × 10^{−14}, §11). A graphical machine for real
+  roots.
+- **LM-X10** **Antikythera mechanism** (c. 2nd-1st century BC, unverified): gear trains computing
+  epicycles, including a pin-and-slot for the Moon's varying speed (that part is not a polynomial
+  arm).
+- **LM-X11** **Mechanical fire-control computers** (WWII era): ball-and-disc integrators,
+  similar-triangle multipliers (unverified details); the slider-multiplier is LM-P1's fan in
+  steel.
+- **LM-X12** **Steam engine dead centre and flywheel** (LM-P7).
+- **LM-X13** **Numerical analysis**: Wilkinson's polynomial and ill-conditioning (LM-P14).
+
+## H. Things to hear
+
+- **LM-H1** ★ **Harmonic vs inharmonic.** The exact machine's arms are a harmonic chord (H1); the
+  slipped gear is a bell, inharmonic and never repeating, its chord drifting. "A polynomial is a
+  harmonic chord; a bell can't count." The 61:12 gear: a chord that repeats only every 12 laps,
+  a slow rolling beat.
+- **LM-H2** **The needle's shriek.** Pitch follows the counter rod's angular speed: a rising whine
+  as the knob nears a root radius, a scream at the dead centre, then a drop (H9 heard as
+  machinery).
+- **LM-H3** **Trapdoor clunk** and the machine winding down when the nib drops in (LM-P10).
+- **LM-H4** **Back-drive ratchet**: one click per pen lap, one bell per crank return: four clicks,
+  then a bell on the fifth (5:1 by ear).
+- **LM-H5** **Sonic boom gag** as the z^5 tip passes Mach 1 at R = 3 (LM-Q8), then a calm "so we
+  shrink the drawing".
+- **LM-H6** **Spinners and rockers**: in the differential tree, inside roots' shafts whirr
+  steadily, outside roots' shafts tick back and forth.
+
+## T. Transitions
+
+- **LM-T1** **Fan → chain**: the fan's vertices z^k are each picked up by a copier set to a_k (fixed
+  scale and turn) and slide tip to tail into P1's chain; the fan fades to a ghost behind.
+- **LM-T2** **Shop toy → belt tower**: the ring's teeth become the base gear, the wheel becomes the
+  first elbow pulley, belts climb the chain (a mechanical version of T1).
+- **LM-T3** **Exact gear → slipped gear**: one tooth is filed off the 60:12 pair on screen; the drawing
+  starts to precess and the staircase's risers lean into ramps; refit the tooth and they snap
+  upright.
+- **LM-T4** **Crank → pen (back-drive)**: the hand lets go of the crank and grabs the pen; the motion
+  arrows on every part reverse.
+- **LM-T5** **Arm race → Graeffe**: the log axis doubles in width with each squaring, corners
+  sharpen, amber gaps shrink to slivers.
+- **LM-T6** **Thin pen → fat pen**: the stroke thickens; grey bands bleed onto the staircase; thin it
+  again and they shrink onto the root radii.
+- **LM-T7** **Knob → slide rule**: the knob's dial unrolls into a cursor sliding over scales D, A, K,
+  "R^5".
+
+## E. Endings
+
+- **LM-E1** **The spec sheet.** The theorem as an engineering datasheet beside the machine:
+  "fastest gear ratio n; all gears forward; any slop under the near-miss distance: exactly n
+  contact settings, guaranteed". The ledger (E1 of the map) in machinist's language.
+- **LM-E2** **Five ways to assemble it.** Grab the pen, drag it to the pin five times from five
+  settings; each time the machine folds itself into a different shape with the pen on the pin;
+  five shapes, five roots, held together like a stop-motion strip.
+- **LM-E3** **The theorem lives in the teeth.** Coda: the slipped gear's ramp; refit the right gear
+  and the ramp snaps back into 0, 2, 4, 5. "Whole teeth, whole loops."
+- **LM-E4** **Kempe signs, ours counts.** Kempe's linkage signs the video's name; our chain tries,
+  fails on a clockwise bowl, and draws its five loops instead: "this machine can't write
+  everything, and what it can't write is the theorem".
+- **LM-E5** **Find all five without searching.** Graeffe squares the machine seven times; the arm
+  race reads 0.5751, 1.4154, 1.5094; five pins drop at those radii (angles from the crank dial).
+
+## B. Where the look breaks (machines)
+
+- **LM-B1** **Rigid bars can't stretch.** The fan (LM-P1) needs sliding joints. With only pins and
+  bars, the knob needs a whole Kempe-type linkage that takes the point z in and puts p(z) out;
+  then the knob is free (move the input point outward). The shop toy lacks the knob because it
+  lacks that box, not because knobs are impossible. (Sharper than B1/B19.)
+- **LM-B2** **A backward elbow is not a backward arm.** Reorder the chain (LM-C3) and elbows spin
+  backwards relative to their parents while every arm still turns forward absolutely: still a
+  polynomial, same count. What breaks the theorem (P69, B2) is an absolute backward turn. Say it
+  if any reordering appears (B23's sorting).
+- **LM-B3** **Ratios must be exact.** Belts and friction drives slip; any non-integer ratio leaves the
+  curve open and the count slides (LM-P4). Toothed gears (or toothed belts) keep exact ratios; a
+  rational slip quietly turns the machine into a bigger polynomial with more laps.
+- **LM-B4** **The counter can't follow near a root.** A real needle has inertia; it cannot whip at
+  7577 rad per unit t; near each root radius a physical counter would skip or snap. Outside the
+  fat-pen bands it is fine; inside them the idealised machine is the only honest one.
+- **LM-B5** **Speed, not only size.** Beyond P70/B13's 100,000-fold growth: at R = 3 the top arm's tip
+  goes supersonic and pulls ~2,400 g with a 10 cm base and one turn a second. Real machines would
+  slow the crank or shrink the drawing; the video shrinks (honest, since scaling keeps the count).
+- **LM-B6** **Lift the pen and the loop slips off.** The pin catches loops only because the pen stays
+  on the paper; a pen free in 3D could hop over the pin (in space a loop needs a pole to wrap,
+  not a point). The plane is part of the machine (D13 from the machinist's side).
+- **LM-B7** **The knob must turn slowly.** A knob turned while the crank spins draws a spiral, not a
+  stack of closed laps (B22 for the harmonograph): read the count on laps with the knob still, or
+  turn it many laps per step. The idealised sweep is "quasi-static".
+
+## K. Crossings (machine motion on a map shape)
+
+- **LM-K1** **LM-P4's slipped gear on Q5 + P4/P5 (knob sweep and staircase).** Q5 asks "can the count
+  go 0, 0.5, 1 smoothly?" and answers no because the loop ends where it started. Fit the slipped
+  gear and the answer becomes *yes*: 0 → 0.79 → 1.00 → 1.17 → 1.50 → 2 across 0.56-0.60. Refit the
+  true gear and it snaps back to 0 | 2. Shows: Q5's fact has a hidden condition, whole speeds.
+  Proves: closure (integer exponents) is what quantises the count, so the theorem is specifically
+  about polynomials (pairs with P65's e^z, which fails at the other end: no last gear).
+- **LM-K2** **LM-P5's fat pen on P8 (near-miss meter) and P27 (dog on a leash).** The near-miss
+  strip becomes a tolerance budget: draw ε as a horizontal line across P8's strip; wherever the
+  meter dips below it, a grey band drops onto the staircase. At R = 3 the leash (≤ 28) is 215 short
+  of the post: the machine could be 215 units sloppy and still say 5. Proves: the leash lemma and
+  a machinist's tolerance are the same inequality; roots hide exactly where the budget runs out.
+- **LM-K3** **LM-P6's back-drive on P59 (the swap) and P54 (inverse spirograph).** Hand on the pen:
+  circling the pin moves the input round one root (P54's level curves, now dragged); circling the
+  critical value w = 1 swaps two settings (P59's swap, done to A rather than z^2 − c); circling far
+  out advances the crank a fifth (the reduction gear). Proves: three hand motions, three facts:
+  simple zeros, branch points, degree.
+- **LM-K4** **LM-P9's sub-machines on P29 (arm race) and D5 (root sizes by eye).** Each corner of the
+  arm race is the radius where a two-arm sub-machine's pen hits the pin (0.5774, 1.4422); Graeffe
+  squaring turns D5's guesses (0.577 vs 0.575, 1.442 vs 1.415/1.509) into exact readings after
+  about 7 squarings. Proves: "zeros hide where arms are neck and neck" sharpened into a method.
+- **LM-K5** **LM-P1's fan on P46 (zoom-out equivalence) and P77 (circles in z, lines in s).** Dragging
+  the fan's input point outward along a ray is sliding up P77's vertical line; the fan's log
+  spiral is the image of a line in s; P46's "the knob is a zoom" is the fan's self-similarity
+  (each triangle is the last, scaled). Proves: one picture holds the crank, the knob and the
+  zoom.
+- **LM-K6** **LM-P8's differential tree on P42 (factor ropes) and E20 (product machine).** The ropes
+  get hardware: rocking vs spinning shafts feed differentials; E20's morph from three sum arms to
+  five factor arms ends with the factor arms' angles summed under the table. Proves: the argument
+  principle (after the theorem) as a gearbox you could build.
+
+## Lens moves (how each item was found)
+
+- **Opposite of the obvious**: hand on the pen, not the crank (LM-P6); exact gears made inexact
+  (LM-P4); a fat pen instead of a thin one (LM-P5); a chain that cannot write instead of one that
+  can (LM-P11).
+- **Another scale**: supersonic arms (LM-M9); atom-scale tolerances (LM-P14); car parts (LM-P8).
+- **Another dimension**: the stacked layers and belts (LM-P2); the pen lifted into 3D (LM-B6).
+- **Run backwards**: back-driving (LM-P6); the crank reversed (LM-P13).
+
+## Unverified (for the archivist)
+
+Kempe 1876; Kapovich–Millson 2002; Abbott 2008; Thurston "signs your name"; Sylvester's plagiograph
+1875; Lagrange's mean-motion problem and Bohl, Weyl, Jessen–Tornehave; Dandelin 1826, Lobachevsky
+1834, Graeffe 1837; Wilkinson about 1959-63; Amsler 1854; Lill 1867; Antikythera dating and
+pin-and-slot; WWII fire-control mechanisms; slide-rule A/K scales (standard, but check a real
+rule). The maths and numbers attached to each are checked in `round2/linkages_checks.py`; the
+history is not.
+
+## Round two: computer
+
+### Round two: computer scientist (fresh outsider)
+
+Lens tag **CS**. Question: *what computes this?* How do computers actually find and count roots,
+how many samples a machine needs before it can trust a loop count, where floating point lies, and
+whether the proof is a program. Only additions not already in `map.md`. Where an idea touches a map
+entry, the id is cited and the new part is said.
+
+Already in the map and **not repeated** here: Newton's flow and fractal (P55, P56, M15, H18),
+homotopy continuation (W30, X14), "companion-matrix eigenvalues" as a one-line callback (D14, W31,
+M40), the lasso root hunter (P57, K14, E21), the near-miss meter (P8), strobing the top arm (P3).
+
+Every number below comes from `round2/computer_checks.py` (NumPy 2.x, mpmath for Wilkinson; run
+`uv run python plans/spirograph-fta.work/round2/computer_checks.py`). "✓" = printed by that script.
+History and attributions are marked **(check)**.
+
+### The three findings worth the most
+
+1. **A computer sampling the lap too coarsely reports the alias of harmonic n as the loop count.** A
+   at R = 3 sampled N times a lap gives 1, 0, −1, −2, −3, −4, 1, 5, 5, ... for N = 4 ... 14 ✓: at 9
+   samples it says the pen went round the pin **four times backwards**, the one thing a polynomial
+   can never do (Q28). −4 is exactly where harmonic 5 lands when sampled 9 times (5 − 9). The count
+   is right from N = 11 = 2n + 1 on, which is the Nyquist rate ✓. This is the wagon-wheel effect,
+   which every viewer has seen on film.
+2. **One matrix does three jobs, all in the viewer's linear algebra.** The "next power" matrix S
+   (shift a list of numbers up one place; the last row works out the next one from the polynomial)
+   (a) steps the recurrence x_{k+5} = −3x_{k+2} − x_k, (b) has the five roots as eigenvalues, with
+   eigenvector (1, r, r^2, r^3, r^4) (✓ residuals ≤ 1.4e−14), and (c) under repeated multiplication
+   (the power method) is Bernoulli's root finder: the ratio x_{k+1}/x_k creeps to −1.5094. **The
+   biggest root wins a long recurrence just as the biggest arm wins a huge circle** (D4), and it is
+   the discrete twin of "e^{rt} with the largest r wins" from their ODE course. S is the transpose
+   of the companion matrix ✓, and `np.roots` works this way: its source reads `roots =
+   eigvals(A)` ✓.
+3. **Counting is digital and finding is analog.** Change one coefficient of Wilkinson's polynomial
+   (z − 1)(z − 2)...(z − 20) by 2^−23 ≈ 0.00000012 and ten of its roots leave the real line (the root
+   at 16 or 17 becomes 16.73 ± 2.81i) ✓. Yet the loop count on |z| = 30 reads 20 before and after ✓.
+   An integer answer is a checksum: it survives rounding that wrecks the roots themselves.
+
+---
+
+## Q. Opening questions (12)
+
+- **CS-Q1** Type `np.roots([1, 0, 0, 3, 0, 1])`: five numbers come back in 0.05 ms (this machine
+  ✓). There is no formula for degree 5 (Q37). **So what did the computer do?** (It built a 5 × 5
+  matrix and found its eigenvalues. The viewer has done that by hand.)
+- **CS-Q2** **What is the dumbest machine that can count roots?** It needs only two bits of the pen's
+  position (is it left or right of the pin? above or below?) and a counter. Could you build it out of
+  lamps and switches? (2swap's redstone, this video's version.)
+- **CS-Q3** **How many dots per lap before you can trust the count?** Draw the 5-loop curve with 9
+  dots joined by straight lines and count: −4 ✓. With 11 dots: 5. Predict the threshold.
+- **CS-Q4** Film a car wheel and it can look as if it turns backwards. **Can a film of a spirograph
+  make a forward-only machine look as if it loops backwards?** (Yes, at 5 laps a second at 30 fps
+  the z^5 arm appears to turn backwards at 5 turns a second ✓.)
+- **CS-Q5** **Change one number in a polynomial by a ten-millionth: how far can the roots move?**
+  (Wilkinson: from the real line to 2.8 off it ✓.) And how far can the loop count move? (Not at all,
+  unless the circle was already close to a root.)
+- **CS-Q6** A computer can never check that p(z) = 0 exactly: every number it holds is rounded. **So
+  how can a computer ever be sure that a root exists?** (It counts loops, and a whole number has no
+  rounding.)
+- **CS-Q7** **Is "there is a root" a program?** Can the proof be turned into code that always halts
+  with the roots to any number of digits you ask for? (Yes: the knob proof is a binary search, and a
+  grid of squares makes it two-dimensional.)
+- **CS-Q8** **Five guesses, five roots: what if every guess knew where the others were?** Can all
+  five be found at once, like particles settling? (Durand–Kerner: 9 steps for A ✓.)
+- **CS-Q9** In linear algebra you found eigenvalues by solving det(A − λI) = 0, a polynomial.
+  **Your computer does it the other way round: to solve a polynomial it builds a matrix.** Why would
+  anyone go that way?
+- **CS-Q10** Iterate the rule "next = −3 × (the number three back) − (the number five back)" from
+  any start and divide each term by the one before. **What number do the ratios settle on?**
+  (−1.5094, A's real root, after about 240 steps to six digits ✓.)
+- **CS-Q11** **Can a root finder get stuck forever?** Newton's method on z^3 − 2z + 2 from 0 hops
+  0, 1, 0, 1, ... forever ✓, and so does every start within 0.05 of 0 (1000 of 1000 ✓). Can the
+  loop counter be trapped like that? (No: it always halts with 3.)
+- **CS-Q12** **How many yes/no questions does it take to pin down a root to six digits?** ("Are
+  there 5 loops at this radius?") About 21 for A's outer radius ✓, the same as guessing a number
+  between one and a million.
+
+## D. Destinations (6)
+
+- **CS-D1** **Counting is digital, finding is analog.** The loop count is a whole number, so small
+  errors cannot nudge it; it changes only when an error is big enough to drag the curve across the
+  pin. Roots are real numbers and can be wildly sensitive (Wilkinson; a fivefold root moves by 0.01
+  when a coefficient moves by 1e−10 ✓). That is why the count is the trustworthy tool and why proofs
+  and software both lean on it.
+- **CS-D2** **The proof is an algorithm.** Knob proof = binary search on R (21 counts give 1.509410
+  ✓); squares instead of circles give a 2-D binary search that corners all five roots of A to 10^−6
+  after testing 416 squares, about 4 squares per root per binary digit ✓ (Weyl 1924 gave a
+  constructive proof of this kind, check). No formula, and still a program that always halts. 2swap's
+  Connect 4 point exactly: not an unbounded search, a procedure with a guaranteed end.
+- **CS-D3** **The fundamental theorem and "every matrix has an eigenvalue" are one fact, read both
+  ways.** det(A − λI) turns a matrix into a polynomial (the viewer's course); the companion / next-
+  power matrix turns any polynomial into a matrix (what `np.roots` does). Corollary for a viewer of
+  linear algebra: **since degree 5 has no formula, no eigenvalue routine can finish in a fixed number
+  of steps for 5 × 5 matrices; every one of them iterates** (a standard numerical linear algebra
+  fact, e.g. Trefethen & Bau, check wording).
+- **CS-D4** **To count, sample faster than the fastest arm, and near a root faster still.** Far from
+  roots, 2n + 1 samples per lap suffice (the Nyquist rate; A at R = 3 right from N = 11 ✓). Near a
+  root the guaranteed number blows up: 38 samples at R = 3, 3,778 at R = 0.574, a hair inside the
+  first root ✓. **How hard the counter has to work tells you how close a root is**: the effort map
+  is a root map.
+- **CS-D5** **The biggest root wins a recurrence as the biggest arm wins a circle.** Repeating a
+  step (S, the recurrence, an ODE run forward) is dominated by the largest-modulus root; a huge
+  circle is dominated by the top-power arm. Two "biggest wins" rules, one on each side of the
+  polynomial: coefficients (arms) and roots (modes). Equal-modulus ties defeat both (the conjugate
+  pair; x^2 + 1's recurrence 1, 0, −1, 0, 1 never settles ✓).
+- **CS-D6** **A two-bit machine can prove the theorem.** The pen's quadrant (two signs) plus a
+  counter is enough to count loops, as long as no step jumps more than a quarter turn (A at R = 3:
+  safe from 22 samples ✓). The dumbest computer runs the proof; this is the video's redstone moment.
+
+## P. Central pictures (13; fills / moves / proves)
+
+- **CS-P1 ★ The connect-the-dots spirograph (aliasing).** Fills: A at R = 3, but the pen leaves
+  only N glowing dots per lap, joined by straight chords; a big N dial and a big count by the pin;
+  the true curve as a faint ghost. Moves: N steps down from 40: the chords cut corners but the count
+  holds at 5 until N = 11; at N = 10 it flickers (each chord a half turn, so the direction is a coin
+  toss); then 9 → −4, 8 → −3, 7 → −2, 6 → −1, 5 → 0 ✓, the chord polygon visibly winding
+  **backwards** while every arm still turns forwards. Proves: a count from samples is only as good
+  as the sampling; the miscount is the alias of harmonic 5 (5 − N); the safe rate is more than 2n
+  samples a lap. The obvious picture draws more ink; this is its opposite, as little ink as possible.
+- **CS-P2 The wagon wheel on the toy.** Fills: the arm chain at full size, rendered as a film at
+  30 fps, frame ticks along the bottom. Moves: the crank speeds up: at 3 laps a second the z^5 arm
+  sits on the frame rate's edge (±15 turns a second ✓); at 5 laps a second it appears to turn
+  **backwards** at 5 turns a second, a z^4 arm would appear backwards at 10, and a z^3 arm sits on
+  the edge (±15 ✓); the ink, one point a frame (6 points a lap), counts −1 ✓. Slow the crank: truth
+  returns. Proves: the forbidden backward arm can be faked by sampling; the bridge from an everyday
+  sight (wheels on film) to CS-P1. ~10 s bridge.
+- **CS-P3 ★ The two-bit root counter (quadrant clicker).** Fills: the pen plane split by two lines
+  through the pin into four quadrants in four muted tones; in the corner a ring of four lamps (the
+  state) and a counter; optionally built as a crude block machine with two comparators. Moves: as
+  the pen moves, the lamp lit is the pen's quadrant; each step to the next lamp anticlockwise adds
+  one, clockwise subtracts one; at the end of the lap the counter reads 20 = 4 × 5 ✓; then sample
+  coarsely: a step that jumps two quadrants at once (diagonally across the pin) lights red ("which
+  way?"); at 6 samples a lap the machine reports −1 with **no** red light ✓ (it is fooled silently).
+  Proves: winding needs only the signs of Re p and Im p; skipping a quadrant is aliasing; a step
+  under a quarter turn (more than 4n samples, safe from 22 for A ✓) makes the dumbest machine
+  exact. The fun costume: "you could build this in a block game."
+- **CS-P4 The safe-bubble sampler (certified count).** Fills: the drawing at one R, each sample
+  wearing a bubble of radius |p(t_j)| (the distance to the pin, so the bubble never contains it), and
+  the step to the next sample shorter than the bubble. Moves: the knob creeps toward 0.575: the
+  bubbles near the pin shrink and the samples crowd there; a counter shows how many samples the
+  guarantee needs: 43 at R = 0.5, 258 at 0.56, 3,778 at 0.574 ✓; past the root it relaxes to 178
+  at 0.6 and 36 at 0.8 ✓. Proves: a sampled count can be made certain (each step too short to reach
+  the pin), and the cost explodes exactly at a root. The algorithm "smells" the root before it
+  arrives.
+- **CS-P5 Effort map (where the computer sweats).** Fills: a strip under the knob sweep: x = R, y =
+  log of guaranteed samples. Moves: drawn as the knob turns: low plateau, a spike to the sky at
+  0.575, low, spikes at 1.415 and 1.509 (1,388 at 1.4, 2,070 at 1.5, then 61 at 2 and 38 at 3 ✓).
+  Proves: the cost of counting is a root detector; it complements P8 (near-miss meter) by being a
+  cost, not a distance. The two strips are mirror images (cost ≈ speed / distance).
+- **CS-P6 ★ The quadtree of loops (Weyl's machine).** Fills: the input plane fogged, one big square
+  round all of A's roots, a tree diagram growing at the side, a "squares tested" counter. Moves:
+  the spirograph runs round the square's edge (the arms no longer spin evenly: z walks a square);
+  count 5; split in four; each child runs its own count; zero squares go dark; nonzero ones split
+  again; first level keeps 3 squares, then 5 forever ✓; five little squares shrink toward the five
+  gems, the digits of each root printing as it goes; 96 squares to 0.1, 216 to 10^−3, 416 to 10^−6
+  ✓. Proves: the theorem becomes an algorithm that always halts; each split is one binary digit;
+  cost grows with digits, not with luck. **Snag beat**: with the first square [−2, 2]^2 the first
+  cut runs through the real root −1.509 itself: the lower-left square says 2, the upper-left says 1
+  ✓ (nonsense: one each plus one on the line); the fix is to jiggle the grid (offset by 0.03), the
+  algorithm's version of "the knob must not stop on a root" (C28). Unlike P57 (lassos): squares, a
+  tree, a cost counter, the edge problem.
+- **CS-P7 ★ Durand–Kerner swarm (five guesses at once).** Fills: input plane, five glowing guesses
+  starting on a tilted spiral (0.4 + 0.9i)^k = 1, 0.4 + 0.9i, −0.65 + 0.72i, −0.91 − 0.30i, −0.10 −
+  0.94i ✓, comet trails, faint gems where the knob found the roots. Moves: all five step at once
+  by z_i ← z_i − p(z_i) / Π_{j≠i}(z_i − z_j); the first steps overshoot (max |p| 6.4, then 10.9,
+  then 2.9 ✓), then they settle: 0.54, 0.04, 1.4e−4, then 2e−15 at step 8, done at 9 ✓; they never
+  come closer than 0.44 to each other ✓. Proves: all roots can be found together; each guess
+  "divides out" the others, which acts like a repulsion; the swarm lands exactly on the knob's
+  gems. Weierstrass used this iteration in an 1891 proof of the theorem (check). On q it also takes
+  9 steps and lands on radii 0.514 ... 1.511 ✓.
+- **CS-P8 ★ The next-power matrix.** Fills: left a 5 × 5 grid S (ones just above the diagonal, the
+  bottom row −1, 0, −3, 0, 0 taken from A's arms); right the plane. Moves: a column (1, r, r^2, r^3,
+  r^4) of glowing powers enters; S shifts it up one place and the bottom row computes r^5 = −1 −
+  3r^2; for a general r the result is not r times the column; slide r in the plane until it is: it
+  locks exactly at the five gems (residual ≤ 1.4e−14 ✓); `np.roots` then appears as the one line
+  that does this. The 2 × 2 case first: for x^2 + 1, S = [[0, 1], [−1, 0]], a quarter-turn matrix
+  (its transpose [[0, −1], [1, 0]] is the companion ✓), the rotation they know, eigenvalues ±i ✓.
+  Proves: roots of p = eigenvalues of a matrix built from its arms; the theorem is "every matrix has
+  an eigenvalue" read backwards (CS-D3). Bridge cost: their own eigenvector definition, ~30 s.
+- **CS-P9 Bernoulli's race (the recurrence that finds the biggest root).** Fills: a row of bars
+  x_0, x_1, ... growing by about 1.5 each step and flipping sign, a ratio plot beneath converging to
+  a dashed line at −1.5094. Moves: iterate; the ratio wobbles with a period of about 3 steps (the
+  pair at 1.415, angle 123° relative ✓) while the wobble shrinks by 0.938 a step ✓, so it takes
+  ~240 steps for six digits ✓ (slow because 1.415 is close to 1.509); then x^2 + 1: the bars go 1,
+  0, −1, 0, 1 forever ✓ (two equal roots, nobody wins). Proves: the largest root dominates
+  repetition (D5); equal moduli tie; it is the e^{rt} picture from ODEs made discrete (r^k).
+- **CS-P10 Wilkinson's skyscraper arms.** Fills: the chain for (z − 1)...(z − 20) at R = 10.5:
+  21 arms up to 2.3e25 long ✓ drawing a curve whose closest approach to the pin is 4.1e11 ✓ (the
+  arms are ~57 trillion times longer than the gap); the camera has to zoom out 14 orders of
+  magnitude to see the arms (a scale bar runs). Moves: nudge a_19 = −210 by 2^−23: roots 10 to 19
+  burst off the axis in pairs (10.10 ± 0.64i, 11.79 ± 1.65i, 13.99 ± 2.52i, 16.73 ± 2.81i, 19.50 ±
+  1.94i ✓); the count on |z| = 10.5 goes 10 → 11 and on 12.5 goes 12 → 13 ✓ (circles near the
+  roots notice), on 30 stays 20 ✓. Proves: roots can be absurdly sensitive (ill-conditioned) and
+  the count on a circle far away is not; huge arms cancelling to leave a pebble is where floating
+  point loses digits (double precision rounding is 6.7% of the gap at R = 10.5 ✓; `np.roots` in
+  double already returns 15.08, 15.95, 17.03, ... ✓).
+- **CS-P11 The fivefold root shatters.** Fills: one gem at z = 1 holding five roots of (z − 1)^5.
+  Moves: subtract 1e−10 from the constant arm: five roots spring out to a ring of radius 0.01 ✓
+  (= (1e−10)^{1/5}); a circle of radius 0.1 round 1 reads 5 before and after ✓; one of radius
+  0.005 reads 0 after ✓. Proves: a multiple root is the extreme of sensitivity (an error of size ε
+  moves it ε^{1/m}); the count round a moderate circle is unmoved. A small sibling of CS-P10 with
+  numbers a viewer can check.
+- **CS-P12 Binary search on the knob.** Fills: the knob, two bracket marks, the staircase P5 faint
+  behind. Moves: the knob no longer sweeps; it jumps: 2.225 (5)? 1.8375 (5)? 1.644 (5)? ... the
+  brackets close on 1.509410 after 21 counts ✓; for the first jump 22 counts from [0, 3] give
+  0.575075 ✓. Proves: because the staircase only climbs, halving works; each count is one binary
+  digit; "the proof, run as a program". A short beat, best as a speed-up gag after the slow showcase
+  sweep.
+- **CS-P13 Run it backwards: roots → arms is easy.** Fills: five gems; each grows a two-arm machine
+  (z − r_k). Moves: machines multiply pairwise (their arm lists convolve) and fold into one chain;
+  out comes 1, 0, 0, 3, 0, 1 exactly (✓ to 10 digits); then try to run it forwards again (arms →
+  gems): the machine stalls; no finite recipe (Q37). Proves: building a polynomial from its roots
+  is a few multiplications; undoing it has no formula for n ≥ 5, so every root finder iterates. The
+  asymmetry is the reason the knob proof matters.
+
+## W. Ways of seeing (7)
+
+- **CS-W1** Winding = net quadrant steps ÷ 4 of a two-bit state machine (the signs of Re p, Im p).
+- **CS-W2** Winding from samples = Σ (small turn from one sample to the next) ÷ 2π; exact when every
+  step turns less than half a turn; guaranteed when each step is shorter than the pen's distance to
+  the pin (speed bound Σ k|a_k|R^k times the time step).
+- **CS-W3** The count is a checksum: a digital output from an analog machine; errors smaller than
+  the curve's distance from the pin cannot change it.
+- **CS-W4** The miscount at too few samples is aliasing: harmonic n sampled N times a lap reads as
+  n − N (or n mod N folded into the band); the wagon wheel.
+- **CS-W5** Each proof as a program: knob = binary search; squares = quadtree (2-D binary search);
+  d'Alembert's downhill = gradient descent, whose "a lowest point exists" step is the
+  non-constructive part (D19); Durand–Kerner = all guesses updated in parallel.
+- **CS-W6** Where an algorithm works hardest is where the roots are: certified sample density,
+  quadtree depth, Newton's slow steps near a double root.
+- **CS-W7** Two "biggest wins" rules: on a huge circle the top-power arm (from the coefficients);
+  over many repetitions the top-modulus root (from the roots); the leash and the power method.
+
+## M. The math (8 entries, each with numbers)
+
+- **CS-M1** **Next-power matrix**: S shifts (x_0, ..., x_4) up and puts −a_0x_0 − ... − a_4x_4 last;
+  S(1, r, ..., r^4) = r(1, r, ..., r^4) ⇔ p(r) = 0. For A, last row (−1, 0, −3, 0, 0). On screen as
+  the 2 × 2 quarter-turn first. S^T = companion ✓; `np.roots` = `eigvals(companion)` ✓. Gershgorin
+  discs of the companion give radius 4 = Cauchy's bound (M17) ✓, looser than the leash's 1.509.
+- **CS-M2** **Sampling rule**: N > 2n far from roots (A at R = 3: right from N = 11 ✓; z^5 alone: N =
+  10 is a coin toss, 11 right ✓); certified N = ⌈2π · Σk|a_k|R^k / min|p|⌉: 5 (R = 0.3), 43 (0.5),
+  3,778 (0.574), 178 (0.6), 36 (0.8), 86 (1.2), 1,388 (1.4), 2,070 (1.5), 61 (2), 38 (3) ✓. Quadrant
+  counter: steps under a quarter turn, N > 4n (A at 3: safe from 22 ✓).
+- **CS-M3** **Alias law**: harmonic n sampled N times a lap appears at the frequency nearest to n in
+  n + NZ inside (−N/2, N/2]; A at R = 3: N = 4 ... 9 give 1, 0, −1, −2, −3, −4 ✓ (the top arm is
+  so long that the count equals its alias).
+- **CS-M4** **Durand–Kerner**: z_i ← z_i − p(z_i)/Π_{j≠i}(z_i − z_j). A: 9 steps from (0.4 + 0.9i)^k
+  to 2e−15 ✓; q: 9 steps ✓.
+- **CS-M5** **Bernoulli / power method**: x_k ≈ c·r_1^k, ratio error ~ |r_2/r_1|^k = 0.9377^k ✓,
+  predicted 215 steps for 1e−6, measured 241 ✓ (wobble period 2.92 steps ✓).
+- **CS-M6** **Wilkinson**: a_19 = −210, 20! = 2,432,902,008,176,640,000 ✓; a_19 − 2^−23 gives the ten
+  complex roots above ✓; root 9 → 8.917, root 20 → 20.847 ✓. Leash lemma for Wilkinson: the
+  constant arm wins only for R < 0.20, the top arm only for R > 296 ✓; for every R between, no arm
+  beats the rest, and the top two arms are within 1-8% of each other at R = 1.5, 5, 10.5, 15.5 ✓.
+- **CS-M7** **Sensitivity of an m-fold root**: error ε moves it by ε^{1/m}: (z − 1)^5 − 1e−10 → ring
+  of radius 0.0100 ✓.
+- **CS-M8** **Cost counts**: Horner p = a_0 + z(a_1 + z(a_2 + ...)) costs n multiplications (5 for A;
+  naive powers 15) ✓; bisection 21-22 counts for six digits ✓; quadtree 96/216/416 squares for 0.1 /
+  10^−3 / 10^−6 ✓ (≈ 20 squares per binary digit, 4 per root); `np.roots` 0.05 ms at degree 5, 8 ms at
+  100, ~1.9 s at 1000 on this machine ✓ (illustrative only).
+
+## C. Cases (6)
+
+| # | Case | What it adds |
+|---|---|---|
+| CS-C1 | A at R = 3 sampled N = 4 ... 14 times | the alias staircase 1, 0, −1, −2, −3, −4, 1, 5 ✓; a "backward" count from a forward machine |
+| CS-C2 | z^5 alone sampled 10 vs 11 times | exactly at the Nyquist rate each step is a half turn: undecidable; 11 is safe ✓ |
+| CS-C3 | x^2 + 1 as a matrix | its next-power matrix is the quarter-turn rotation; eigenvalues ±i; its recurrence 1, 0, −1, 0 never settles ✓ |
+| CS-C4 | Wilkinson's (z − 1)...(z − 20) | ill-conditioning; skyscraper arms; no arm ever wins between R = 0.2 and 296 ✓ |
+| CS-C5 | (z − 1)^5 − 1e−10 | fivefold root spreads to radius 0.01; counts at 0.1 unchanged ✓ |
+| CS-C6 | z^3 − 2z + 2 | Newton trapped in a 0 ↔ 1 cycle from every start near 0 ✓; the loop counter on |z| = 2 just says 3 ✓ |
+| CS-C7 | A with a root on a square's edge | the quadtree's counts go wrong (2 and 1) until the grid is jiggled ✓ |
+
+## X. Connections (8)
+
+- **CS-X1** `numpy.roots` and MATLAB's `roots` work by companion-matrix eigenvalues (numpy source ✓;
+  MATLAB check); eigenvalues by the QR algorithm (Francis, ~1961, check).
+- **CS-X2** **Abel–Ruffini ⇒ eigenvalue algorithms must iterate** (no finite formula for n ≥ 5).
+- **CS-X3** **Weyl 1924, Brouwer**: constructive proofs of the theorem by exclusion / subdivision
+  (check); intuitionism's demand that existence come with a construction.
+- **CS-X4** **Weierstrass 1891 → Durand 1960 → Kerner 1966**; Aberth's refinement (all check).
+- **CS-X5** **Daniel Bernoulli's method** (1728, check) = the power method on the next-power matrix.
+- **CS-X6** **Wilkinson's "perfidious polynomial"** (rounding errors, 1959-63; essay 1984, check);
+  conditioning, backward error; interval arithmetic and verified computing.
+- **CS-X7** **Nyquist–Shannon sampling and the wagon-wheel effect**; sampling the curve at N roots of
+  unity is a DFT of the arm list (the FFT draws the whole lap in N log N), linking D14's circulant.
+- **CS-X8** **Smale, "The fundamental theorem of algebra and complexity theory" (Bull. AMS 1981,
+  check)**: how many steps root finding costs; Schönhage's splitting circle and Pan's near-optimal
+  algorithms (check). Also **Reed–Solomon decoding** (Chien search tries every point of a finite
+  field for roots of the error locator: a brute-force spirograph, check).
+
+## H. Things to hear (6)
+
+- **CS-H1** **The computer's ear vs the true ear**: the pin's note (H3) worked out from N samples a
+  lap; as N drops below 11 the note falls from harmonic 5 to a low, wrong pitch (|−4|, then 3, 2, 1,
+  silence), audio aliasing and the miscount as one sound.
+- **CS-H2** **Durand–Kerner chord**: five voices, pitch from each guess's angle; a lurch on the
+  overshooting steps 1-3, then a glide into a held chord at step 9 (one beat per step).
+- **CS-H3** **Quadtree printer**: one click per square tested, pitch rising with depth; five voices
+  in parallel once the five squares separate; about 3.3 clicks a voice per decimal digit.
+- **CS-H4** **Bernoulli's slow lock**: the ratio as a pitch that wobbles every ~3 steps and settles
+  over ~240, beside Newton's digit-doubling run (H18): slow and steady vs fast and fragile.
+- **CS-H5** **Stuck record**: Newton's 0, 1, 0, 1 as a two-note loop that never resolves; the loop
+  counter answers with a single chime.
+- **CS-H6** **Sampler Geiger**: one tick per certified sample; ticks thicken into a buzz as the knob
+  nears a root (3,778 per lap at 0.574) and thin out after: you hear the computer sweat.
+
+## T. Transitions (8)
+
+- **CS-T1** **Ink → dots**: the pen's continuous trail thins into beads at sample times, then fewer
+  beads, until the chords start winding backwards (CS-P1).
+- **CS-T2** **Car wheel on film → the z^5 arm** spinning backwards on the same frame clock → the
+  undersampled ink (CS-P2 → CS-P1).
+- **CS-T3** **Arm bars → matrix row**: P30's bars rotate down into the bottom row of S; the
+  matrix's eigenvalues drop as dots onto the plane exactly on the knob's gems (P30 → CS-P8 → P6).
+- **CS-T4** **Smooth knob → jumping knob**: the showcase sweep (P4) replays as a binary search
+  (CS-P12), brackets snapping shut.
+- **CS-T5** **Circle → square → quadtree**: the knob's circle morphs into a square without crossing
+  a root, the count unchanged (a homotopy in miniature), then splits in four (CS-P6).
+- **CS-T6** **Quadtree's five squares → five swarm particles** (CS-P6 → CS-P7) or → factor ropes
+  (P42).
+- **CS-T7** **Durand–Kerner landing → tower beads**: the swarm's final positions lift up the tower's
+  pole to the heights 0.575, 1.415, 1.509 (CS-P7 → P12).
+- **CS-T8** **Five gems → product chain** (run backwards, CS-P13), then the chain → the toy.
+
+## E. Endings (6)
+
+- **CS-E1** **The one-liner**: `np.roots([1, 0, 0, 3, 0, 1])`, five numbers in 0.05 ms; the camera
+  opens the call and inside is the 5 × 5 matrix whose eigenvalues are the five gems: their linear
+  algebra course was the root finder all along.
+- **CS-E2** **The dumbest computer proves the theorem**: the two-bit machine (four lamps, two
+  comparators, a counter; block-game style) runs A on a small and a huge circle and lands on 0 and
+  20 quarter-steps = 5 loops. The 2swap redstone echo, the fun costume at the end.
+- **CS-E3** **Counting is solid, finding is fragile**: Wilkinson's roots fly off the axis while the
+  counter on |z| = 30 reads 20 before and after; end on the integer.
+- **CS-E4** **Five squares shrinking to 10^−6**, digits printing beside each root, "416 squares
+  tested": no formula, a program that never fails.
+- **CS-E5** **Two algorithms, one answer**: Weierstrass's swarm lands where the knob flashed; the
+  knob proved they were there, the swarm went and got them.
+- **CS-E6** **Run backwards**: five gems multiply into A's arms in a blink, and the reverse needs
+  the whole video (CS-P13).
+
+## B. Where the look breaks (7)
+
+- **CS-B1** **Ink is continuous, computers only have samples.** The rendered trail is a polyline;
+  with too few points it miscounts. `fourier.Epicycles` keeps 160 samples: for A that miscounts on
+  narrow bands just past each root radius (0.57508-0.57530, 1.41538-1.41719, 1.50942-1.51111 ✓),
+  less than a frame in a 40 s sweep, but a still frame there would show a wrong curve. The trail
+  must sample more densely near the pin (put on the wish for a spirograph type).
+- **CS-B2** **Frame rate is a sampling rate.** At 30 fps a degree-5 chain must crank under 3 laps a
+  second (each arm under 15 turns a second), or arms visibly turn backwards ✓ (CS-P2). Fast
+  "whirring" shots of the toy are not allowed to imply backward arms.
+- **CS-B3** **The knob is sampled in time too.** The 4 of A lives only for 1.415 < R < 1.509: about
+  0.76 s, 23 frames, in a 40 s log sweep from 0.1 to 3 ✓. Fine to see, but a faster sweep skips it,
+  so the counter must be computed, not read off drawn frames.
+- **CS-B4** **No drawn touch is exact.** On screen the pen never lands on the pin; the flash is placed
+  by computing the root, not by the drawing. In floating point "p = 0" is never seen; the count is.
+- **CS-B5** **The toy draws a whole lap serially; a computer never would.** Software takes about 2n
+  samples (or guaranteed counts) and works on many circles or squares in parallel; the spirograph is
+  the proof's picture, not the algorithm's.
+- **CS-B6** **Squares break the gears.** On any loop that is not a circle (the quadtree's squares,
+  the lasso of P57), z no longer turns at a steady rate, so the arms stop spinning evenly; the
+  spirograph look survives only on circles. Say it when the circle becomes a square.
+- **CS-B7** **Skyscraper arms cannot be drawn.** Wilkinson's chain needs 14 orders of magnitude
+  between arm and gap; any picture of it is a log-scaled stand-in, said once.
+
+## K. Crossings (5, citing map ids)
+
+- **CS-K1 Two-bit clicker (CS-P3) on Gauss's two curves (P61, M10) and the tripwire (P17).** The
+  clicker's four lamps are the four regions cut out by Gauss's blue (Re p = 0) and orange (Im p = 0)
+  curves, pulled back to the input circle: as z walks |z| = R, the lit lamp changes exactly when z
+  crosses a Gauss curve. Shows: Gauss's 1799 picture is the state diagram of the dumbest root
+  counter, and P17's ray is one of its two bits. Proves: 2n doors of each colour far out = 4n lamp
+  steps = n loops (A: 20 steps, 5 loops).
+- **CS-K2 Aliasing (CS-P1) on the pin's ear (H3, P73 bugle).** Play the bugle from N samples a lap:
+  above 2n + 1 the melody climbs 0 → 2 → 4 → 5; below, the last notes fold back to wrong low notes
+  in the same pattern as the count (−4 at N = 9 ✓). Shows: the Nyquist rate for hearing the note and
+  for counting the loops is the same number. Proves: the count is a frequency (W5), and sampling
+  limits it like any frequency.
+- **CS-K3 Bernoulli's race (CS-P9) on the dog on a leash (P27, D4) and the reversal (K13).** The
+  leash says the top arm wins for R > 1.5094; the recurrence's ratio converges to −1.5094: the same
+  number, from opposite ends (coefficients vs repetition), because the leash fails exactly where the
+  arms close into a triangle at the real root. Run the recurrence on A's reversed arm list (K13) and
+  aims at 1/0.575 = 1.739 instead (the reversed polynomial's top roots, ✓), which would find A's
+  smallest roots (inverse iteration), except that they are a conjugate pair of equal modulus, so the
+  ratio never settles (still swinging between −1.55 and 3.19 after 2,000 steps ✓): the pair problem
+  (B10) from the algorithm's side.
+- **CS-K4 Wilkinson's arms (CS-P10) on the arm race (P29).** On the log chart Wilkinson's 21 lines
+  form an almost flat roof: no arm is ever green between R = 0.2 and 296 ✓, all 20 roots sit in that
+  amber band, and the top two arms stay within 1-8% ✓. Shows: when no arm wins anywhere, roots are
+  packed and fragile; the arm race predicts ill-conditioning. Proves: where the leash is silent, the
+  roots are sensitive.
+- **CS-K5 Durand–Kerner swarm (CS-P7) on the coefficient slider (K3, q → A).** Run the swarm while
+  0.4i shrinks to 0: q's five landing spots slide, and two pairs converge to mirror positions of equal
+  modulus (0.514 and 0.642 → 0.575; 1.386 and 1.448 → 1.415). Shows: the double jump of A is two
+  swarm particles being pulled into mirror places. Proves: pairs come from symmetry of the arms, seen
+  as particles.
+
+---
+
+## Notes for the weavers and the teacher
+
+- **Introduce, then use.** Aliasing needs a 10 s bridge from the wagon wheel (CS-P2) before CS-P1;
+  "sampling" in one phrase ("a computer only looks at the pen now and then"). The next-power matrix
+  needs the viewer's own eigenvector definition and the 2 × 2 rotation case before the 5 × 5;
+  "rearranging" for nothing, since S(1, r, ..., r^4) = r(...) is read off row by row. Durand–Kerner's
+  formula can stay off screen (said as "each guess corrects itself, divided by how far it sits from
+  the others").
+- **Math on screen candidates** (few, earned): N > 2n beside the dot spirograph; the matrix S with its
+  bottom row coloured as A's arms; −4 = 5 − 9 written once under the backward polygon.
+- **Fun costumes from this lens**: the two-bit lamp machine (CS-P3, CS-E2) is the strongest 2swap-
+  redstone echo; the backward polygon (CS-P1) is a joke on a true statement ("the computer swears it
+  went backwards four times").
+- **Strongest for the ★ list**: CS-P1, CS-P3, CS-P8, CS-P6, CS-P7.
+
+## Round two: games
+
+### Round two: game designer (fresh outsider) [GD]
+
+Lens: turn the theorem into games the viewer plays along with. Every game below really does the
+maths: its rules are the theorem's hypotheses, its score is the winding number, and its "you can't
+win" or "you always win" is a theorem. Only additions not already in `map.md`; where an entry extends
+a map id, it says which and what is new. Numbers: `round2/games_checks.py` (NumPy; the Szegő check
+also needs mpmath). "✓" = checked there.
+
+Counts: 14 opening questions, 14 central pictures, 5 destinations, 7 ways of seeing, 12 math, 9
+cases, 8 connections, 8 sounds, 7 transitions, 6 endings, 8 where-the-look-breaks, 6 crossings, plus
+3 new moves for `/scene-play`.
+
+What the map already has as games (so not repeated here): guess the loops (Q1, H28), minesweeper /
+root hunter / Battleship (Q84, P57), spot the impostor drawing (Q85), build a rootless polynomial
+(Q17, P64), drag-and-fail slider (Q83), bet on where the step is ([ST] list). The gaps a game
+designer sees: **no opponent** (nobody hides, rigs or cheats, so nothing is at stake), **no score**
+(nothing is counted against a par), **no boss** (e^z is a failure exhibit, not a fight), **no level
+design** (nobody asks which staircases are buildable), and **no glitches** (nobody tries to break the
+counter itself).
+
+---
+
+## GD-Q. Opening questions
+
+- **GD-Q1 Hide a zero.** "I'll give you one zero to hide anywhere on this plane. My only tool is the
+  knob. Where do you put it so I never find it?" Viewer picks: far away, right at the centre, exactly
+  on a circle, on top of another zero. Each fails on screen (GD-P1). The only hiding place left is
+  infinity, and a zero there is no longer a zero of a degree-n polynomial.
+- **GD-Q2 The rigged claw machine.** "This arcade claw has two dials, how far out and which angle,
+  and drops the pen. The owner swears no setting ever lands on the prize. Is he lying?" (For any
+  polynomial machine, yes: there are exactly n winning settings. He can only win by fitting a
+  backward arm, GD-P2.)
+- **GD-Q3 How does a racing game count your laps?** "You do donuts, reverse over the finish line,
+  cut a corner. How does the game know you did three laps?" (A finish line plus a direction check:
+  forward crossings minus WRONG WAY crossings. That is the winding number, already in every racing
+  game, GD-P3.)
+- **GD-Q4 Price is Right.** "Guess how big the smallest root of z^5 + 3z^2 + 1 is, without going
+  over." (A safe bid needs no solving: 0.5611 against a true 0.5751, GD-P4.)
+- **GD-Q5 The wagon-wheel lie.** "Film this five-loop machine at eight frames per lap and it seems to
+  loop three times *backwards*. Which is true?" (Aliasing; the counter needs more than 2n frames per
+  lap, GD-P5.)
+- **GD-Q6 Operation.** "Grow the circle from nothing to huge without the pen ever touching the pin.
+  Move its centre, wiggle, shrink back, any path you like. Fewest buzzes?" (Net buzzes are always n,
+  GD-P6.)
+- **GD-Q7 Speedrun.** "World record for proving a quintic has a root: how many laps?" (One. With the
+  leash lemma, zero. Finding all five to two decimals: 76, GD-P7.)
+- **GD-Q8 More arms, more lives?** "Every arm I add gives the machine one more zero. So a machine
+  with infinitely many arms has infinitely many zeros, right?" (e^z has none, GD-P8.)
+- **GD-Q9 Shell game.** "I spin the constant arm once round the pin and put it back. Same machine,
+  same drawing. Did anything change?" (Two of A's zeros have swapped cups, GD-P9.)
+- **GD-Q10 Impossible levels.** "Four staircases a level designer sent in. Which can a machine
+  actually draw?" (GD-P10. The impossible ones break exactly the clauses of the theorem.)
+- **GD-Q11 Lengths against angles.** "You pick how long each arm is, I pick which way each one points.
+  Who decides the loop count?" (Lengths, if one arm beats the rest; otherwise the angles, through a
+  single secret dial, GD-P11.)
+- **GD-Q12 A lifeline.** "You may look only along the real line. How much of the count can you
+  learn?" (Exactly whether it is odd or even, GD-P12.)
+- **GD-Q13 Cut one wire.** "Make this machine loop zero times at R = 1 by cutting one wire. Which
+  one?" (None works, and cutting the middle wire leaves the bomb on a hair trigger: all five zeros
+  exactly on the circle, GD-P13.)
+- **GD-Q14 Beat the bot.** "This bot never draws a single lap. Can you out-guess it at predicting the
+  count?" (On most knob settings it answers instantly and is never wrong; it only has to draw in the
+  amber gaps, GD-P14. The 2swap Connect 4 echo: an opening book, not a search.)
+
+## GD-D. Destinations
+
+- **GD-D1 Nobody can hide a zero.** Every hiding place fails: far away (the knob gets there), on a
+  circle (the pen hits the pin: found exactly), at the centre (the count starts above 0), on another
+  zero (the count jumps by 2: found, twice). The only hiding place is infinity, reached only by
+  making the top arm exactly zero, which changes the degree. Shrinking the top arm a millionfold just
+  sends three of A's zeros out to radius 144 (✓). Feel: you can choose *where* the zeros are, never
+  *whether*.
+- **GD-D2 The theorem's fine print is its anti-cheat.** Every way to rig the machine breaks one
+  hypothesis: no spinning arm (constant), an arm spinning backwards (z̄), infinitely many arms (e^z),
+  an arm that grows without spinning (|z|^2). The statement "every non-constant polynomial of degree
+  n has n complex zeros" is exactly the list of patches. And every rig is fragile: the perfect
+  backward-arm rig works only when the backward arm is exactly as long as the forward one; 1% wear
+  and a zero appears at −100i (✓).
+- **GD-D3 Counting is a complete strategy.** Counts on circles (or squares) alone find every zero to
+  any precision, at about 15 laps per extra binary digit for all five of A's zeros (✓); and since p =
+  a_n(z − r_1)...(z − r_n), the counts recover the whole machine except one number, a_n (its overall
+  size and turn). The seeker always wins; the only question is the score.
+- **GD-D4 The line sees one bit; the plane sees the whole number.** With real coefficients, the real
+  graph tells you only whether the count inside |z| < R is odd or even (sign of p(R) against p(−R)),
+  never the count. The second dimension is what turns a parity into an integer.
+- **GD-D5 A counter made of samples obeys Nyquist.** A computer, a film or an eye counting loops from
+  snapshots must take more than 2n per lap, or the top arm aliases and the count lies (z^5 at 8 frames
+  per lap reads −3, ✓). The viewer's signals course, inside the toy.
+
+## GD-P. Central pictures (fills / moves / proves)
+
+- **GD-P1 The hider's playbook.** Fills: the z-plane on the left with a game board's fog and a
+  "hider" token, the spirograph on the right, a small lives counter by the pin. Moves: five rounds.
+  (1) Hide far away at 4i: the knob turns, the count jumps at R = 4. (2) Hide at the centre: the count
+  starts at 1 on the tiniest circle (map C21). (3) Hide exactly on the knob's path at R = 1: the pen
+  lands *on* the pin, the board flashes "found" with the exact angle. (4) Hide on top of another zero:
+  the jump is 2, the lives counter shows ×2 (multiplicity as "one spot, two lives"). (5) Hide at
+  infinity: the hider shrinks the top arm of A by 10^−3, then 10^−6; three zeros fly off the board to
+  14.42 and 144.2 (✓; they sit at about (3/ε)^{1/3}); the camera pulls back and the knob follows them
+  out and still catches them. Proves: no finite hiding place exists; the knob's reach has no limit.
+- **GD-P2 The rigged claw machine.** Fills: an arcade cabinet in the house look, glass front, two
+  dials (R, angle) under it, the prize = the pin; inside, the arm chain. Moves: the honest machine A:
+  the viewer twiddles, finds 5 winning settings (the root dial readings of map D7). Then the owner's
+  rig: f(z) = z + z̄ + i, one forward arm, one backward arm of equal length, a constant. The two equal
+  arms turning opposite ways squash every circle flat (the viewer's own cos t = (e^{it} + e^{−it})/2):
+  the pen draws a horizontal stroke 2R cos t + i, always exactly 1 above the pin, for every R (✓). Then
+  wear: the backward arm shrinks to 0.9 and a zero appears at −10i; to 0.99, at −100i (✓); the count
+  is 0 inside that radius and +1 outside; a longer backward arm (1.1) puts it at +10i with count −1
+  (✓). Proves: only a backward arm can rig the machine, and only on a knife-edge; the perfect rig hides
+  its zero at infinity.
+- **GD-P3 Racing-game lap counter.** Fills: the spirograph drawn as a race track seen from a drone,
+  pin = the infield's centre post, a chequered finish line running from the post straight out to the
+  edge, a lap HUD in the corner. Moves: A at R = 1.2: the pen is a car; it crosses the line forward 3
+  times and backward once (WRONG WAY banner) per lap; HUD reads LAP 2 (✓, line pointing straight up or
+  down); swing the line to point left: 2 forward, 0 back, still 2 (✓). Donut curls cross nothing.
+  Proves: laps credited = signed crossings = loops round the pin; the only way to change the lap count
+  without driving a lap is to drive through the post. Extends map P17 with a costume every viewer has
+  played and a reason the direction check exists.
+- **GD-P4 Price is Right.** Fills: a game-show number line from 0 to 2, contestants' bid markers,
+  a curtain hiding the true zero radii. Moves: contestant 1 (the leash on the constant arm) bids 0.5611
+  for the smallest zero: safe, it never goes over, because below it the constant arm beats the rest;
+  curtain up: 0.5751, 2.4% under (✓). For the largest: contestant 2 (the leash on the top arm) bids
+  1.5094 and the curtain shows exactly 1.5094 (✓, settled), a perfect bid, the audience erupts;
+  Cauchy's textbook bid of 4 loses by miles. Proves: the biggest-arm rule is a strategy that never
+  overbids; zeros live between the two bids.
+- **GD-P5 The strobe (wagon-wheel spirograph).** Fills: the five-arm z^5 machine full frame, a
+  frame-rate dial (frames per lap) and a count. Moves: dial at 16: five loops, count 5; turn it down:
+  12, 11 still 5; at 10 every step is exactly half a turn and the count is a coin toss; 9 reads −4, 8
+  reads −3, 6 reads −1 (✓): the strobed arm visibly turns backwards like a wagon wheel in a western.
+  Then A at R = 3: right only from 11 frames a lap up; at 8 it reads −3 (✓). Proves: a sampled count
+  needs more than 2n snapshots per lap (5 folded into (−N/2, N/2]); counting loops is sampling.
+- **GD-P6 Operation (the steady-hand game).** Fills: the z-plane as a game board, five zeros as
+  buzzer contacts, a loop in a gloved hand (tweezers), the spirograph inset, a buzz tally (+ in one
+  colour, − in another). Moves: the hand grows the loop from a dot to a huge circle by a drunken path:
+  centre wandering, radius swelling and shrinking; every time the loop passes over a contact, BZZT.
+  One such sweep of A: 9 buzzes, 7 inward and 2 outward, net 5 (✓). The concentric sweep is the
+  cleanest: 3 buzz events (two of them double, the mirror twins), net 5. Proves: however you sweep,
+  net buzzes = zeros = n; the knob is just the steadiest hand. Generalises circles → any loop family
+  (2swap's rectangles → polygons), which the toy itself cannot do (GD-B5).
+- **GD-P7 Speedrun splits.** Fills: a square lasso of side 4 round the origin (big enough by the leash
+  bound), a split timer and lap counter as a speedrun overlay. Moves: category any%: one lap of the big
+  square reads 5 ≠ 0, and since p(0) = 1 ≠ 0 shrinking it would have to cross a zero: a root exists,
+  run over in one lap. Category TAS: zero laps (243 > 27 + 1 at R = 3 and 1 > 0.272 at R = 0.3, map M4).
+  Category 100%: quarter the square, count each quarter, keep quarters with zeros, repeat; the trick
+  "the fourth quarter is free" (it is the parent's count minus the other three) cuts the run from 101
+  laps to 76 to box all five zeros in squares of side 1/16, and from 161 to 121 for side 1/128 (✓; 15
+  laps per extra binary digit). Proves: counting is an algorithm with a finite, predictable score; no
+  formula needed (also Weyl's 1924 constructive proof, to check).
+- **GD-P8 Boss fight: e^z.** Fills: a boss bar at the top with an arms counter "∞", the chain of arms
+  1, z, z^2/2, ... fading off to the right (map P65), a lives counter (zeros found) at 0. Moves: phase
+  1, the knob turns: the boss never loops the pin, lives stay 0 at every R (✓). Phase 2, the hero cuts
+  the boss to N arms: a polynomial, so it has N lives, and they appear in a ring at the edge of the
+  arena. Phase 3: shrink the arena by N and every truncation's lives sit on the *same* teardrop,
+  |z e^{1−z}| = 1 (Szegő's curve; on the scaled zeros this quantity is 1.27-1.41 for N = 10,
+  1.13-1.21 for 20, 1.06-1.11 for 40, 1.03-1.06 for 80, ✓), pointed at z = 1, leftmost at −0.2785.
+  Unshrink: the teardrop is N times bigger, so as N → ∞ every life escapes to infinity. Final phase:
+  move the pin to 1 and the boss is all lives: e^z − 1 loops 1, 1, 3, 3, 5 times at R = 1, 4, 7, 10, 13
+  (✓; zeros 2πik). Proves: the theorem needs a last arm; e^z dodges exactly one pin and nothing else.
+- **GD-P9 Shell game on the hero.** Fills: the z-plane with A's five zeros under five glowing cups;
+  the constant arm in the spirograph inset with a hand on it. Moves: the hand spins a_0 = e^{iφ} once
+  round the pin (|a_0| = 1); the cups slide; at φ = π (a_0 = −1) the twin cups at ±0.575i have slid
+  onto the real axis at 0.5611 and −0.5992; at φ = 2π the machine is A again, the three outer zeros are
+  home, and the twins have swapped (✓). Encore: spin a_0 on a circle of radius 3 (round all four
+  branch points: c = 0 and three at |c| = 2.033) and all five cups rotate one place (a 5-cycle, ✓).
+  Proves: zeros move continuously with the coefficients and are never lost, only permuted (extends
+  map P59 from z^2 − c to the hero machine).
+- **GD-P10 Level editor: impossible levels.** Fills: a level-editor grid; staircase blueprints along
+  the top, a "BUILD" button. Moves: four submitted staircases for degree 3: (a) 0, 1, 3 (builds: zeros
+  at the step radii, map W27); (b) 0, 2, 1, 3 (rejected: a step down needs a backward arm); (c) 0, 1, 2
+  and then flat forever (rejected: must end at 3); (d) 1 at the tiniest circle with a_0 ≠ 0 (rejected:
+  the constant arm wins near 0). Then the editor's other half: any staircase that starts at 0 (a_0 ≠
+  0), never goes down and ends at n builds, by putting zeros at the step radii, even with real
+  coefficients (all real zeros). Proves: the theorem's conditions are exactly the possible
+  staircases, no more and no fewer.
+- **GD-P11 Lengths against angles: the secret dial.** Fills: the arm race bars of A at R = 1.45 (1,
+  6.308, 6.410: no arm beats the other two) on the left; on the right one dial ψ coloured by the count
+  it gives. Moves: player 1 has fixed the lengths; player 2 owns three angles, but rotating the input
+  and output removes two, leaving one dial ψ = arg a_5 − arg a_0 − (5/2)(arg a_2 − arg a_0) (✓ agrees
+  with random full phases 300/300). Sweep it: count 3 on 57.5% of the dial, 4 on 42.5%; A itself sits
+  at ψ = 0, count 4 (✓). Then player 1 stretches one bar past the others combined and the dial turns a
+  single colour. Proves: one dominant arm decides the count whatever the angles; in an amber gap the
+  angles decide, and only one combination of them matters.
+- **GD-P12 The 50:50 lifeline.** Fills: the spirograph with a game-show lifeline panel; beside it the
+  real graph y = p(x) with two probes at ±R. Moves: press 50:50: the probes read the signs of p(R) and
+  p(−R); same sign, half the answers (all odd counts) vanish; opposite signs, the even ones vanish. A:
+  R = 1.45 both positive (13.72, 0.90) → even, true 4; R = 3 opposite (271, −215) → odd, true 5 (✓; 0
+  failures over 2,000 random real polynomials). Proves: with real coefficients, complex zeros pair up,
+  so the parity is the number of real zeros in (−R, R), which the real line sees by the IVT; the rest of
+  the count needs the plane.
+- **GD-P13 Defuse the bomb.** Fills: A's chain as three coloured wires on a bomb (constant, 3z^2,
+  z^5), the R = 1 circle as the timer face. Moves: the task is count 0 at R = 1. Cut the constant: z^2(z^3
+  + 3), count 2 (two zeros at the pin, three at 1.442). Cut the top: 3z^2 + 1, count 2 (twins at
+  0.577). Cut the middle: z^5 + 1, all five zeros exactly on |z| = 1: 0 at R = 0.99, 5 at 1.01, the pen
+  through the pin five times at R = 1 (✓): the timer flickers, the bomb is on a hair trigger. Proves:
+  the count at a radius is set by which arm dominates there; equal-length survivors put every zero on
+  one circle (map B11), here produced by a single snip.
+- **GD-P14 Bot against human.** Fills: a scoreboard, a human's guess card and a bot's, the knob
+  between them; behind the bot, its book = the arm-race chart (map P29) shaded green and amber. Moves:
+  the knob is set at random; the bot answers instantly in green (0 below 0.561, 2 on 0.599-1.348, 5
+  above 1.5094) and is never wrong; in amber (0.58, 1.40, 1.45) it says "must draw" and runs a lap
+  (true 2, 2, 4, ✓). Proves: the leash lemma is an opening book; drawing is only needed where no arm
+  wins, which is exactly where the zeros live.
+
+## GD-W. Ways of seeing
+
+- **GD-W1 Winding = laps credited by a race** (finish line from the pin outward, direction checked).
+- **GD-W2 Zeros as lives**: the knob's circle claims them; a double zero is one hiding spot with two
+  lives; "game over" at count n means no lives are left anywhere.
+- **GD-W3 An unfakeable score**: no wiggle, detour or reversal changes the net count; the only cheat
+  is to touch the pin, and touching the pin *is* finding a zero.
+- **GD-W4 Achievements as names**: the viewer does the thing first and an achievement toast names it
+  ("winding number", "multiplicity"); the house rule "the thing first, then its name" in game form.
+  Two words on screen, nothing more.
+- **GD-W5 Green = opening book, amber = must search**: where an arm dominates the count is known
+  without drawing; zeros can only be in amber.
+- **GD-W6 You choose where, not whether**: the hider picks the zeros and the machine is then forced, p
+  = a_n Π(z − r_k); the seeker picks circles and the counts are then forced.
+- **GD-W7 Rigs are knife-edges**: every machine that dodges the pin forever sits on a set of measure
+  zero in its family (equal opposite arms, an exactly-zero top arm); a nudge unrigs it and a zero walks
+  in from infinity.
+
+## GD-M. The math
+
+- **GD-M1 Parity rule**: real coefficients and no zero on |z| = R ⇒ count is odd ⇔ p(R)·p(−R) < 0.
+  (Non-real zeros pair; real zeros in (−R, R) are odd in number iff the graph changes sign; IVT.) A:
+  even at 0.3, 0.8, 1.2, 1.45, odd at 3 (✓).
+- **GD-M2 The rig**: f = z + c z̄ + i = (1 + c)x + i((1 − c)y + 1); for c = 1 never zero (pen on Im = 1);
+  for c ≠ 1 one zero at −i/(1 − c); winding 0 inside its radius, +1 outside if c < 1, −1 if c > 1 (✓
+  for 0.9, 0.99, 1.1).
+- **GD-M3 Hiding at infinity**: εz^5 + 3z^2 + 1 keeps twins at ≈ 0.577 and sends three zeros to ≈
+  (3/ε)^{1/3}: 14.42 at 10^−3, 144.2 at 10^−6 (✓). General: a vanishing top arm sends zeros to infinity,
+  never out of existence.
+- **GD-M4 Szegő's curve** (1924, date to check): the zeros of 1 + Nz + (Nz)^2/2! + ... + (Nz)^N/N!
+  approach |z e^{1−z}| = 1, |z| ≤ 1 (leftmost −W(1/e) = −0.2785, corner at 1). Convergence is slow and
+  from outside (✓ table in GD-P8). Little Picard, one line at most: e^z takes every value except 0.
+- **GD-M5 Aliasing of the count**: z^n sampled N times per lap reads n folded into (−N/2, N/2]; at N
+  = 2n exactly every step is a half turn (undefined). z^5: 6 → −1, 8 → −3, 9 → −4, 11+ → 5. A: R = 1.2
+  right from 6 frames, R = 3 right from 11 (✓). At 30 fps one lap must take more than 11/30 ≈ 0.37 s
+  for A's top arm to read right by eye.
+- **GD-M6 Speedrun arithmetic**: splitting a square costs 3 laps (the 4th is the parent minus the
+  three); with all zeros separated, each extra binary digit of all five costs 5 × 3 = 15 laps. A from
+  a side-4 square: 76 laps to side 1/16, 121 to 1/128 (✓; 101 and 161 without the trick).
+- **GD-M7 One secret dial**: for arms 0, 2, 5 with fixed lengths, the count depends on the phases only
+  through ψ = arg a_5 − arg a_0 − (5/2)(arg a_2 − arg a_0) (defined up to the half-angle choice, which
+  gives the same count). A at 1.45: 3 on 57.5%, 4 on 42.5% (✓).
+- **GD-M8 Dice machine**: arms 0, 2, 5 with random lengths (log-normal, σ = 1.5) and random phases,
+  count at R = 1 over 200,000 machines: 0 28.6%, 1 2.9%, 2 34.0%, 3 4.2%, 4 2.0%, 5 28.3% (✓): the bot's
+  three answers (the exponents) cover 91%; every count 0..5 does happen. Shares depend on the length
+  recipe.
+- **GD-M9 Monodromy of A**: branch points of z^5 + 3z^2 + c at c = 0 and c = −1.8z_c^2 with z_c^3 =
+  −6/5 (|c| = 2.0326, at 180°, ±60°); a_0 once round |c| = 1 swaps the twins at ±0.575i; once round |c|
+  = 3 cycles all five (✓).
+- **GD-M10 Safe bids**: smallest zero ≥ the root of |a_0| = Σ_{k≥1}|a_k|R^k (A: 0.5611 vs 0.5751);
+  largest ≤ the root of |a_n|R^n = Σ_{k<n}|a_k|R^k (A: 1.5094, exact). The low bid is exact for the
+  machine with a_0 flipped, z^5 + 3z^2 − 1, whose real zero is 0.5611 (✓): the arms close a triangle,
+  the same beat as map P27.
+- **GD-M11 Counts determine all but one number**: zeros (with multiplicity) fix p up to the factor
+  a_n; no count, on any loop, can see a_n.
+- **GD-M12 Signed buzzes**: for any continuous family of loops from a point (not a zero) to a loop
+  enclosing everything, inward crossings minus outward crossings = n; for one wandering sweep of A: 7
+  − 2 = 5 (✓).
+
+## GD-C. Cases
+
+| # | Case | What it adds |
+|---|---|---|
+| GD-C1 | z + z̄ + i | the perfect rig: a flat stroke 1 above the pin at every R (✓) |
+| GD-C2 | z + 0.9z̄ + i, z + 0.99z̄ + i, z + 1.1z̄ + i | wear on the rig: zeros at −10i, −100i, +10i; counts +1, +1, −1 outside (✓) |
+| GD-C3 | εz^5 + 3z^2 + 1, ε = 10^−3, 10^−6 | the hider's last trick: zeros at 14.42, 144.2 (✓) |
+| GD-C4 | z^5 + 3z^2, z^5 + 1, 3z^2 + 1 | A with one wire cut: counts 2, undefined (0 → 5 across R = 1), 2 at R = 1 (✓) |
+| GD-C5 | e^z − 1 | the boss with the pin moved: 1, 1, 3, 3, 5 at R = 1, 4, 7, 10, 13 (✓) |
+| GD-C6 | truncated e^{Nz}, N = 10, 20, 40, 80 | the boss's phases: zeros on Szegő's teardrop (✓) |
+| GD-C7 | z^5 + 3z^2 + e^{iφ}, and on \|a_0\| = 3 | shell game: twins swap; 5-cycle (✓) |
+| GD-C8 | z^5 + 3z^2 − 1 | A with its constant flipped: real zeros 0.5611, −0.5992, −1.348; the exact low bid (✓) |
+| GD-C9 | arms 0, 2, 5 with dice for lengths and angles | which counts happen, and how often (GD-M8) |
+
+## GD-X. Connections
+
+- **GD-X1 Racing games' lap counters**: a finish line with a direction check is a signed ray count;
+  the WRONG WAY banner is a −1.
+- **GD-X2 Wagon-wheel effect / stroboscopes / aliasing**: the viewer's Nyquist rate, now for counting
+  loops; the same fold a sound card applies to a harmonic above half the sample rate.
+- **GD-X3 Speedrunning categories** (any%, 100%, TAS, glitchless) as the honest ways to score a proof;
+  2D bisection with winding counts as Weyl's constructive proof of the theorem (1924, to check) and
+  today's quadtree root finders.
+- **GD-X4 Monodromy, braids and Galois**: loops of coefficients permute roots; Arnold's topological
+  proof that the quintic has no radical formula uses exactly these permutations (to check; a pointer to
+  map Q37 and P94, never a detour).
+- **GD-X5 Picard's little theorem and Szegő's curve**: what the boss dodges, and where its lives go.
+- **GD-X6 Information**: each lap answers "how many inside?" with one of n + 1 answers (at most log2(n +
+  1) bits), more than a yes/no; why counting beats probing points one at a time.
+- **GD-X7 2swap's Connect 4 bot**: an opening book instead of a search; here the book is the arm race
+  and the search is a lap.
+- **GD-X8 The board game Operation** (a buzzer when the tweezers touch the edge) as the reference for
+  GD-P6, named only, drawn generic.
+
+## GD-H. Things to hear
+
+- **GD-H1 Operation buzz, two pitches**: inward crossings buzz high, outward low; the wandering sweep
+  is 7 high, 2 low, and the ear does the subtraction.
+- **GD-H2 Race audio**: a lap bell per forward crossing, a WRONG WAY horn per backward one; curls are
+  silent.
+- **GD-H3 Hear the alias**: the top arm as a tone at 5f sampled at 8f plays back at 3f; the wagon-wheel
+  lie is audible as the wrong note, then snaps right when the rate passes 10f.
+- **GD-H4 Game-show stings**: a safe-bid ding for 0.5611, a fanfare for the exact 1.5094, a losing
+  horn for Cauchy's 4.
+- **GD-H5 Boss music with no hits**: every lap against e^z ends without a single hit sound; after the
+  pin moves to 1, hits arrive in pairs (2πik and −2πik).
+- **GD-H6 Shell-game shuffle**: cup percussion while a_0 circles; a "ta-da" on the reveal that the twins
+  swapped.
+- **GD-H7 Achievement chime** under each named result, the same sound every time a name lands.
+- **GD-H8 Safecracker's stethoscope**: the knob as a safe dial; tumblers fall (clicks) at the zero
+  radii, the twins as one double click, the crank angle at each click the second number of the
+  combination. "Every degree-5 safe has five tumblers."
+
+## GD-T. Transitions
+
+- **GD-T1 HUD on, HUD off**: game overlays (lives, timer, score) fade in over the plain stage and fade
+  out when the beautiful breakdown starts; the costume leaves without a cut.
+- **GD-T2 Level clear → ledger**: the "level clear" card shrinks into the result's ledger line.
+- **GD-T3 Boss phase change**: N → N + 1, a new arm slides onto the chain's end and a new life lights
+  at the arena's edge.
+- **GD-T4 Speedrun splits → staircase**: each split's time stacks into the riser it found.
+- **GD-T5 Claw machine → stage**: the cabinet glass dissolves, the two dials become the knob and the
+  crank, the prize becomes the pin.
+- **GD-T6 Cups lift → gems**: the shell-game cups rise and the zeros under them are the gems of map P6.
+- **GD-T7 Level-select map**: the cases (z − 2, z^2 + 1, the steps cubic, A, e^z) as nodes on a world
+  map; the camera flies from one level to the next.
+
+## GD-E. Endings
+
+- **GD-E1 The leaderboard**: TAS 0 laps (the leash), any% 1 lap, 100% 76 laps (1/16), each with the
+  ledger line that earned it; "submit your own run".
+- **GD-E2 The fine print assembles**: each failed rig adds one word to the theorem as the voice names
+  it: "non-constant" (constant machine), "polynomial" (e^z: a last arm), forward arms only (z̄), "complex"
+  (x^2 + 1 on the line). The finished statement is the final ledger line.
+- **GD-E3 The hider gives up**: the last zero at radius 144 is caught as the camera pulls back and
+  back; the hider's token flips to "found"; "far is not hidden".
+- **GD-E4 The challenge to the viewer**: "send five zeros; my circles will find them to three digits
+  in 121 laps or fewer", the hide-and-seek left open as a game.
+- **GD-E5 Boss epilogue**: e^z with the pin moved to 1, lives lighting up the imaginary axis forever:
+  "it only ever dodged one pin".
+- **GD-E6 Level select, all stars**: every case on the world map lit, each with its staircase; the last
+  node is the real toy from the shop (map P69), greyed out: "this one can't be played: it has no knob".
+
+## GD-B. Where the look breaks
+
+- **GD-B1 The film itself aliases**: a frame-sampled pen is a sampled count; crank faster than one lap
+  per 11 frames for A's top arm and the arms visibly turn backwards and the eye miscounts (GD-M5).
+  Keep laps slow on screen or use exact motion blur (map appendix: `filt.PhasorField` has it).
+- **GD-B2 Don't put the finish line on the +x axis**: with real coefficients p(R) is real and positive
+  for large R, so the pen *starts on* that ray and a crossing at t = 0 is missed (the check counted net 1
+  instead of 2 at R = 1.2 until the ray was moved). Point map P17's ray anywhere off the real axis.
+- **GD-B3 Round numbers are traps**: the cast's tidy cases put zeros on round radii (the steps cubic at
+  1, 2, 3; z^5 + 1 and z^2 + 1 at 1); a scene that parks the knob on a round value parks the pen on the
+  pin and the count is undefined. Pause just off (0.99, 1.01).
+- **GD-B4 Rigs are fragile, so the rigged-cabinet gag must say so**: the perfect rig needs a backward
+  arm *exactly* as long as the forward one; the costume implies a robust cheat, the maths says a nudge
+  unrigs it (GD-M2).
+- **GD-B5 Off the circle the arms stop spinning steadily**: Operation (GD-P6) and the square lassos
+  (GD-P7) count on loops that are not circles; there z^k is not an arm turning at constant speed. The
+  counter still works; the spirograph look does not. Say it when the circle is first bent.
+- **GD-B6 Any drawn e^z is secretly a polynomial**: the screen can draw only finitely many arms, and a
+  truncation has zeros. Draw enough arms that its zeros lie outside the knob's range (N = 20 puts them at
+  6.5-14.2, map P65, safe for R ≤ 3).
+- **GD-B7 Games imply opponents; the polynomial is not one**: the hider chooses zeros, then the machine
+  is forced; nothing can bluff the counter. And speedrun scores depend on the rules (start square,
+  target size); the numbers are for one rule set.
+- **GD-B8 Lives counted with multiplicity**: a double zero is one hiding spot worth two lives; the HUD
+  must show ×2 or the "lives" costume undercounts (map C20).
+
+## GD-K. Crossings (citing map ids)
+
+- **GD-K1 The rig is a toy you can buy: [GD] GD-P2 on [ARC] P90 Tusi couple and [GEO/PH] P69 shop toy.**
+  A gear of half the ring's radius with the pen on its rim (r = R_ring/2, d = r) gives arms (R_ring/2)
+  e^{it} + (R_ring/2) e^{−it} = R_ring cos t: the pen draws a diameter through the centre. That is the
+  rigged claw machine with its constant arm missing (the pen passes *through* the pin twice a lap).
+  Offset the pin and the shop toy never loops at all. Proves: the backward arm in the shop toy (B2) can
+  exactly cancel the forward one; the rig exists in plastic, on one knife-edge setting.
+- **GD-K2 Operation inside the tower: [GD] GD-P6 on [TOP/DY] P12 tower.** Stack the images of the
+  wandering sweep's loops by sweep time: a crumpled tower whose sheet meets the pin's pole 9 times, 7
+  going one way and 2 the other (✓). Proves: the tower's beads count with sign; the straight concentric
+  tower is the sweep with the fewest piercings, 3 events and 5 with multiplicity.
+- **GD-K3 The shell game breaks the mirror: [GD] GD-P9 on [GEO] P34 fold and the map's K3.** While a_0
+  travels round the pin, the coefficients stop being real, the mirror breaks, and A's double riser at
+  0.575 splits into two single risers (0.5611 and 0.5992 at a_0 = −1, where the twins sit on the real
+  axis, ✓); at the end they merge again, swapped. Proves: a double jump is two single zeros sharing a
+  radius, glued by symmetry.
+- **GD-K4 The bot's book is the arm race: [GD] GD-P14 on [TW/DH] P29 and [2S] the Connect 4 reference.**
+  Green bands are book moves (answer without drawing), amber are searches (draw a lap). Proves: the
+  leash lemma replaces search everywhere except where zeros can be.
+- **GD-K5 Wagon wheel heard: [GD] GD-P5 on [MU] H1 and P72.** The arm-k-is-harmonic-k picture means
+  sampling the pen N times a lap is sampling a chord: harmonic 5 at 8 samples a lap folds to −3, the
+  same fold the viewer met in signals. Proves: "more than 2n samples per lap" is Nyquist for the top
+  harmonic.
+- **GD-K6 The safe bid closes a triangle: [GD] GD-P4 on [PH] P27's 1.509 beat.** The low bid 0.5611 is
+  exactly a zero of z^5 + 3z^2 − 1, where 1 = 3R^2 + R^5 lines the arms up on the real axis: the same "not
+  a coincidence" as the high bid, now at the inner end. Proves: both leash bounds are tight exactly when
+  the arms can line up against the constant.
+
+## New moves for `/scene-play` (noted, not added to the skill)
+
+| Move | Example here |
+|---|---|
+| Hand it to a cheater | the rigged claw machine: every rig breaks a hypothesis |
+| Speedrun it | any%, TAS, 100%: the proof scored in laps |
+| Lower the frame rate | the wagon-wheel count: break the observer, not the object |
