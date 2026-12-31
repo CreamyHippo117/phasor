@@ -93,14 +93,21 @@ concept** (what cool concept hides in this toy or game?).
 ## The steps
 
 Deep runs keep work files in `plans/NAME.play/` and the cards in `plans/NAME.play.md`; quick
-runs write only the cards file. Subagents write to files and return a two-line summary.
+runs write only the cards file. Subagents write to files and return a two-line summary. Any
+check script is saved beside its notes (`plans/NAME.play/hunt_FAMILY_checks.py`), never only
+in a scratch folder, so it can be run again.
 
 ### 1. Find what is cool
 
-Read `TASTE.md` and any earlier `plans/*.play.md`, so cards are not repeated. Then find three
-to five **engines**, each one sentence, "X is true because Y" or "X can be done fast
-because Y", and name each one's surprise (from the list in "The concept must be cool").
+Read `TASTE.md`, earlier `plans/*.play.md`, the titles of the person's other plans in
+`plans/`, and any reference video they named, so cards repeat neither this skill's past runs
+nor the person's own videos nor the reference. Then find three to five **engines**, each one
+sentence, "X is true because Y" or "X can be done fast because Y", and name each one's
+surprise (from the list in "The concept must be cool").
 
+- **The person's own words come first.** If they named an interest or a question ("why big
+  sources beam", "the directivity factor"), copy it verbatim into an engine before choosing
+  any others. Do not let it drift into a neighbouring idea.
 - **A topic** ("directivity", "group theory"): the engines inside it. A topic is not an
   engine.
 - **Nothing given**: engines from different fields, at least two near the person's
@@ -114,29 +121,46 @@ Drop an engine with no surprise now.
 
 Deep: three or four hunters in parallel, each with the engines, the house rules, and part of
 the pantry (games, toys and rule worlds; life, people and the body; physics, nature and
-sound; new pictures and absurd scale). One works backwards, look to concept. Quick: run the
-same families yourself, one after another.
+sound; new pictures and absurd scale). One works backwards, look to concept; it may propose
+new engines, but at most three of them go on, through the same surprise test as step 1.
+Quick: run the same families yourself, one after another.
+
+Hunters vary their venues (no stadium, party or kitchen more than twice in one hunt) and
+never reuse the worked card's look below: it shows the card's shape, not an idea to copy.
 
 For each pairing: the look and its role (vehicle, stunt, new picture); the mapping (which
 part of the look plays each part of the concept, two to five rows); the fun ingredient; the
 dumb, delightful moment; the escalation it makes natural; where the look breaks; and for a
-stunt, its size (how many dominoes, blocks, people). Quantity over judgement, silly ones in.
+stunt, its size (how many dominoes, blocks, people), with a line of arithmetic. Quantity over
+judgement, silly ones in. Each hunt ends with a summary table: engine, look, role, real or
+metaphor, checked or not.
 
 ### 3. Fit test
 
-Deep: a fresh agent; quick: yourself, honestly. Keep a pairing only if it passes:
+Deep: a fresh agent that wrote none of the pairings; quick: yourself, honestly. It re-checks
+the numbers a pairing relies on itself, without reusing the hunters' scripts: in a trial run
+this caught four wrong claims among about sixty. Keep a pairing only if it passes:
 
 1. **Is the concept cool?** Its surprise is real, and the look shows it.
 2. **Does it really happen?** A vehicle is faithful, a stunt works at its stated size.
    Check with a few lines of NumPy where possible (a billiard path, a game tree, a truth
-   table); otherwise mark "unchecked". A metaphor fails.
+   table); otherwise mark "unchecked". A metaphor fails. An unchecked stunt may stay as an
+   optional rung only if a checked rung carries the card.
 3. **Does the look add something?** It reveals or makes the viewer want to know. A hat fails.
 4. **The grin test.** Write the one-sentence pitch; if you can't, it fails.
 5. **Is there somewhere to go?** An escalation, or a great break in the look. Without
    either, it is a single trick; keep it only if the trick is great.
 
-Merge pairings that found the same look. Prefer variety: ten cards should not be ten board
-games.
+Then shape the survivors into cards:
+
+- **Merge**: pairings that found the same look become one.
+- **One card per engine and vehicle**: other looks for the same engine become beats of that
+  card (a stunt, a new picture), not cards of their own. At most two cards per engine.
+- **Fold**: a pairing that failed as a card but has one great moment gives that moment to a
+  survivor as a beat (the seven-bounce billiard computer as the "where it breaks" of a Nim
+  card).
+- **Variety**: ten cards should not be ten board games, nor six stadiums. At most two cards
+  from one pantry family.
 
 ### 4. Arc sketch
 
@@ -150,43 +174,56 @@ lives and the beat where the viewer laughs.
 ### 5. Cards and hand-off
 
 Write `plans/NAME.play.md`: about ten cards, ranked, your top three marked with a sentence on
-why. Show the person the list (the grin sentence and one line each) and your recommendation,
-and stop. When they pick one, `/scene-plan` takes the card as its idea and keeps its look.
+why, and at the top a short list (rank, grin sentence, one plain line each). Show the person
+that list and your recommendation, and stop. When they pick one, `/scene-plan` takes the card
+as its idea and keeps its look. Add what the cards need and phasor lacks to `WISHLIST.md`.
+
+**Write for the person first, the planner second.** A card opens in everyday words: what is
+on screen and what happens, as if describing the video to a friend. No jargon there; if a
+technical idea is needed, say what it does, not its name. The technical part comes after,
+for `/scene-plan`. Describe ideas to the person the same way in chat: a title alone is not a
+description.
 
 ```markdown
-### N. The grin sentence (the one-line pitch)
-- **Concept:** "X because Y". **Surprise:** which kind.
-- **Look:** what it is, and its role (vehicle, stunt, new picture).
-- **Mapping:** concept object -> look object (two to five rows).
-- **Fun:** the ingredient(s); the dumb fun moment.
-- **Escalation:** ... **Where it breaks:** ...
-- **Arc:** shape and four to seven beats; where the beauty lives, where the laugh is.
-- **Truth:** checked (how) or unchecked (what would check it). Size, for a stunt.
-- **Draws with:** phasor objects that could draw it, or what is missing (also a line in
-  `WISHLIST.md`).
+### N. The grin sentence (the one-line pitch, everyday words)
+**What you see:** three to five plain sentences: what is on screen and what happens.
+**Why it works:** one or two plain sentences giving the real reason.
+**The laugh:** the dumb, delightful moment.
+**Where it goes:** the escalation, plainly.
+**Where it breaks:** plainly.
+**For the planner:**
+- Concept: "X because Y" (technical names allowed here). Surprise: which kind.
+- Look and role: vehicle, stunt or new picture.
+- Mapping: look object -> concept object (two to five rows).
+- Arc: shape and four to seven beats; where the beauty lives, where the laugh is.
+- Truth: checked (how) or unchecked (what would check it). Size, for a stunt.
+- Draws with: phasor objects that could draw it, or what is missing.
 ```
 
-A worked card, so the shape is clear:
+A worked card, to show the shape only (never reuse its look):
 
 ```markdown
-### 1. Eight speakers, eight songs, no headphones
-- **Concept:** N speakers can make exactly N beams that do not disturb each other, because
-  each beam's loudest direction is every other beam's silence (the beams are the DFT).
-  **Surprise:** one table of speakers, many private songs.
-- **Look:** a party, eight cheap speakers on a table, eight friends round the room (vehicle).
-- **Mapping:** speaker -> sample of the DFT; song k -> beam k; a friend's seat -> a beam
-  direction; walking across the room -> sweeping the angle.
-- **Fun:** a challenge (no headphones allowed) and play-along; you walk across the room and
-  the songs change like radio stations.
-- **Escalation:** run backwards, it is eight microphones listening to eight people at once.
-  **Where it breaks:** a beam aimed for one pitch points elsewhere at another, so a whole
-  song smears; fixing that is the second half.
-- **Arc:** vehicle. Party cold open -> walk the room -> "why eight?" -> the arrows that
-  cancel, the beams as the DFT (beauty: the prism polar flower) -> the song that smears ->
-  the fix -> back at the party (laugh: the friend between two beams hears a mash-up).
-- **Truth:** checked for one frequency at half-wavelength spacing; broadband unchecked.
-- **Draws with:** `ac.PhasedArray`, `ac.Directivity`; missing: several beams carrying their
-  own signals at once.
+### 1. Photograph a clock every 59 minutes and the minute hand runs backwards
+**What you see:** a time-lapse of an ordinary wall clock, one photo every 59 minutes. The
+minute hand creeps backwards, while the hour hand races forwards and overtakes it. Then the
+same clock photographed every 61 minutes, and every 55, each lying in a different way.
+**Why it works:** between two photos the minute hand goes almost all the way round, so it
+looks as if it went a little way back; a camera can't tell the two apart.
+**The laugh:** the slow hand overtakes the fast one, in the opposite direction.
+**Where it goes:** one picture, frequencies wrapped round a circle, predicts every lie at
+once; then the wagon wheel in films, and the same mistake in digital audio.
+**Where it breaks:** almost nowhere, which is why it is a good opener.
+**For the planner:**
+- Concept: a sampled rotation of f turns per photo looks like f - k turns for any whole k
+  (aliasing). Surprise: the eye is lied to exactly, and the lie is predictable.
+- Look and role: a clock time-lapse (stunt, play-along).
+- Mapping: hands -> two signals; one photo per 59 min -> the sampling rate; what the
+  time-lapse shows -> the folded frequencies.
+- Arc: stunt. Time-lapse cold open (laugh) -> "how fast is it really?" -> the frequency
+  circle and the fold (beauty: frequencies wrapping round a glowing circle) -> 61 and 55
+  minutes predicted, then shown -> the wagon wheel.
+- Truth: checked: minute hand -6.0 deg per photo, hour hand +29.5 deg per photo.
+- Draws with: the hands as `Arrow`s; missing: a frame-rate sampler.
 ```
 
 ## Never
