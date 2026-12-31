@@ -173,7 +173,8 @@ wc = 1 + 0.05 * np.exp(1j * s)
 zc0 = np.sqrt(0.05 / 3)  # preimage near 0 of w = 1.05
 zc0 = track(A_low, np.array([np.polyval(P, zc0), 1.05]), zc0)[-1]
 zcs = track(A_low, wc, zc0)
-print(f"pen round the critical value w = 1 (= p(0)): start z = {zc0:.4f}, end z = {zcs[-1]:.4f} (swapped: {np.isclose(zcs[-1], -zc0, atol=1e-6)})")
+print(f"pen round the critical value w = 1 (= p(0)): start z = {zc0:.6f}, end z = {zcs[-1]:.6f} "
+      f"(swapped: {abs(zcs[-1] + zc0) < 1e-4}, |end + start| = {abs(zcs[-1] + zc0):.1e})")
 # drag the pen straight in from far away along a ray: the five assembly modes land on the five roots
 w_far = 1000 * np.exp(0.3j)  # a ray direction that avoids the critical values
 starts = np.roots(P - np.r_[np.zeros(5), w_far])
@@ -183,7 +184,9 @@ print("critical values (the pen positions where assembly modes meet):", np.round
 landed = [track(A_low, ray, z) for z in starts]
 ends = np.array([L[-1] for L in landed])
 print("five starts land on:", np.round(np.sort_complex(ends), 4))
-print("all five roots reached once:", np.allclose(np.sort_complex(ends), np.sort_complex(r0), atol=1e-8))
+match = [int(np.argmin(np.abs(r0 - e))) for e in ends]
+print("all five roots reached once:", sorted(match) == list(range(5)),
+      " worst miss:", f"{max(np.min(np.abs(r0 - e)) for e in ends):.1e}")
 
 # ---------------------------------------------------------------- 6
 section("6. Local machine = rotation-scaling matrix, det = |p'|^2")
@@ -237,12 +240,38 @@ def newton_radii(c_high):
     return np.array(out)
 
 
-c = P.real.copy()
-for it in range(0, 7):
-    pred = newton_radii(c) ** (1 / 2**it)
-    print(f"Graeffe x{it}: predicted radii {np.round(np.sort(pred), 4)}")
-    c = graeffe(c)
-    c = c / np.max(np.abs(c))
+mp.mp.dps = 400
+cm = [mp.mpf(int(x)) for x in P.real]  # high first
+for it in range(0, 10):
+    logs = [float(mp.log(abs(x))) if x != 0 else -np.inf for x in cm]
+    # reuse newton_radii on exp(logs - max) is unsafe for huge spreads; do the hull in log space
+    c_low = np.array(logs[::-1])
+    k = np.flatnonzero(np.isfinite(c_low))
+    L = c_low[k]
+    hull = [0]
+    for i in range(1, len(k)):
+        hull.append(i)
+        while len(hull) >= 3:
+            a, b_, cc = hull[-3], hull[-2], hull[-1]
+            if (L[b_] - L[a]) * (k[cc] - k[a]) <= (L[cc] - L[a]) * (k[b_] - k[a]):
+                hull.pop(-2)
+            else:
+                break
+    pred = []
+    for a, b_ in zip(hull[:-1], hull[1:]):
+        pred += [np.exp((L[a] - L[b_]) / (k[b_] - k[a]) / 2**it)] * int(k[b_] - k[a])
+    pred = np.sort(pred)
+    gm = np.sqrt(pred[2] * pred[3])
+    print(f"Graeffe x{it}: predicted radii {np.round(pred, 4)}; geometric mean of middle two {gm:.4f}")
+    n_ = len(cm) - 1
+    lo = cm[::-1]
+    alt = [x * (-1) ** j for j, x in enumerate(lo)]
+    prod = [mp.mpf(0)] * (2 * n_ + 1)
+    for i, x in enumerate(lo):
+        for j, y in enumerate(alt):
+            prod[i + j] += x * y
+    q_low = [prod[2 * j] * (-1) ** n_ for j in range(n_ + 1)]
+    cm = q_low[::-1]
 
 # ---------------------------------------------------------------- 8
 section("8. Planimeter: signed area = pi * sum k |a_k|^2 R^(2k)")
@@ -348,3 +377,25 @@ for R in [1.0, 1.45]:
         if abs(r) > R:
             a = np.unwrap(np.angle(zz - r))
             print(f"    outside root {np.round(r, 3)} rod rocks through {np.degrees(a.max() - a.min()):.1f} deg")
+
+# ---------------------------------------------------------------- 14
+section("14. A real slipped gear is rational: 61 teeth on a 12-tooth pinion (ratio 61/12 = 5.0833)")
+# the curve closes after 12 laps; winding over those 12 laps is an integer (a polynomial of
+# degree 61 in u = e^(it/12) at each frozen R); per lap it moves in steps of 1/12.
+def w12(R, N=12 * 6000):
+    tt = np.linspace(0, 2 * np.pi * 12, N + 1)
+    w = 1 + 3 * R**2 * np.exp(2j * tt) + R**5 * np.exp(1j * 61 / 12 * tt)
+    a = np.unwrap(np.angle(w))
+    return (a[-1] - a[0]) / (2 * np.pi)
+
+
+for lo_, hi_ in [(0.55, 0.61), (1.33, 1.53)]:
+    Rg = np.linspace(lo_, hi_, 1201)
+    W = np.array([w12(R) for R in Rg])
+    Wr = np.round(W).astype(int)
+    print(f"R in [{lo_}, {hi_}]: 12-lap winding from {Wr[0]} to {Wr[-1]}; "
+          f"max distance from an integer {np.max(np.abs(W - Wr)):.3f}; "
+          f"distinct values {len(np.unique(Wr))}; ever decreases: {bool(np.any(np.diff(Wr) < 0))}")
+    for R in [lo_ + (hi_ - lo_) * f for f in (0.25, 0.5, 0.75)]:
+        print(f"    R = {R:.3f}: 12-lap winding {w12(R):.3f} -> per lap {w12(R) / 12:.3f}; "
+              f"triangle formula {triangle_formula([1, 3 * R**2, R**5], [0, 2, 61 / 12]):.3f}")

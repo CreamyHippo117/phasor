@@ -352,3 +352,15 @@ for R in [1.5, 5, 10.5, 15.5]:
     arms = Wa * R ** np.arange(21)
     top = np.sort(arms)[::-1]
     print(f"R={R}: top three arms {top[:3]/top[0]} (relative), leader k={arms.argmax()}")
+
+print("\n=== 21. Recurrence on A's reversed arm list (1 + 3z^3 + z^5): finds 1/smallest roots? ===")
+rev = np.array([1, 0, 3, 0, 0, 1], dtype=complex)
+print("roots of reversed:", np.round(np.sort(abs(np.roots(rev))), 4), " 1/0.5751 =", 1 / 0.5751)
+x = [1.0, 0.3, -0.7, 0.2, 0.5]
+rat = []
+for k in range(2000):
+    x.append(-3 * x[-2] - x[-5])  # z^5 = -3 z^3 - 1  ->  x_{k+5} = -3 x_{k+3} - x_k
+    rat.append(x[-1] / x[-2] if x[-2] else np.nan)
+    if abs(x[-1]) > 1e100:
+        x = [v / 1e100 for v in x]
+print("ratios at k=1990..1999:", np.round(rat[-10:], 3), "(no convergence: top pair ties)")
