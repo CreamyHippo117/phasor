@@ -68,6 +68,33 @@ dominoes, a choir of phones) · **play-along** (the viewer predicts, tries it at
 can't stop seeing it) · **a joke the maths makes** (the impossible golf hole, the two drums
 that sound the same).
 
+## Match the mechanism, not the theme
+
+The looks that felt fresh in trial runs all **do what the concept does**: a spirograph adds
+spinning arms, and so does a polynomial walked round a circle; a hallway switch toggles, and
+so does XOR; a conga line adds steps, and so do waves. The flat ones only share a theme (a
+stadium is "lots of people", so "lots of speakers"). So before hunting, break each engine
+into its **verbs**: what it physically does (adds rotations, toggles, counts turns, cancels,
+folds, samples, spreads, delays, sorts, pairs up, wraps round), then look for things in the
+world that perform that verb.
+
+## Moves (verbs to apply to any engine; the references are each one)
+
+| Move | Example |
+|---|---|
+| Run it on something dumb | an algorithm in block-game redstone, dominoes, marbles |
+| It's already in your house | Nim in the hallway light switches |
+| Make the abstract space a place you can walk | billiards for geometry, the complex plane as a football pitch |
+| Give abstract points a body, a name and stakes | zeros as players; a red card changes the count |
+| A toy secretly performs it | a spirograph traces a polynomial round a circle |
+| Make it a game with a win condition | find the hidden zeros in fewest loops |
+| Let people be the parts | a conga line of dancers adds the arrows |
+| Listen to it | the ant's walk as a song |
+| Run it backwards | a speaker beam as a listening beam |
+
+Moves generate more than the pantry below: apply each one to each engine. The pantry says
+where to look; the moves say what to do there. Add a move whenever a run finds a new one.
+
 ## Where looks come from (a pantry, not a checklist)
 
 Games (board, card, video, sports, playground) · toys and machines (marbles, dominoes,
@@ -99,7 +126,7 @@ in a scratch folder, so it can be run again.
 
 ### 1. Find what is cool
 
-Read `TASTE.md`, earlier `plans/*.play.md`, the titles of the person's other plans in
+Read `TASTE.md`, `plans/play-verdicts.md`, earlier `plans/*.play.md`, the titles of the person's other plans in
 `plans/`, and any reference video they named, so cards repeat neither this skill's past runs
 nor the person's own videos nor the reference. Then find three to five **engines**, each one
 sentence, "X is true because Y" or "X can be done fast because Y", and name each one's
@@ -115,7 +142,8 @@ surprise (from the list in "The concept must be cool").
 - **One engine given**: keep it, add two neighbours (a generalisation, a surprising special
   case) so the hunt has room.
 
-Drop an engine with no surprise now.
+Drop an engine with no surprise now. For each engine that stays, write its verbs (see "Match
+the mechanism, not the theme").
 
 ### 2. Hunt for looks
 
@@ -128,12 +156,30 @@ Quick: run the same families yourself, one after another.
 Hunters vary their venues (no stadium, party or kitchen more than twice in one hunt) and
 never reuse the worked card's look below: it shows the card's shape, not an idea to copy.
 
-For each pairing: the look and its role (vehicle, stunt, new picture); the mapping (which
-part of the look plays each part of the concept, two to five rows); the fun ingredient; the
-dumb, delightful moment; the escalation it makes natural; where the look breaks; and for a
-stunt, its size (how many dominoes, blocks, people), with a line of arithmetic. Quantity over
-judgement, silly ones in. Each hunt ends with a summary table: engine, look, role, real or
-metaphor, checked or not.
+Hunt in two passes:
+
+1. **Cheap one-liners.** For each engine, many one-line looks (about fifteen per hunter in a
+   deep run, fifteen in all in a quick one), from the verbs, every move and the hunter's
+   pantry families, silly ones in. Score each on two axes, 1 to 3: **far** (how distant the
+   look is from the concept's home field) and **tight** (how exactly the look performs the
+   maths). Far but loose is a metaphor; close but tight is the textbook picture; only far and
+   tight is new. Add for each its **second question**: what does pushing this look answer
+   next? (The spirograph has a radius knob: the loop count jumps, and the whole theorem
+   follows. A look that answers one question is a trick.)
+2. **Expand the top corner.** Only the far-and-tight ones with a second question become full
+   pairings: the look and its role (vehicle, stunt, new picture); the mapping (which part of
+   the look plays each part of the concept, two to five rows); the fun ingredient; the dumb,
+   delightful moment; the escalation; where the look breaks; and for a stunt, its size (how
+   many dominoes, blocks, people), with a line of arithmetic.
+
+Each hunt ends with a summary table: engine, look, role, far, tight, real or metaphor,
+checked or not.
+
+**Second generation (deep runs).** One round gives the first ideas, and first ideas are the
+obvious ones. Collect the best ten pairings from all hunts and give them to two fresh agents
+to mutate: cross two of them, push one to absurd scale, swap its substrate, run it backwards,
+give its parts names and stakes, apply a move it has not had. Their best go to the fit test
+beside the first generation.
 
 ### 3. Fit test
 
@@ -171,12 +217,22 @@ first, then the stunt as the punchline that proves how simple it is), or a **que
 challenge set at the start and won, or failed, at the end). Mark the beat where the beauty
 lives and the beat where the viewer laughs.
 
+**Rough stills (deep runs).** "Visually cool" is the one thing a written judge is bad at. For
+the top five, make one scrappy still each with phasor (about ten minutes each, no polish, no
+lint pass; see `CLAUDE.md` for the commands), saved as `plans/NAME.play/still_N.png`, and let
+the pictures reorder the ranking.
+
 ### 5. Cards and hand-off
 
 Write `plans/NAME.play.md`: about ten cards, ranked, your top three marked with a sentence on
 why, and at the top a short list (rank, grin sentence, one plain line each). Show the person
 that list and your recommendation, and stop. When they pick one, `/scene-plan` takes the card
 as its idea and keeps its look. Add what the cards need and phasor lacks to `WISHLIST.md`.
+
+**Verdicts.** When the person reacts to cards ("the spirograph is cool", "too many stadiums",
+"that one's a hat"), add one dated line per reaction, in their words, to
+`plans/play-verdicts.md`. Step 1 reads it: which moves, looks and kinds of surprise they like
+is the best signal there is. Only the person's words go in it.
 
 **Write for the person first, the planner second.** A card opens in everyday words: what is
 on screen and what happens, as if describing the video to a friend. No jargon there; if a
