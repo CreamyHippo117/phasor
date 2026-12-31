@@ -236,6 +236,13 @@ ok("pen hole inside the wheel only for R >= 0.922", abs(r_min - 0.922) < 1e-3)
 ok("ratio of backward to forward arm is R^-5", np.isclose((1.3**-2) / 1.3**3, 1.3**-5))
 ok("105/63 = 5/3", 105 * 3 == 63 * 5)
 
+# ---------------------------------------------------------------- arm-only predictions
+ok("A at R=0.8: 3R^2 = 1.92 > 1 + R^5 = 1.33 -> 2",
+   np.isclose(3 * 0.64, 1.92) and abs(1 + 0.8**5 - 1.33) < 0.005 and round(wind_poly(A, 0.8)) == 2)
+ok("A at R=2: 32 > 12 + 1 -> 5", 32 > 13 and round(wind_poly(A, 2.0)) == 5)
+ok("tiny top arm 0.001 at R=3: arms 1, 27, 0.243 -> counts 2",
+   np.isclose(0.001 * 243, 0.243) and round(wind_poly([1e-3, 0, 0, 3, 0, 1], 3.0)) == 2)
+
 # ---------------------------------------------------------------- Venus aside
 ven = np.degrees(np.arcsin(0.7233))
 print(f"Venus max elongation (circular orbits) {ven:.2f} deg")
