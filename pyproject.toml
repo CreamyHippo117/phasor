@@ -80,9 +80,9 @@ packages = ["phasor"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-# SPEC: the owner's design doc; worktrees: agents' copies; plans/*.work: a /scene-plan run's
-# scratch (brainstorm notes and the one-off NumPy scripts that checked their numbers)
-extend-exclude = ["SPEC.md", ".claude/worktrees", "plans/*.work"]
+# SPEC: the owner's design doc; worktrees: agents' copies; plans/*.work and plans/*.play: a
+# /scene-plan or /scene-play run's scratch (notes and one-off NumPy scripts checking numbers)
+extend-exclude = ["SPEC.md", ".claude/worktrees", "plans/*.work", "plans/*.play"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
