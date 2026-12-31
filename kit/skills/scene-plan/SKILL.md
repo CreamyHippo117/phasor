@@ -211,11 +211,14 @@ fixed now, it would steer every lens toward one conclusion before any of them ha
 If the person's idea already names a destination, pass it to the brainstormers as one
 possible ending among those they are to find, not as the target.
 
-If the idea is a card from `/scene-play`, its costume (the playful representation: billiards,
-dominoes, a game) is the person's choice. Keep it as the central picture and the thread that
-opens and closes the video; the brainstorm finds how the costume teaches the concept and
-where the beautiful breakdown goes, not a replacement costume. Fun stays a goal alongside
-teaching.
+If the idea is a card from `/scene-play`, its look is the person's choice; the brainstorm
+finds how it teaches and where the beautiful breakdown goes, not a replacement. Keep it in
+its role: a **vehicle** (billiards) is the central picture and the thread that opens and
+closes the video; a **stunt** (the algorithm run in block-game redstone) is a set piece, often
+the punchline; a **new picture** is a central picture. Keep its "where it breaks" beat. In
+"Prune", a sixth judge scores **fun** (the card's fun ingredient survives, and the grin
+sentence still describes the video), and no agent cuts the look for being unserious or not
+yet beautiful.
 
 ### 2. Map
 
